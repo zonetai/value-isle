@@ -35,13 +35,12 @@
   const foot = document.createElement("footer");
   foot.innerHTML = `<div class="container">
     <div><b>容積代金學堂</b>
-      <p style="margin:0 0 8px">同一基地、兩套情境、一個差額。中泰不動產智庫依${D.course}課程教材整理的學習網站，是價值島的姊妹站。本站內容為教學用一般性整理，不構成估價意見或審議依據；實際案件以主管機關現行範本、法規及審議決議為準。</p>
+      <p style="margin:0 0 8px">同一基地、兩套情境、一個差額。中泰不動產智庫整理的容積代金入門網站，是價值島的姊妹站。本站內容為教學用一般性整理，不構成估價意見或審議依據；實際案件以主管機關現行範本、法規及審議決議為準。</p>
       <p style="margin:0">${FP.esc(D.brand)}</p></div>
     <div><b>主要依據</b><ul>
       <li>都市計畫法第 83 條之 1；都市計畫容積移轉實施辦法（103.08.04 修正）</li>
       <li>臺北市容積移轉審查許可自治條例（110.07.15 修正）</li>
       <li>臺北市容積代金估價報告書範本（113 年修正版）</li>
-      <li>臺北代金估價通案原則研析（115 年度學員版）、114 年度協檢專案期末總結報告</li>
       <li>資料整理至 ${D.asOf}</li></ul></div>
     <div><b>站內頁面</b><ul>${D.pages.map(p => `<li><a href="${p.href}">${p.n ? p.n + " " : ""}${p.short || p.label}</a></li>`).join("")}<li><a href="../index.html">回價值島</a></li></ul></div>
   </div>`;

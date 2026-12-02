@@ -26,10 +26,8 @@
 
 <section class="section">
   <div class="container">
-    <div class="section-head reveal"><div><h2>六都容積代金：案件概況</h2><p>申請件數（2021 年至 2026 年 5 月）與實施委託估價起始年。臺北最早（2014 年全國首創委託估價）；新北、桃園件數最多，彈性雙軌下申請量大；非六都的彰化縣 2015、嘉義市 2017 也在跟進。</p></div></div>
-    <div class="chart reveal"><h3>六都申請件數</h3><p class="sub">件；滑過長條看實施起始年</p><svg id="cityChart" viewBox="0 0 720 230" role="img" aria-label="六都容積代金申請件數長條圖"></svg></div>
-    <div class="reveal" style="margin-top:14px" id="cityTable"></div>
-    <p class="source" id="cityNote"></p>
+    <div class="section-head reveal"><div><h2>六都容積代金：何時開始</h2><p>各都實施代金委託估價的起始時間與制度類型。臺北最早（2014 年全國首創委託估價）；新北、桃園、臺中等採彈性雙軌；非六都的彰化縣 2015、嘉義市 2017 也在跟進。</p></div></div>
+    <div class="reveal" id="cityTable"></div>
   </div>
 </section>
 
@@ -58,7 +56,7 @@
           <div class="card"><div><b>113 年 1 月 1 日</b><p>優先收受五項公設；非五項公設之容移不得逾接受基地基準容積 20%。</p></div></div>
           <div class="card"><div><b>113 年 7 月</b><p>各公設管養機關得自訂受贈條件。</p></div></div>
         </div>
-        <p>代金實施滿 3 年：成案 190 件、繳納金額逾 220 億元（至 113 年 3 月）。代金實施後捐贈公保地面積明顯下降，113 年約為高峰期四分之一。</p></div>
+        <p>代金機制啟動後，申請人多改以繳代金移入容積，捐贈公保地的面積明顯下降。</p></div>
       <div class="card reveal"><span class="tag after">高雄</span><h3 style="margin-top:8px">代金從公告現值改為市價</h3>
         <div class="grid g2" style="margin-top:10px">
           <div><b>舊制</b><p>50% 公保地＋50% 代金；代金以公告現值計。經內政部要求回歸實施辦法第 9 條之 1。</p></div>
@@ -116,19 +114,10 @@
 <script>
 (function(){
   const D = window.FP, U = window.FPU, $ = U.$, $$ = U.$$;
-  /* 六都長條圖 */
-  (function(){ const W = 720, H = 230, L = 70, R = 20, T = 14, B = 34, max = 300, data = D.cities6;
-    const bw = (W - L - R) / data.length, sx = i => L + bw * i + bw * .2, sw = bw * .6, sy = v => T + (H - T - B) * (1 - v / max);
-    let s = ""; [0, 100, 200, 300].forEach(v => { s += `<line class="grid-l" x1="${L}" x2="${W - R}" y1="${sy(v)}" y2="${sy(v)}"/><text class="ax" x="${L - 8}" y="${sy(v) + 3}" text-anchor="end">${v}</text>`; });
-    data.forEach((d, i) => { s += `<rect class="bar" x="${sx(i)}" y="${sy(d.n)}" width="${sw}" height="${sy(0) - sy(d.n)}" rx="4" fill="${d.mode === "強制雙軌" ? "var(--c-after)" : "var(--c-before)"}" data-tip="${d.c}：${d.n} 件；實施委託估價 ${d.since}；${d.mode}"/><text class="val" x="${sx(i) + sw / 2}" y="${sy(d.n) - 6}" text-anchor="middle">${d.n}</text><text class="lbl" x="${sx(i) + sw / 2}" y="${H - 12}" text-anchor="middle">${d.c}</text>`; });
-    $("#cityChart").innerHTML = s;
-    $("#cityChart").insertAdjacentHTML("afterend", `<div class="legend"><span><i style="background:var(--c-after)"></i>強制雙軌</span><span><i style="background:var(--c-before)"></i>彈性雙軌</span></div>`);
-  })();
   const tip = $("#tip");
   document.addEventListener("mousemove", e => { const t = e.target.closest("[data-tip]"); if (t) { tip.textContent = t.dataset.tip; tip.classList.add("show"); tip.style.left = Math.min(e.clientX + 12, innerWidth - 270) + "px"; tip.style.top = (e.clientY + 14) + "px"; } else tip.classList.remove("show"); });
 
-  $("#cityTable").innerHTML = U.table(["縣市", "案件數", "實施代金委託估價", "制度"], D.cities6.map(c => [c.c, `<span class="mono">${c.n}</span>`, c.since, `<span class="tag ${c.mode === "強制雙軌" ? "after" : "before"}">${c.mode}</span>`]));
-  $("#cityNote").textContent = D.cities6Note;
+  $("#cityTable").innerHTML = U.table(["縣市", "實施代金委託估價", "制度"], D.cities6.map(c => [c.c, c.since, `<span class="tag ${c.mode === "強制雙軌" ? "after" : "before"}">${c.mode}</span>`]));
   $("#sysTypes").innerHTML = D.systemTypes.map((t, i) => `<div class="card reveal num-card" style="--c:${["var(--c-after)", "var(--c-before)", "var(--ink-3)"][i]}"><span class="n">${["I", "II", "III"][i]}</span><h3>${t.t}</h3><p>${t.s}</p><p><b>執行縣市：</b>${t.who}</p><p class="muted" style="font-size:.84rem">${t.why}</p></div>`).join("");
   $("#modelTable").innerHTML = U.table(["模式", "計算方式", "執行縣市", "特色"], D.feeModels.map((m, i) => [m.t + (i === 0 ? ' <span class="tag fee">本站主軸</span>' : ""), `<span class="mono" style="font-size:.82rem">${m.f}</span>`, m.who, m.note]));
   $("#revSys").innerHTML = D.reviewSystems.map((r, i) => `<div class="card reveal"><span class="kicker">${["I", "II", "III"][i]}</span><h3 style="margin-top:6px">${r.t}</h3><p><b>${r.who}</b></p><p>${r.s}</p></div>`).join("");
