@@ -109,7 +109,7 @@
   function sensitivity(input) {
     const base = run(input).pingBack;
     const tests = [
-      { t: "更新後均價 ±10%", f: k => ({ ...input, after: { ...input.after, resPrice: input.after.resPrice * (1 + .1 * k), shopPrice: input.after.shopPrice * (1 + .1 * k) } }) },
+      { t: "更新後均價 ±10%（共負比固定不動）", f: k => ({ ...input, after: { ...input.after, resPrice: input.after.resPrice * (1 + .1 * k), shopPrice: input.after.shopPrice * (1 + .1 * k) } }) },
       { t: "共負比 ±5 點", f: k => ({ ...input, burdenRatio: input.burdenRatio - 5 * k }) },
       { t: "獎勵容積 ±10 點", f: k => ({ ...input, site: { ...input.site, bonus: Math.max(0, input.site.bonus + 10 * k) } }) },
       { t: "公設比 ±3 點", f: k => ({ ...input, after: { ...input.after, publicRatio: input.after.publicRatio - 3 * k } }) },
@@ -129,18 +129,18 @@
       "共同負擔占更新後總價的比例，這裡是你拉的假設值。", "實際共負比由實施者依提列標準提列、經審議會審議決定，每案不同；本站不給區間、不下結論。", "去共同負擔試算站照提列標準逐項算，再回來帶入。", "都市更新條例第 51 條、權利變換實施辦法第 19 條");
     const shopRatio = r.input.after.shopPrice / r.input.after.resPrice;
     if (r.input.after.hasShop) add("shop_ratio", (shopRatio < R.shopRange[0] || shopRatio > R.shopRange[1]) ? "note" : "ok", `店面與樓上單價倍數 ${f(shopRatio, 2)}`,
-      "一樓店面單價除以樓上住宅均價。", `常態 ${R.shopRange[0]} 至 ${R.shopRange[1]} 倍；臨路條件特殊時可偏離，但要有案例支撐。`, "找同路段新成屋的一樓成交對照。", "更新後 B 值：產品類型分別估價（教學門檻）");
+      "一樓店面單價除以樓上住宅均價。", `本站以 ${R.shopRange[0]} 至 ${R.shopRange[1]} 倍作為提醒範圍，不是標準；店面與樓上的價差隨路段、商效差異很大，要有同路段案例支撐。`, "找同路段新成屋的一樓成交對照。", "更新後 B 值：產品類型分別估價（教學門檻）");
     const pr = r.input.after.publicRatio;
     add("public_ratio", (pr < R.publicRange[0] || pr > R.publicRange[1]) ? "note" : "ok", `公設比 ${f(pr, 0)}%`,
-      "公設比決定銷售坪數，直接放大或縮小 B 值。", `常見 ${R.publicRange[0]}% 至 ${R.publicRange[1]}%。`, "公設比偏低時，銷坪比會偏低，B 值被低估；偏高則相反。", "更新後 B 值（教學門檻）");
+      "公設比決定銷售坪數，直接放大或縮小 B 值。", `本站以 ${R.publicRange[0]}% 至 ${R.publicRange[1]}% 作為提醒範圍（臺北市新建電梯大樓的常見水準），不是標準。`, "對照建築規劃的面積計算表。", "更新後 B 值（教學門檻）");
     const est = r.b.farTotal / r.input.site.bcr;
-    add("floors", Math.abs(est - r.input.after.floors) > 3 ? "note" : "ok", `容積率 ÷ 建蔽率 ≈ ${f(est, 1)} 層，規劃 ${r.input.after.floors} 層`,
-      "容積率除以建蔽率約等於樓層數。", "差距大代表建蔽率沒用滿或樓層數另有考量，要說明。", "回頭看建築規劃條件是否三家一致。", "形式要件：建築規劃條件一致性");
+    add("floors", Math.abs(est - r.input.after.floors) > 3 ? "note" : "ok", `容積率 ÷ 實設建蔽率 ≈ ${f(est, 1)} 層，規劃 ${r.input.after.floors} 層`,
+      "容積率除以實設建蔽率約等於樓層數。", "差距大代表建蔽率沒用滿或樓層數另有考量，要說明。", "回頭看建築規劃條件是否三家一致。", "形式要件：建築規劃條件一致性");
     const maxAdj = Math.max(...r.a.lots.map(l => Math.abs(l.adjSum)));
     add("a_spread", maxAdj > R.lotAdjMax ? "note" : "ok", `各宗調整率最大 ±${f(maxAdj, 1)}%`,
       "各宗與比準地的差異。", `調整幅度超過 ${R.lotAdjMax}% 的宗要有明確條件差異。`, "逐項看臨路、角地、地形的方向是否與現況一致。", "更新前 A 值：各宗單價差異是否有理由");
     add("floor_eff", "note", `樓層別效用比：示範假設`,
-      "各戶占比用到的樓層別與位置別效用比。", "本站用的是教學示範值，不是標準。實務上依個案的比較案例與使用情況由三家估價師查估，無電梯棟不會出現高樓層加分。", "看估價報告書的效用比表與其依據。", "不動產估價技術規則第十二章；全聯會第六號公報");
+      "各戶占比用到的樓層別與位置別效用比。", "本站用的是教學示範值，不是標準。實務上依個案的比較案例與使用情況由三家估價師查估，無電梯棟高樓層通常不加分。", "看估價報告書的效用比表與其依據。", "不動產估價技術規則第 124 條至第 128 條；全聯會第六號公報");
     const sr = Math.abs(r.settle) / r.myValue;
     add("settle", sr > R.settleWarn ? "note" : "ok", `我家找補 ${Math.round(r.settle / 10000).toLocaleString("zh-TW")} 萬元`,
       "選配價值與應分配價值的差額。", `找補超過分回價值的 ${R.settleWarn * 100}% 時，通常是選配坪數與分回價值不匹配。`, "調整選配坪數或樓層，讓找補縮小。", "分回比例與公平性");

@@ -11,7 +11,7 @@
 <meta name="description" content="依臺北市與新北市的共同負擔提列標準逐項試算：營建單價表、拆除、鑽探、地籍整理、估價費、貸款利息期間與利率、印花稅與營業稅、人事行政管理費率、銷售管理費級距、風險管理費率表。填案件條件就算出共負比，可帶入分回試算。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=8">
 </head>
 <body>
 
@@ -19,7 +19,7 @@
   <div class="container">
     <span class="kicker"><svg class="ic" aria-hidden="true"><use href="#i-crane"/></svg>第 4 站</span>
     <h1>共同負擔試算：照北市、新北的提列標準一項一項算</h1>
-    <p class="lede">共同負擔不是實施者說多少就是多少。臺北市有「費用提列總表」與「工程造價要項」，新北市有「提列共同負擔項目及金額基準」，每一項都有公式、費率或級距。這一站把兩套標準寫進規則庫，填案件條件就逐項算出金額，每一行都附公式與依據。算出來的是依提列上限的示範金額，不是任何案件的共負比結論；實際共負比由審議會逐項審議決定，每案不同。</p>
+    <p class="lede">共同負擔不是實施者說多少就是多少。臺北市有「費用提列總表」與「工程造價要項」，新北市有「提列共同負擔項目及金額基準」，每一項都有公式、費率或級距。這一站把兩套標準寫進規則庫，填案件條件就逐項算出金額，每一行都附公式與依據。算出來的是依提列上限的示範金額，不是任何案件的共負比結論；實際共負比由審議會逐項審議決定，每案不同。其他直轄市、縣市另有各自的提列基準，本站目前只收錄雙北。</p>
     <div class="where"><span class="tag c">工程費用 A</span><span class="tag c">權利變換費用 D</span><span class="tag c">貸款利息 G</span><span class="tag c">稅捐 H</span><span class="tag c">管理費用 I</span></div>
   </div>
 </section>
@@ -95,11 +95,11 @@
   </div>
 </section>
 
-<script src="assets/data.js?v=7"></script>
-<script src="assets/calc.js?v=7"></script>
-<script src="assets/burden.js?v=7"></script>
+<script src="assets/data.js?v=8"></script>
+<script src="assets/calc.js?v=8"></script>
+<script src="assets/burden.js?v=8"></script>
 <script src="../assets/icons.js?v=14"></script>
-<script src="assets/common.js?v=7"></script>
+<script src="assets/common.js?v=8"></script>
 <script>
 (function(){
   const D = window.RS, U = window.RSU, C = window.RSC, B = window.RSB, $ = U.$, $$ = U.$$;
@@ -108,7 +108,7 @@
   const r0 = C.run(calcS);
   const fresh = () => ({ city: calcS.city || "tpe", mode: "developer", Bval: Math.round(r0.b.B / 1e4),
     structure: "RC", grade: 2, floorsUp: calcS.after.floors, floorsDown: 3,
-    abovePing: Math.round(r0.b.farPing * D.extraRatio), belowPing: Math.round(r0.a.totalPing * 0.65 * 3), units: r0.units.length, oldPing: Math.round(r0.units.reduce((s, u) => s + u.bldgPing, 0)),
+    abovePing: Math.round(r0.b.farPing * D.grossRatio), belowPing: Math.round(r0.a.totalPing * 0.65 * 3), units: r0.units.length, oldPing: Math.round(r0.units.reduce((s, u) => s + u.bldgPing, 0)),
     cpi: 0, smart: 0, siteM2: Math.round(r0.a.totalPing * B.M2), owners: r0.units.length, publicPct: 0, landValue: Math.round(calcS.site.baseUnit * r0.a.totalPing * 0.35 / 1e4), neighbors: 60, apprCount: r0.units.length * 2 + calcS.site.lots.length,
     designPct: 6, planFee: 300, compensation: 500, bonusFee: 100, publicFacility: 0, farTransfer: 0, planChange: 0, trustFee: 300, ownRate: 1.725, loanRate: 2.5, selfRisk: false });
   let S = (U.param("b") && U.dec(U.param("b"))) || fresh();
@@ -122,7 +122,7 @@
     const c = { ...S, totalPing: S.abovePing + S.belowPing, Bval: S.Bval * 1e4 };
     const r = B.run(S.city, c);
     const R = B.CITY[S.city];
-    $("#basis").textContent = `${R.name}・${R.ver}。分母為${U.param("s") ? "試算頁帶來的基地" : "示範基地"}：更新後總價 B ${U.wanShort(c.Bval)}。`;
+    $("#basis").textContent = `${R.name}・${R.ver}。分母為${U.param("s") ? "試算頁帶來的基地" : "示範基地"}：更新後總價 B ${U.wanShort(c.Bval)}。營建單價為公告的標準單價，預設未做物價調整，地上總樓地板以容積樓地板的 ${D.grossRatio} 倍預設；首頁與分回試算預設的共負比 ${D.demo.burdenRatio}% 是另一個假設值，兩者都不是案件結論。`;
     $("#kpi").innerHTML = `<div class="kpi main"><span>共同負擔示範金額 C（各管理費率以上限代入）</span><b>${U.wanShort(r.C)}</b><small>占更新後總價約 ${r.ratio.toFixed(1)}%，示範值，非案件結論</small></div><div class="kpi"><span>營建單價（調整後）</span><b>${U.fmt(r.unit)}</b><small>元/坪</small></div><div class="kpi"><span>貸款期間 × 年利率</span><b>${r.months.toFixed(1)} 月</b><small>${(r.r * 100).toFixed(2)}%</small></div>`;
     const mx = Math.max(...Object.values(r.byGroup));
     $("#bars").innerHTML = Object.keys(r.groups).filter(g => r.byGroup[g]).map(g => `<div class="br"><span>${g} ${r.groups[g]}</span><div class="bar"><i style="width:${r.byGroup[g] / mx * 100}%"></i></div><b>${U.wanShort(r.byGroup[g])}<br><span class="muted" style="font-size:.7rem">占 C ${(r.byGroup[g] / r.C * 100).toFixed(1)}%</span></b></div>`).join("");

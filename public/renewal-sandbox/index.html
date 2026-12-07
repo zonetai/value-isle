@@ -12,7 +12,7 @@
 <meta name="description" content="都市更新權利變換分配的試算與審查網站：更新前權值、更新後總價、共同負擔、分回四個數字怎麼串，填自家條件三情境看分回坪數與找補，共同負擔逐項拆解，審議委員的檢核清單。中泰不動產智庫整理。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=8">
 </head>
 <body>
 
@@ -90,10 +90,10 @@
   </div>
 </section>
 
-<script src="assets/data.js?v=7"></script>
-<script src="assets/calc.js?v=7"></script>
+<script src="assets/data.js?v=8"></script>
+<script src="assets/calc.js?v=8"></script>
 <script src="../assets/icons.js?v=14"></script>
-<script src="assets/common.js?v=7"></script>
+<script src="assets/common.js?v=8"></script>
 <script>
 (function(){
   const D = window.RS, U = window.RSU, C = window.RSC, $ = U.$, $$ = U.$$;
@@ -141,7 +141,7 @@
       </g>
       <text x="200" y="195" text-anchor="middle" class="sub">更新後總價 B ＝ ${U.wanShort(B)}</text>
       <text x="200" y="225" text-anchor="middle" class="lbl">地主分回 ${(r.ownerShare * 100).toFixed(0)}%　共負比 ${ratio}%</text>`;
-    $("#balanceCap").innerHTML = `<b>示範基地・四宗四十戶</b><span>共負比 ${ratio}%、更新後均價 ${price} 萬/坪時，示範戶（${D.demo.me}，更新前 ${r.my.bldgPing} 坪）分回約 <b style="color:#fff;font-size:1rem">${r.pingBack.toFixed(1)} 坪</b>。均價變動主要影響分回「價值」，分回「坪數」跟著共負比與獎勵容積走。</span>`;
+    $("#balanceCap").innerHTML = `<b>示範基地・四宗四十戶</b><span>共負比 ${ratio}%、更新後均價 ${price} 萬/坪時，示範戶（${D.demo.me}，更新前 ${r.my.bldgPing} 坪）分回約 <b style="color:#fff;font-size:1rem">${r.pingBack.toFixed(1)} 坪</b>。這裡把共負比與均價當成兩個獨立的假設值來拉；實務上均價愈高，共負比通常愈低，兩者要一起看。</span>`;
   }
   const bd = $("#bd"), bp = $("#bp");
   const upd = () => { $("#bdOut").textContent = bd.value + "%"; $("#bpOut").textContent = bp.value + " 萬/坪"; draw(+bd.value, +bp.value); };
