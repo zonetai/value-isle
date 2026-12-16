@@ -60,6 +60,20 @@
 
 兩個姊妹站共用主站的線條圖示 `public/assets/icons.js`（頁面裡寫的是 `../assets/icons.js`）。改了姊妹站 `assets/` 裡的樣式或程式，記得把各頁 `?v=` 的版本號加 1，瀏覽器才會抓新檔。
 
+## 蓋高樓排行榜
+
+玩家在遊戲結束時自己取暱稱、按「送出」才會上傳；榜單分「本週」（台灣時間星期一開始）與「歷史」，每台裝置取最好的一局。
+
+- `lib/stack-rules.mjs`：疊樓板的規則，遊戲與伺服器共用。**改規則只改這裡**，兩邊不一致會讓正常玩家上不了榜；改完跑 `npm test`
+- `lib/server/tower.ts`：開局通行證、重算層數、時間檢查、次數限制、暱稱過濾（`BLOCKED`）、查榜
+- `app/api/tower/`：`run`（開局）、`score`（送出）、`leaderboard`（查榜，CDN 快取 15 秒）
+- `db/migrations/`：資料表。新增一個編號較大的 `.sql`，Vercel 建置時會自動套用；已經上線的檔案不要改
+- 資料庫在對外資料庫 `zonetai_public` 的 `value_isle`，連線用 Vercel Production 的 `DATABASE_URI`、`DATABASE_SCHEMA`（由中控產生）。沒設定或連不上時，遊戲與網站其他頁面照常
+- 只存暱稱、層數、時間與裝置隨機代碼的雜湊；網路位址只存雜湊，用來限制送出次數，有人送出新成績時會清掉一天前的
+- 要把某位玩家從榜上拿掉：`update value_isle.tower_players set hidden = true where name = '…';`
+
+本機測試用自己的 Postgres，不要連正式資料庫：在資料庫建好 `value_isle` schema，設定 `DATABASE_URI` 指向它，跑 `npm run db:migrate` 再 `npm run dev`。
+
 ## 每日自動更新
 
 每天 6:00 與 17:30 由不關機電腦上的 Claude 排程執行（傍晚場只補當天下午的新消息）：搜新聞、更新 `data/daily.ts`（含情境推演的目前方向），跑 `npm run check:daily` 通過才推上 `main`。任務說明在 `docs/daily-task-prompt.md`。

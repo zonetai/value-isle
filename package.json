@@ -8,19 +8,24 @@
     "build": "next build",
     "start": "next start -p 3301",
     "typecheck": "tsc --noEmit",
+    "db:migrate": "node scripts/db-migrate.mjs",
+    "test": "node --experimental-strip-types --no-warnings --test scripts/stack-rules.test.mjs",
     "check:daily": "node --experimental-strip-types --no-warnings scripts/check-daily.mts"
   },
   "engines": {
     "node": ">=22"
   },
   "dependencies": {
+    "@vercel/functions": "4.0.1",
     "next": "16.4.6",
+    "pg": "8.23.1",
     "react": "19.2.6",
     "react-dom": "19.2.6",
     "three": "0.160.0"
   },
   "devDependencies": {
     "@types/node": "24.12.3",
+    "@types/pg": "8.23.1",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "typescript": "6.0.3"

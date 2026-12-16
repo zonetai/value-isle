@@ -2,5 +2,5 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "regions": ["hnd1"],
-  "buildCommand": "npm run check:daily && next build"
+  "buildCommand": "npm run check:daily && npm run db:migrate && next build"
 }
