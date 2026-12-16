@@ -3,14 +3,13 @@
 一塊地的價格，從四層看起：**國際海象、政策氣候、市場潮位、個別條件**。
 中泰不動產智庫整理的互動網站，讓一般人用估價師的視角看市場行情、政策動態、國際局勢與個別條件。
 
-正式網址：https://zonetai.com/value-isle （官網把 `/value-isle/*` 轉接到這個 repo 的 GitHub Pages：https://zonetai.github.io/value-isle/ ，該副本標為不收錄）
+正式網址：https://value-isle.zonetai.com （舊網址 `zonetai.com/value-isle/*` 已公告過，由官網轉址過來，那段轉址要一直留著；`vercel.app` 的副本標為不收錄）
 
 ## 架構
 
-- Next.js（App Router）＋ React，靜態匯出（`output: "export"`）後由 GitHub Actions（`.github/workflows/pages.yml`）發布到 GitHub Pages；`basePath` 是 `/value-isle`
+- Next.js（App Router）＋ React，部署在 Vercel（中泰團隊的 `value-isle` 專案），函式區域是東京 `hnd1`（`vercel.json`），跟對外資料庫 `zonetai_public` 同一區
 - 每一頁的文字內容在建置時就寫進網頁（搜尋引擎與 AI 搜尋不跑 JavaScript 也讀得到）；季節切換、篩選、播放、3D 島嶼、情境推演等互動在瀏覽器端
-- 匯出後每頁是 `daily.html` 這種檔案，所以舊網址 `daily.html#layer-ind` 照樣能開；官網那邊把乾淨網址（`/value-isle/daily`）對應到 `daily.html`
-- 靜態匯出不支援 next.config 的 redirects、rewrites、headers；新增頁面時，記得在官網（Zonetai_Brand-Website 的 next.config.ts）的頁面清單加上名字
+- 舊網址（`daily.html`、`/value-isle/daily`）在 `next.config.ts` 轉址到新網址
 - 兩個姊妹站維持靜態網頁，原樣放在 `public/` 底下，網址不變
 
 ## 主站頁面
@@ -35,23 +34,23 @@
 - 手記、小測題庫、路人小知識：`data/knowledge.ts`
 - 圖示：`data/icons.ts`（自繪線條 icon）。`data/site.ts` 的 `icon`／`ico` 欄位填這裡的名稱，例如 `ico:"bank"`
 - 3D 島嶼：`lib/island-scene.js`；樣式：`app/globals.css`
-- 站內連結寫路徑，例如 `"/daily"`，網址前綴 `/value-isle` 會自動加上
+- 站內連結寫路徑，例如 `"/daily"`
 - 辭典（`data/site.ts` 的 `glossary`）裡的名詞，會在各頁內文第一次出現時加上虛線「名詞小註」
 
-改完推上 `main`，GitHub Actions 會先跑每日資料檢查、再建置發布（約 2 分鐘）；檢查或建置失敗就不發布，網站維持上一版。到 repo 的 Actions 頁面看結果。
+改完推上 `main`，Vercel 會先跑每日資料檢查、再建置發布；檢查或建置失敗就不發布，網站維持上一版。到 Vercel 專案的 Deployments 頁面看結果。
 
 ## 姊妹站：容積代金學堂（`public/far-payment/`）
 
-容積移轉與容積代金的學習網站，線上版 https://zonetai.com/value-isle/far-payment/ 。九站學習路線：故事、法令、縣市、估價試算、範本、審議與找碴、標購、數據、小測。
+容積移轉與容積代金的學習網站，線上版 https://value-isle.zonetai.com/far-payment/ 。九站學習路線：故事、法令、縣市、估價試算、範本、審議與找碴、標購、數據、小測。
 
 - `public/far-payment/assets/data.js`：全站內容（時間軸、縣市、範本規則、題庫、辭典、示範案）
 - `public/far-payment/assets/calc.js`：雙情境土地開發分析計算與檢核引擎（示範案數字與 114 上期末考解答檔一致）
 - `public/far-payment/assets/scene.js`：首頁雙塔場景；`common.js`、`style.css` 為共用程式與樣式
-- 新增頁面時照樣加 canonical 與 github.io 的 noindex 腳本
+- 新增頁面時照樣加 canonical 與 vercel.app 的 noindex 腳本
 
 ## 姊妹站：權變沙盤（`public/renewal-sandbox/`）
 
-都市更新權利變換分配的學習與試算網站，線上版 https://zonetai.com/value-isle/renewal-sandbox/ 。五站：計算鏈、市價怎麼決定、分回試算、共同負擔試算、法規依據；首頁依地主、實施者、專業服務者三條路線進站。另有「十分鐘看懂權利變換」投影片導覽（`intro.html`，22 張、可自動播放、附講稿，投影片內容在該頁的 `S` 陣列）。架構與分期見 `public/renewal-sandbox/PLAN.md`。
+都市更新權利變換分配的學習與試算網站，線上版 https://value-isle.zonetai.com/renewal-sandbox/ 。五站：計算鏈、市價怎麼決定、分回試算、共同負擔試算、法規依據；首頁依地主、實施者、專業服務者三條路線進站。另有「十分鐘看懂權利變換」投影片導覽（`intro.html`，22 張、可自動播放、附講稿，投影片內容在該頁的 `S` 陣列）。架構與分期見 `public/renewal-sandbox/PLAN.md`。
 
 - `public/renewal-sandbox/assets/data.js`：全站內容（示範基地、燈號文字、審查清單、辭典）
 - `public/renewal-sandbox/assets/calc.js`：A、B、C 與分回的計算引擎、三情境、敏感度、燈號；規則庫 `RULES` 與計算分離
@@ -69,7 +68,7 @@
 
 ```bash
 npm install
-npm run dev        # http://localhost:3301/value-isle
+npm run dev        # http://localhost:3301
 npm run build      # 正式建置
 npm run check:daily
 ```

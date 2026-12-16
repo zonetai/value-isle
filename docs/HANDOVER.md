@@ -1,5 +1,7 @@
 # 價值島改版交接（給所長的 Claude Code）
 
+> **這份是 2026-11-23 改版當時的紀錄。** 部署方式之後已改：網站搬到 Vercel，正式網址是 https://value-isle.zonetai.com ，不再用 GitHub Pages、靜態匯出與 basePath。現況以 `README.md` 為準。
+
 > 撰寫：宗淳（2026-11-23）。**切換已於 2026-11-23 完成**（main 0d91977，GitHub Pages 來源已改成 GitHub Actions，官網轉接也已更新）。
 > 請 Claude Code 先完整讀完這份文件與 `README.md`，再動手。**第五節的切換步驟已經做過，不要再執行。**
 

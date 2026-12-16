@@ -1,11 +1,8 @@
 import { DATA } from "@/data/site";
 import { DAILY } from "@/data/daily";
 
-/** 網址前綴，要跟 next.config.ts 的 basePath 一致。<Link> 會自動加；一般 <a>、location.href 要自己加 */
-export const BASE = "/value-isle";
-export const withBase = (path: string) => (path.startsWith("/") ? BASE + (path === "/" ? "" : path) : path);
 /** 正式網址（搜尋引擎收錄、分享用） */
-export const SITE_URL = "https://zonetai.com" + BASE;
+export const SITE_URL = "https://value-isle.zonetai.com";
 
 export type LayerId = "policy" | "intl" | "market" | "ind";
 export type Layer = (typeof DATA.layers)[number];
@@ -26,10 +23,10 @@ export const fmtDate = (d: string) => {
 };
 
 /**
- * 每頁的 metadata：標題、說明、正式網址（canonical 一律指向 zonetai.com/value-isle，
- * 這樣 github.io 的副本不會跟官網搶搜尋排名）
+ * 每頁的 metadata：標題、說明、正式網址（canonical 一律指向 value-isle.zonetai.com，
+ * 這樣 vercel.app 的副本不會搶搜尋排名）
  */
-/** 分享到 LINE、Facebook 時的縮圖（public/og.jpg，1200×630）；網址相對於 metadataBase（zonetai.com/value-isle/） */
+/** 分享到 LINE、Facebook 時的縮圖（public/og.jpg，1200×630）；網址相對於 metadataBase（value-isle.zonetai.com） */
 export const OG_IMAGE = { url: "og.jpg?v=20261127", width: 1200, height: 630, alt: "價值島：一塊地的價格，從四層看起" };
 
 /** 蓋高樓遊戲的分享縮圖（public/og-tower.jpg） */

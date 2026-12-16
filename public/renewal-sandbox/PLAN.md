@@ -3,7 +3,7 @@
 價值島第二個姊妹站。一句話：**把自己家的條件填進去，看估價師怎麼算分回。**
 
 - 資料夾：`renewal-sandbox/`（與 `far-payment/` 平行）
-- 線上位置：`https://zonetai.com/value-isle/renewal-sandbox/`
+- 線上位置：`https://value-isle.zonetai.com/renewal-sandbox/`
 - 署名：中泰不動產智庫；導覽列右側「回價值島」，與代金學堂相同
 
 ---
@@ -228,10 +228,10 @@
 
 ## 捌、技術與效能目標
 
-- 靜態 HTML、原生 JavaScript、無建置步驟，與現有兩站一致，GitHub Pages 自動發布。
+- 靜態 HTML、原生 JavaScript、無建置步驟，與現有兩站一致，Vercel 自動發布。
 - 首載 1 MB 內，無外部字型（沿用系統字型），無第三方腳本。
 - Lighthouse 四項目標 90 以上，手機優先。
-- 每頁加 canonical 與 github.io 的 noindex 腳本，與代金學堂相同。
+- 每頁加 canonical 與 vercel.app 的 noindex 腳本，與代金學堂相同。
 - 網址參數分享：`calc.html?s=<base64 json>`；長度超過 2,000 字時改存 localStorage 並提示。
 - 列印樣式 `@media print`：隱藏導覽與互動元件，一頁 A4。
 - 改 `assets/` 後各頁 `?v=` 加 1。

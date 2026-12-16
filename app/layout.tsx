@@ -44,8 +44,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="zh-Hant" className="no-js" suppressHydrationWarning>
       <head>
-        {/* 同一份內容只讓搜尋引擎收錄官網 zonetai.com/value-isle；GitHub Pages 的副本標為不收錄 */}
-        <script dangerouslySetInnerHTML={{ __html: `if(/\\.(github\\.io|vercel\\.app)$/.test(location.hostname)){var m=document.createElement("meta");m.name="robots";m.content="noindex, follow";document.head.appendChild(m);}` }} />
+        {/* 同一份內容只讓搜尋引擎收錄正式網址 value-isle.zonetai.com；vercel.app 的副本標為不收錄 */}
+        <script dangerouslySetInnerHTML={{ __html: `if(/\\.vercel\\.app$/.test(location.hostname)){var m=document.createElement("meta");m.name="robots";m.content="noindex, follow";document.head.appendChild(m);}` }} />
         <meta httpEquiv="Content-Security-Policy" content={CSP} />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

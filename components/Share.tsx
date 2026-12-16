@@ -1,19 +1,18 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { SITE_URL, BASE } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
 import { Icon } from "./Icon";
 import { useSite } from "./SiteProvider";
 
 /* ============================================================
    分享：手機上用系統的分享選單（LINE、訊息都在裡面）；
    電腦或不支援的瀏覽器跳出小選單：複製連結、分享到 LINE、分享到 Facebook。
-   網址一律用 zonetai.com/value-isle 的正式網址，不帶任何個人資料。
+   網址一律用 value-isle.zonetai.com 的正式網址，不帶任何個人資料。
    ============================================================ */
 export function pageUrl() {
   if (typeof window === "undefined") return SITE_URL;
   const p = window.location.pathname.replace(/\.html$/, "").replace(/\/$/, "");
-  const sub = p.startsWith(BASE) ? p.slice(BASE.length) : p;
-  return SITE_URL + sub + window.location.hash;
+  return SITE_URL + p + window.location.hash;
 }
 
 export async function copyText(t: string) {
