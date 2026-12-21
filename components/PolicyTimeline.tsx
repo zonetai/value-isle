@@ -7,8 +7,8 @@ import { Icon } from "./Icon";
 export type PolicyEvent = { when: string; cat: string; t: string; s: string; i: string; src?: string; url?: string; future?: boolean };
 
 const CAT_COLOR: Record<string, string> = {
-  信用管制: "var(--c-policy)", 稅制: "#b5452e", 交易限制: "#8a5a2b", 住宅政策: "var(--c-market)", 資訊透明: "var(--c-intl)",
-  利率: "var(--c-intl)", 國際: "#3a5f84", 都更危老: "var(--c-ind)", 其他: "var(--ink-3)", 近期動態: "var(--accent)", 追蹤中: "var(--ink-3)",
+  信用管制: "var(--c-policy)", 稅制: "#a3402a", 交易限制: "#7d5226", 住宅政策: "var(--c-market)", 資訊透明: "var(--c-intl)",
+  利率: "var(--c-intl)", 國際: "#3a5f84", 都更危老: "var(--c-ind)", 其他: "var(--ink-3)", 近期動態: "var(--accent)", 追蹤中: "var(--ink-2)",
 };
 const colorOf = (c: string) => CAT_COLOR[c] ?? "var(--ink)";
 
@@ -80,7 +80,7 @@ export function PolicyTimeline({ events }: { events: PolicyEvent[] }) {
             <div key={p.when + p.t} ref={(el) => { refs.current[i] = el; }} className={cls} style={{ "--c": colorOf(p.cat) } as React.CSSProperties}>
               <div className="when">{p.when}</div>
               <div className="card">
-                <span className="tag" style={{ background: colorOf(p.cat), color: "#fff" }}>{p.cat}</span> <b>{p.t}</b>
+                <span className="tl-cat">{p.cat}</span><b>{p.t}</b>
                 <p><G>{p.s}</G></p>
                 <div className="impact"><G>{p.i}</G></div>
                 {p.url && <div className="src"><a href={p.url} target="_blank" rel="noopener">{p.src} ↗</a></div>}

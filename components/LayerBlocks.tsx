@@ -38,59 +38,73 @@ export function PageHero({ title, en, children, badge, color, extra }: { title: 
   );
 }
 
-/** 各層頁面上方的「最新動態」：每日觀測裡屬於這一層的專題與快訊 */
-export function LayerDaily({ layer, title, desc, n = 4 }: { layer: string; title?: string; desc?: string; n?: number }) {
+/** 專題摘要只取第一句 */
+const firstLine = (t: string) => { const i = t.indexOf("。"); return i > 0 ? t.slice(0, i + 1) : t; };
+
+/** 各層頁面上方的「最新動態」：左邊是這一層正在追的專題，右邊是最新快訊 */
+export function LayerDaily({ layer, title, desc, n = 4, briefs = true }: { layer: string; title?: string; desc?: string; n?: number; briefs?: boolean }) {
   const L = layerOf(layer);
-  const items = DAILY.briefs.filter((b) => b.layer === layer).slice(0, n);
+  const items = briefs ? DAILY.briefs.filter((b) => b.layer === layer).slice(0, n) : [];
   const topics = DAILY.topics.filter((t) => t.layer === layer && !t.archived);
   if (!items.length && !topics.length) return null;
   return (
     <div className="layer-daily" id="layerDaily" style={{ "--c": L.hex } as React.CSSProperties}>
-      <div className="ld-head">
+      <header className="ld-head">
         <div>
-          <span className="ld-kicker">{L.name} · <span className="ld-d">{md(DAILY.updated)}</span> 更新</span>
+          <span className="kicker">Latest · {md(DAILY.updated)} 更新</span>
           <h2>{title ?? L.name + "的最新動態"}</h2>
-          <p>{desc ?? "每天早晚各整理一次，每則附出處與對估價的影響。"}</p>
         </div>
+        <p>{desc ?? "每日觀測裡屬於這一層的專題與快訊。每天早晚各整理一次，每則附出處與對估價的影響。"}</p>
         <Link className="ld-all" href={`/daily#layer-${layer}`}>看這一層全部動態 →</Link>
-      </div>
-      {topics.map((t) => (
-        <Link className="ld-topic" key={t.id} href={`/daily#${t.id}`}>
-          <span className="ld-label">專題</span>
-          <b>{t.title}</b>
-          <small>{t.status}</small>
-          <p><G>{t.summary}</G> <span className="go">看專題 →</span></p>
-        </Link>
-      ))}
-      <div className="ld-grid">
-        {items.map((b) => (
-          <article className="ld-item" key={b.url + b.t}>
-            <span className="date">{md(b.d)}</span>
-            <div>
-              {b.tag && <span className="ld-label">{b.tag}</span>}
-              <h3>{b.t}</h3>
-              <p><G>{b.s}</G></p>
-              {b.i && <div className="impact"><G>{b.i}</G></div>}
-              <div className="src"><SrcLink src={b.src} url={b.url} /></div>
-            </div>
-          </article>
-        ))}
+      </header>
+      <div className={!items.length ? "ld-cols topics-only" : topics.length ? "ld-cols" : "ld-cols one"}>
+        {topics.length > 0 && (
+          <div className="ld-topics">
+            <h3 className="ld-sub">正在追的專題</h3>
+            {topics.map((t) => (
+              <Link className="ld-topic" key={t.id} href={`/daily#${t.id}`}>
+                <small>{t.date}</small>
+                <b>{t.title}</b>
+                <p><G>{firstLine(t.summary ?? "")}</G></p>
+                <span className="go">看專題 →</span>
+              </Link>
+            ))}
+          </div>
+        )}
+        {items.length > 0 && <div className="ld-briefs">
+          <h3 className="ld-sub">最新快訊</h3>
+          {items.map((b) => (
+            <article className="ld-item" key={b.url + b.t}>
+              <div className="ld-m"><span className="date">{md(b.d)}</span>{b.tag && <span className="ld-tag">{b.tag}</span>}</div>
+              <div>
+                <h4>{b.t}</h4>
+                <p><G>{b.s}</G></p>
+                {b.i && <p className="ld-i"><span className="ld-ih">對估價的影響</span><G>{b.i}</G></p>}
+                <div className="src"><SrcLink src={b.src} url={b.url} /></div>
+              </div>
+            </article>
+          ))}
+        </div>}
       </div>
     </div>
   );
 }
 
-/** 「這一層的觀測項目」卡片 */
+/** 「這一層的觀測項目」：編號清單，每項附對估價的影響 */
 export function LayerItems({ layer }: { layer: string }) {
+  const L = layerOf(layer);
   return (
-    <div className="intl-grid" id="items">
-      {layerOf(layer).items.map((i) => (
-        <div className="card intl-card reveal" key={i.t}>
-          <h3>{i.t}</h3>
-          <p><G>{i.s}</G></p>
-          <div className="path"><span><G>{i.i}</G></span></div>
-        </div>
+    <ol className="obs-list" id="items" style={{ "--c": L.hex } as React.CSSProperties}>
+      {L.items.map((i, k) => (
+        <li key={i.t}>
+          <span className="obs-n">{String(k + 1).padStart(2, "0")}</span>
+          <div>
+            <h3>{i.t}</h3>
+            <p><G>{i.s}</G></p>
+          </div>
+          <p className="obs-i"><span className="obs-ih">對估價</span><G>{i.i}</G></p>
+        </li>
       ))}
-    </div>
+    </ol>
   );
 }

@@ -9,21 +9,19 @@ import { md, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta("估價氣象台", "四個儀表對應估價師每天在看的四股力量：資金活水、政策氣壓、市場潮位、條件分化。選一個市場季節，看指針與判讀怎麼變。", "/weather");
 
-/** 四層各自最新的一則每日觀測 */
+/** 四層各自最新的一則每日觀測：排在儀表正下方，一欄對一欄 */
 function DailyStrip() {
-  const order = ["intl", "policy", "market", "ind"];
   return (
     <div className="daily-strip" id="dailyStrip">
-      <div className="ds-head">最新觀測 · 更新至 {DAILY.updated}</div>
-      {order.map((id) => {
-        const L = DATA.layers.find((l) => l.id === id)!;
-        const list = DAILY.briefs.filter((b) => b.layer === id);
+      {DATA.gauges.map((g) => {
+        const L = DATA.layers.find((l) => l.id === g.id)!;
+        const list = DAILY.briefs.filter((b) => b.layer === g.id);
         const latest = list[0];
         return (
-          <Link key={id} className="card" href={L.page.includes("#") ? L.page : L.page + "#layerDaily"} style={{ "--c": L.hex } as React.CSSProperties}>
-            <span className={`tag ${L.cls}`}>{L.name}</span>
+          <Link key={g.id} className="ds-cell" href={L.page.includes("#") ? L.page : L.page + "#layerDaily"} style={{ "--c": L.hex } as React.CSSProperties}>
+            <span className="ds-k">{L.name}・最新動態</span>
             <b>{latest ? latest.t : "近期沒有新動態"}</b>
-            <small>{latest ? `${md(latest.d)}・共 ${list.length} 則` : ""}</small>
+            <small>{latest ? `${md(latest.d)}・這一層共 ${list.length} 則` : ""}<i aria-hidden="true">→</i></small>
           </Link>
         );
       })}
@@ -35,26 +33,36 @@ export default function WeatherPage() {
   return (
     <>
       <PageHero en="MARKET WEATHER" title="估價氣象台" extra={<SeasonPicker />}>
-        四個儀表，對應估價師每天在看的四股力量。目前所長判讀市場在「盤整」；也可以換個季節模擬看看，指針、天色與判讀會一起換。
+        四個儀表，對應估價師每天在看的四股力量。本所目前判讀市場在「{DATA.seasons[DATA.currentSeason].name}」；也可以切換季節，看指針、島上天色和判讀怎麼跟著變。
       </PageHero>
-      <section className="section" style={{ paddingTop: 36 }}>
+      <section className="section wx-body">
         <div className="container">
-          <Gauges />
-          <DailyStrip />
-          <div className="verdict">
-            <div className="card reveal">
+          <div className="wx-board">
+            <Gauges />
+            <DailyStrip />
+          </div>
+          <p className="wx-hint">點儀表可以打開這一層的觀測項目；點下方的最新動態會帶你到該層頁面。</p>
+
+          <div className="wx-verdict">
+            <div>
               <VerdictText />
               <FlowChain />
             </div>
-            <div className="card reveal">
+            <div>
               <h3>怎麼讀這四個儀表</h3>
-              <p style={{ fontSize: ".92rem" }}><G>{"「資金活水」與「政策氣壓」是一般因素，決定需求曲線的位置；「市場潮位」是區域因素與期日修正，決定比較法案例的水位；「條件分化」提醒估價師這一季要在個別因素上花多少篇幅。四個儀表都偏右時，是最容易做出過度樂觀估值的季節。"}</G></p>
-              <p className="disclaimer"><G>{"儀表數值為依季節設定的示意判讀，不是量化指標；更新季節判讀請改 data/site.ts 的 seasons。"}</G></p>
+              <p><G>{"「資金活水」與「政策氣壓」是一般因素，決定需求曲線的位置；「市場潮位」是區域因素與期日修正，決定比較法案例的水位；「條件分化」提醒估價師這一季要在個別因素上花多少篇幅。四個儀表都偏右時，是最容易做出過度樂觀估值的季節。"}</G></p>
+              <p className="disclaimer">儀表數值是依季節設定的示意判讀，不是量化指標。</p>
             </div>
           </div>
-          <div className="card reveal" style={{ marginTop: 18 }}>
-            <h3 style={{ fontFamily: "var(--serif)", fontSize: "1.3rem", fontWeight: 900, margin: "6px 0" }}>估價師每個月怎麼看一般因素</h3>
-            <p style={{ fontSize: ".95rem", color: "var(--ink-2)" }}><G>{DATA.macroMethod}</G></p>
+
+          <div className="wx-method">
+            <header className="hs-head hs-row">
+              <div>
+                <span className="kicker">Monthly method</span>
+                <h2>估價師每個月怎麼看一般因素</h2>
+              </div>
+              <p><G>{DATA.macroMethod}</G></p>
+            </header>
           </div>
         </div>
       </section>

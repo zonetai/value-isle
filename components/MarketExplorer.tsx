@@ -77,7 +77,7 @@ export function MarketExplorer({ trend }: { trend: React.ReactNode }) {
               return (
                 <g key={x.d}>
                   <text className="lbl" x={L - 8} y={y + rowH * 0.62} textAnchor="end">{x.d}</text>
-                  <rect className="bar-rect" x={L} y={y + 4} width={grown ? w : 0} height={rowH - 8} rx="6" fill="var(--c-market)" opacity={alpha.toFixed(2)} style={{ cursor: "pointer", transitionDelay: `${i * 50}ms` }} onClick={() => setCur(x)}>
+                  <rect className="bar-rect" x={L} y={y + 4} width={grown ? w : 0} height={rowH - 8} rx="1" fill="var(--c-market)" opacity={alpha.toFixed(2)} style={{ cursor: "pointer", transitionDelay: `${i * 50}ms` }} onClick={() => setCur(x)}>
                     <title>{`${x.d}：${pv} 萬/坪，${x.n} 件`}</title>
                   </rect>
                   <text className="val" x={L + w + 6} y={y + rowH * 0.62}>{pv}</text>

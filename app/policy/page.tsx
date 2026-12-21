@@ -24,7 +24,7 @@ export default function PolicyPage() {
       </PageHero>
       <section className="section" style={{ paddingTop: 28 }}>
         <div className="container">
-          <LayerDaily layer="policy" title="政策氣候的最新動態" />
+          <LayerDaily layer="policy" title="政策氣候正在追的專題" briefs={false} desc="每日觀測裡跟政策有關的專題。最新的政策快訊直接排在下面的時間軸最上方。" />
           <div className="section-head" style={{ marginTop: 8 }}>
             <div><h2>政策時間軸</h2><p><G>{"最新的在最上面，往下回溯到 2020 年的信用管制。標「近期動態」的事件來自每日觀測，附原文連結；按播放會從最早的事件一路亮到最新。"}</G></p></div>
           </div>
