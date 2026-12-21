@@ -1,9 +1,10 @@
 import { G } from "@/components/Gloss";
 import { DailyView } from "@/components/DailyView";
 import { Folio } from "@/components/LayerBlocks";
+import { Subscribe, SubscribedNotice } from "@/components/Subscribe";
 import { DAILY } from "@/data/daily";
 import { DATA } from "@/data/site";
-import { fmtDate, pageMeta } from "@/lib/site";
+import { fmtDate, MAIL_ON, pageMeta } from "@/lib/site";
 
 const LATEST_DAY = DAILY.briefs[0]?.d ?? DAILY.updated;
 const LATEST = DAILY.briefs.filter((b) => b.d === LATEST_DAY);
@@ -13,12 +14,13 @@ export const metadata = pageMeta("每日觀測", "每天早上與傍晚整理影
 export default function DailyPage() {
   return (
     <>
+      <SubscribedNotice />
       <section className="page-hero daily-hero">
         <div className="container daily-hero-grid">
           <div>
             <Folio en="DAILY BRIEFING" label="燈塔日誌" />
             <h1>每日觀測</h1>
-            <p><G>{"每天早上 6 點、傍晚 5 點半，把影響房地產價格的新聞整理成一則一則，依國際、政策、市場、個別條件四層分類，每則都附「對估價的影響」和原始出處。只整理、不預測，也不評論哪一方好壞。"}</G></p>
+            <p><G>{"每天早上 6 點、傍晚 5 點半，估價師把影響房價的新聞整理好，每則都寫出對估價的影響和出處。"}</G></p>
           </div>
           <aside className="dh-today" aria-label="最新一期">
             <div className="dh-top"><span>最新一期</span><b>{fmtDate(LATEST_DAY)}</b></div>
@@ -28,6 +30,7 @@ export default function DailyPage() {
               ))}
             </ul>
             <p>{DAILY.schedule}・目前有 {DAILY.briefs.length} 則快訊、{DAILY.topics.filter((t) => !t.archived).length} 個專題</p>
+            <Subscribe compact mail={MAIL_ON} />
           </aside>
         </div>
       </section>

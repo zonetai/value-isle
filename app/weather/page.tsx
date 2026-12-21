@@ -33,7 +33,7 @@ export default function WeatherPage() {
   return (
     <>
       <PageHero en="MARKET WEATHER" title="估價氣象台" extra={<SeasonPicker />}>
-        四個儀表，對應估價師每天在看的四股力量。本所目前判讀市場在「{DATA.seasons[DATA.currentSeason].name}」；也可以切換季節，看指針、島上天色和判讀怎麼跟著變。
+        四個儀表，是估價師每天在看的四股力量。切換季節，看指針和判讀怎麼跟著變。
       </PageHero>
       <section className="section wx-body">
         <div className="container">

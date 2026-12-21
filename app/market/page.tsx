@@ -54,7 +54,7 @@ export default function MarketPage() {
   return (
     <>
       <PageHero en="MARKET TIDES" title="市場潮位" badge="第 3 層・區域因素、期日修正" color="var(--c-market)">
-        資料直接取自內政部實價登錄：臺北市 12 個行政區的住宅大樓成交單價，加上 2023 年以來的逐季走勢。潮水漲到哪，一眼就看得出來。
+        內政部實價登錄：臺北市 12 區住宅大樓的成交單價，與 2023 年以來的逐季走勢。
       </PageHero>
       <section className="section" style={{ paddingTop: 36 }}>
         <div className="container">

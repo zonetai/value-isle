@@ -123,7 +123,6 @@ export function IslandHero() {
   const [openLayer, setOpenLayer] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const [tools, setTools] = useState({ labels: true, currents: true, pause: false });
-  const [meter, setMeter] = useState(false);
   const [tick, setTick] = useState(-1);
   const [touch, setTouch] = useState(false);
   const [mini, setMiniState] = useState(false);
@@ -307,9 +306,6 @@ export function IslandHero() {
     seasonNow.current = season;
     seasonFns.current.forEach((fn) => fn(season, DATA.seasons[season]));
     clearScenario();
-    setMeter(false);
-    const r = requestAnimationFrame(() => requestAnimationFrame(() => setMeter(true)));
-    return () => cancelAnimationFrame(r);
   }, [season, clearScenario]);
 
   /* 載入瀏覽器記住的狀態；觸控裝置換提示字；底部跑馬燈 */
@@ -355,9 +351,7 @@ export function IslandHero() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [startTour, clearScenario]);
 
-  const S = DATA.seasons[season];
   const sc = curSc ? DATA.scenarios.find((s) => s.id === curSc) ?? null : null;
-  const vals = S.gauges.map((v, i) => Math.max(0, Math.min(100, v + (sc ? sc.d[i] : 0))));
   const tool = (t: "labels" | "currents" | "pause" | "spots" | "bird" | "home" | "tour") => {
     if (t === "spots") { setListOpen(!listOpen); return; }
     const a = api.current; if (!a) return;
@@ -728,20 +722,7 @@ export function IslandHero() {
       <div className="hero-panel left">
         <span className="kicker">中泰不動產智庫</span>
         <h1>一塊地的價格，<br /><em>從四層看起。</em></h1>
-        <p className="lede"><G>估價師看價格，不只看成交。外海的國際海象、天上的政策氣候、岸邊的市場潮位，最後才落到島上這塊地本身的條件。點島上的建物與船看勘查筆記，或在下方選一個「如果…」，看四層怎麼連動。</G></p>
-        <div className="layer-meter" id="layerMeter">
-          {DATA.gauges.map((g, i) => {
-            const d = sc ? sc.d[i] : 0;
-            return (
-              <div key={g.id} style={{ "--c": g.color } as React.CSSProperties}>
-                <span><Icon name={g.ico} />{g.name}</span>
-                <span className="bar"><i style={{ width: meter ? vals[i] + "%" : 0 }} /></span>
-                <b>{vals[i]}{d ? <em className={d > 0 ? "up" : "dn"}>{d > 0 ? "+" : "−"}{Math.abs(d)}</em> : null}</b>
-              </div>
-            );
-          })}
-        </div>
-        <div className="note" id="seasonNote"><G>{S.note}</G></div>
+        <p className="lede"><G>估價師看價格，先看外海的國際海象、天上的政策氣候、岸邊的市場潮位，最後才看島上這塊地本身。</G></p>
         <div className="cta">
           <button className="btn walk-cta" onClick={enterWalk}>
             <span className="wc-fig" aria-hidden="true" dangerouslySetInnerHTML={{ __html: WALK_FIG }} />

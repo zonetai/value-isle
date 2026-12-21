@@ -1,6 +1,9 @@
 import { DATA } from "@/data/site";
 import { DAILY } from "@/data/daily";
 
+/** Email 訂閱是否開放：正式站要在 Vercel 設好 Resend 的環境變數才顯示表單；本機開發一律顯示，方便看版面 */
+export const MAIL_ON = process.env.NODE_ENV !== "production" || Boolean(process.env.RESEND_API_KEY && process.env.RESEND_SEGMENT_ID);
+
 /** 正式網址（搜尋引擎收錄、分享用） */
 export const SITE_URL = "https://value-isle.zonetai.com";
 
@@ -47,7 +50,8 @@ export const pageMeta = (title: string | null, description: string, path: string
 export const dataAsOf = () => (DAILY.updated > DATA.asOf ? DAILY.updated : DATA.asOf);
 
 /**
- * 導覽：十頁收成六區。有子頁的區（四層市場、學估價）在頁首下方顯示分頁列；
+ * 導覽：五區。每日觀測是天天看的主線；四層市場是看懂新聞的框架；學估價放手記、身分與小測。
+ * 有子頁的區（四層市場、學估價）在頁首下方顯示分頁列；
  * 「關於」放在頁尾與手機選單最後。
  */
 export const NAV: { label: string; en: string; href: string; children?: { href: string; label: string }[] }[] = [
@@ -62,11 +66,11 @@ export const NAV: { label: string; en: string; href: string; children?: { href: 
       { href: "/market", label: "市場潮位" },
     ],
   },
-  { label: "估價師手記", en: "NOTES", href: "/notes" },
   {
-    label: "學估價", en: "LEARN", href: "/roles",
+    label: "學估價", en: "LEARN", href: "/notes",
     children: [
-      { href: "/roles", label: "我是誰" },
+      { href: "/notes", label: "估價師手記" },
+      { href: "/roles", label: "依身分讀" },
       { href: "/drill", label: "小測與辭典" },
     ],
   },

@@ -12,8 +12,9 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL + "/"),
   title: { default: "價值島｜中泰不動產智庫的市場觀測站", template: "%s｜價值島" },
-  description: "一塊地的價格，從四層看起：國際海象、政策氣候、市場潮位、個別條件。中泰不動產智庫整理的互動式市場觀測站。",
+  description: "中泰不動產智庫的房市觀測站：每天早上 6 點、傍晚 5 點半，估價師把影響房價的新聞整理好，每則都寫出對估價的影響。",
   applicationName: "價值島",
+  alternates: { types: { "application/rss+xml": [{ url: "/feed.xml", title: "價值島・燈塔日誌" }] } },
   openGraph: { siteName: "價值島｜中泰不動產智庫", locale: "zh_TW", type: "website", images: [OG_IMAGE] },
   twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
 };
@@ -28,7 +29,8 @@ const FONTS = "https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:wght@700;
 /* 內容安全政策：只允許本站的腳本與資源、Google Fonts 的字型；不允許外嵌物件、改寫 base、送出表單 */
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  /* 本機開發時 React 需要 eval 才能顯示除錯資訊；正式站不開 */
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'"}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data: blob:",

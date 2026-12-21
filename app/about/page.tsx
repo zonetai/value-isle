@@ -11,7 +11,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero en="ABOUT" title="關於價值島">
-        一個由中泰不動產智庫整理的市場觀測站。目的不是報明牌，而是把估價師看價格的方法攤開來：先看海、看天、看潮，最後才拿尺量這塊地。
+        中泰不動產智庫整理的市場觀測站：不報明牌，只把估價師看價格的方法攤開來。
       </PageHero>
       <section className="section about-body">
         <div className="container">

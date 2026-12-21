@@ -3036,3 +3036,73 @@ a.scene-hint b{color:var(--accent);font-weight:600;letter-spacing:.06em}
 .factdeck .btn.ghost:hover,.hm-grid .factdeck .btn.ghost:hover{background:#fff;color:var(--accent-ink);border-color:#fff}
 .factdeck .btn.ghost .ic{color:inherit}
 @media (max-width:900px){.quiz{grid-template-columns:1fr;gap:40px}}
+
+/* ---------- 第二輪：對齊與換行 ----------
+   中文標題與導言：只在標點處換行（keep-all），太長的片段才任意斷（overflow-wrap:anywhere），
+   避免「也可以切換／季節」這種把詞拆開、右邊還留一大塊空白的斷法。內文維持一般斷行。 */
+h1,h2,h3,h4,.page-hero p,.hs-head p,.hero-panel .lede,.ld-head p,.section-head p,.kicker,
+.btn,.lean,.sc-deltas span,.tl-cat,.nc-layer,.ds-k,.dv-filter button,.q-opts button,.rx-i b{
+  word-break:keep-all;overflow-wrap:anywhere}
+.page-hero p,.hs-head p,.hero-panel .lede{text-wrap:pretty}
+.page-hero p{max-width:44em}
+
+/* 情境卡的四個增減：名稱與數字上下置中對齊，「不變」與數字同一條線、同樣大小 */
+.sc-deltas span{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;line-height:1.3;min-height:36px}
+.sc-deltas b,.sc-deltas .flat b{font-family:var(--num);font-size:.92rem;font-weight:500;line-height:1.3}
+.sc-deltas .flat b{font-family:var(--sans);font-size:.82rem;color:var(--ink-3);letter-spacing:.04em}
+.sc-deltas .up b{color:#a3402a}.sc-deltas .dn b{color:#2e6b5c}
+/* 「目前：較可能」標籤改成扁平線框 */
+.lean{background:none!important;border:1px solid currentColor;border-radius:2px;padding:2px 8px;font-weight:500;line-height:1.5}
+.lean::before{width:6px;height:6px}
+.lean.hot{color:#a3402a}.lean.warm{color:#84501b}.lean.mid{color:#3a5f84}.lean.cold{color:var(--ink-3)}
+.sc-lean{align-items:baseline}
+.gl{word-break:keep-all}
+
+/* ---------- 第二輪：首頁重排（每天看 → 學估價）＋訂閱 ---------- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hl-date{font-family:var(--num);font-size:.84rem!important;letter-spacing:.04em;color:var(--ink-3)!important;margin:0 0 18px!important}
+.subscribe{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.subscribe .sub-h{display:block;font-family:var(--serif);font-weight:900;font-size:1.02rem;letter-spacing:.06em;margin-bottom:10px}
+.sub-form{display:flex;gap:0;max-width:26rem}
+.sub-form input[type=email]{flex:1;min-width:0;height:42px;padding:0 12px;border:1px solid var(--line-2);border-right:0;border-radius:2px 0 0 2px;background:var(--surface);font:inherit;font-size:.92rem;color:var(--ink)}
+.sub-form input[type=email]:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.sub-form .btn{height:42px;border-radius:0 2px 2px 0;padding:0 18px;flex:none}
+.sub-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.sub-note{font-size:.78rem!important;line-height:1.7!important;color:var(--ink-3)!important;margin:8px 0 0!important;max-width:26rem}
+.sub-note a{color:var(--accent);text-underline-offset:2px}
+.sub-ok{font-size:.9rem;color:var(--accent-ink);background:var(--accent-tint);padding:10px 12px;margin:0;border-left:2px solid var(--accent)}
+.sub-err{font-size:.84rem;color:#a3402a;margin:8px 0 0}
+.subscribe.compact{margin-top:16px;padding-top:14px}
+
+.learn-links{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.learn-links li+li{border-left:1px solid var(--line)}
+.learn-links a{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:18px 20px 20px;text-decoration:none;color:var(--ink);height:100%;transition:background .2s}
+.learn-links li:first-child a{padding-left:0}
+.learn-links b{font-family:var(--serif);font-weight:900;font-size:1.06rem;letter-spacing:.06em}
+.learn-links span{grid-column:1;font-size:.84rem;line-height:1.7;color:var(--ink-2)}
+.learn-links i{grid-row:1;grid-column:2;font-style:normal;color:var(--accent)}
+.learn-links a:hover b{color:var(--accent)}
+@media (max-width:900px){
+  .learn-links{grid-template-columns:1fr 1fr}
+  .learn-links li:nth-child(3){border-left:0}
+  .learn-links li:nth-child(n+3){border-top:1px solid var(--line)}
+  .learn-links li:nth-child(3) a{padding-left:0}
+}
+@media (max-width:520px){
+  .learn-links{grid-template-columns:1fr}
+  .learn-links li+li{border-left:0;border-top:1px solid var(--line)}
+  .learn-links a{padding-left:0}
+}
+.drill-facts{margin-top:64px}
+.drill-facts .factdeck{margin:0;background:var(--accent-ink);border-radius:2px;color:#eef3f2}
+.drill-facts .fd-side .kicker{color:#b9d3d0}
+.drill-facts .fd-side small{color:#9fb4b2;font-family:var(--num)}
+.notes-disc{margin-top:40px}
+.sub-notice{background:#fbeee9;color:#7a2e1d;font-size:.9rem;padding:12px 0;border-bottom:1px solid var(--line)}
+.sub-notice.ok{background:var(--accent-tint);color:var(--accent-ink)}
+.dh-today .subscribe{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.dh-today .sub-form .btn{padding:0 14px}
+/* 頁首 Logo 旁的字：名稱與副標貼近，整組跟 Logo 垂直置中 */
+.brand>span{display:flex;flex-direction:column;justify-content:center;gap:3px}
+.brand b{line-height:1.15}
+.brand small{line-height:1.3}

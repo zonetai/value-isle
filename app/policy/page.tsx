@@ -20,7 +20,7 @@ export default function PolicyPage() {
   return (
     <>
       <PageHero en="POLICY CLIMATE" title="政策時間軸" badge="第 1 層・一般因素" color="var(--c-policy)">
-        把近年影響不動產價格的政策一字排開，2025 年起的事件來自估價師每月追蹤的一般因素分析。按「播放」讓事件依時間一個個亮起，每一條都附「對估價的影響」。不評論政策好壞，只說它怎麼改變價格形成的方式。
+        近年影響房價的政策依時間排開，每一條都寫出它怎麼改變價格，不評論政策好壞。
       </PageHero>
       <section className="section" style={{ paddingTop: 28 }}>
         <div className="container">
