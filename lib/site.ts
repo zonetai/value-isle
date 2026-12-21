@@ -45,3 +45,33 @@ export const pageMeta = (title: string | null, description: string, path: string
 
 /** 頁尾的資料日期：取實價登錄整理日與每日觀測更新日較新的一個 */
 export const dataAsOf = () => (DAILY.updated > DATA.asOf ? DAILY.updated : DATA.asOf);
+
+/**
+ * 導覽：十頁收成六區。有子頁的區（四層市場、學估價）在頁首下方顯示分頁列；
+ * 「關於」放在頁尾與手機選單最後。
+ */
+export const NAV: { label: string; en: string; href: string; children?: { href: string; label: string }[] }[] = [
+  { label: "島嶼", en: "ISLAND", href: "/" },
+  { label: "每日觀測", en: "DAILY", href: "/daily" },
+  {
+    label: "四層市場", en: "FOUR LAYERS", href: "/weather",
+    children: [
+      { href: "/weather", label: "總覽・氣象台" },
+      { href: "/policy", label: "政策氣候" },
+      { href: "/global", label: "國際海象" },
+      { href: "/market", label: "市場潮位" },
+    ],
+  },
+  { label: "估價師手記", en: "NOTES", href: "/notes" },
+  {
+    label: "學估價", en: "LEARN", href: "/roles",
+    children: [
+      { href: "/roles", label: "我是誰" },
+      { href: "/drill", label: "小測與辭典" },
+    ],
+  },
+  { label: "蓋高樓", en: "TOWER", href: "/tower" },
+];
+export const ABOUT = { href: "/about", label: "關於" };
+/** 這個網址屬於哪一區 */
+export const navOf = (path: string) => NAV.find((n) => n.href === path || n.children?.some((c) => c.href === path));

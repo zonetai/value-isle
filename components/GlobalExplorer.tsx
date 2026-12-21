@@ -77,8 +77,8 @@ function buildSvg() {
   s += `<circle cx="${TX}" cy="${TY + 10}" r="92" fill="url(#fglow)"/>
     <g class="isle"><ellipse cx="${TX}" cy="${TY + 40}" rx="66" ry="20" fill="#bfe6f2"/><ellipse cx="${TX}" cy="${TY + 34}" rx="56" ry="17" fill="#e9d8a8"/><ellipse cx="${TX}" cy="${TY + 29}" rx="47" ry="13" fill="#7fbf63"/>
       <rect x="${TX - 34}" y="${TY - 18}" width="18" height="46" fill="#d9c7a6"/><rect x="${TX - 34}" y="${TY - 20}" width="18" height="4" fill="#b8a27c"/>
-      <rect x="${TX - 11}" y="${TY - 58}" width="22" height="88" fill="#e9eef3"/>${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${TX - 11}" y="${TY - 50 + i * 13}" width="22" height="4" fill="#2a6f97" opacity=".6"/>`).join("")}<rect x="${TX - 12}" y="${TY - 61}" width="24" height="4" fill="#7b4fa3"/>
-      <rect x="${TX + 16}" y="${TY - 8}" width="18" height="38" fill="#f2c9b6"/><rect x="${TX + 15}" y="${TY - 11}" width="20" height="4" fill="#7b4fa3"/>
+      <rect x="${TX - 11}" y="${TY - 58}" width="22" height="88" fill="#e9eef3"/>${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${TX - 11}" y="${TY - 50 + i * 13}" width="22" height="4" fill="#3a5f84" opacity=".6"/>`).join("")}<rect x="${TX - 12}" y="${TY - 61}" width="24" height="4" fill="#7a5a78"/>
+      <rect x="${TX + 16}" y="${TY - 8}" width="18" height="38" fill="#f2c9b6"/><rect x="${TX + 15}" y="${TY - 11}" width="20" height="4" fill="#7a5a78"/>
       <circle cx="${TX - 44}" cy="${TY + 22}" r="7" fill="#3f8f3a"/><circle cx="${TX + 44}" cy="${TY + 24}" r="6" fill="#4da043"/></g>
     <text class="nm" x="${TX}" y="${TY + 84}" text-anchor="middle">臺灣不動產價格</text>`;
   F.targets.forEach((t, i) => { const x = TX - 49 + (i % 2) * 51, y = TY + 96 + Math.floor(i / 2) * 26; s += `<rect x="${x}" y="${y}" width="47" height="21" rx="10.5" fill="#fff" stroke="#cfe3dc"/><text class="sb" x="${x + 23.5}" y="${y + 15}" text-anchor="middle">${esc(t)}</text>`; });

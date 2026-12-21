@@ -53,7 +53,7 @@ function TrendCard() {
 export default function MarketPage() {
   return (
     <>
-      <PageHero mark="tide" title="市場潮位" badge="第 3 層・區域因素、期日修正" color="var(--c-market)">
+      <PageHero en="MARKET TIDES" title="市場潮位" badge="第 3 層・區域因素、期日修正" color="var(--c-market)">
         直接接內政部實價登錄。臺北市 12 個行政區的住宅大樓成交單價，加上 2023 年以來的逐季走勢。潮水漲到哪，一眼看得出來。
       </PageHero>
       <section className="section" style={{ paddingTop: 36 }}>

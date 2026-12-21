@@ -2,7 +2,6 @@ import Link from "next/link";
 import { DAILY } from "@/data/daily";
 import { layerOf, md } from "@/lib/site";
 import { G } from "./Gloss";
-import { Icon } from "./Icon";
 
 /** 出處連結：有網址就開新分頁，附 ↗ */
 export function SrcLink({ src, url }: { src?: string; url?: string }) {
@@ -10,43 +9,31 @@ export function SrcLink({ src, url }: { src?: string; url?: string }) {
   return <a href={url} target="_blank" rel="noopener">{src} ↗</a>;
 }
 
-/** 頁首底部的波浪收邊 */
-const wavePath = (y: number, a: number) => `M0 ${y}q60 ${-a} 120 0${"t120 0".repeat(13)}V46H0z`;
-export function HeroWave() {
-  return (
-    <svg className="ph-wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true">
-      <path d={wavePath(19, 13)} fill="currentColor" opacity=".13" />
-      <path d={wavePath(28, 10)} fill="#fbf7f1" />
-    </svg>
-  );
-}
-
 /** 頁首最上面的報頭條：刊名與日期，像報紙每一版的版頭 */
 const WK = ["日", "一", "二", "三", "四", "五", "六"];
-export function Folio({ label }: { label?: string }) {
+export function Folio({ label, en }: { label?: string; en?: string }) {
   const [y, m, d] = DAILY.updated.split("-").map(Number);
   const wk = WK[new Date(DAILY.updated + "T00:00:00").getDay()];
   return (
     <div className="ph-folio">
-      <span>價值島{label ? `・${label}` : ""}</span>
-      <span>{y} 年 {m} 月 {d} 日　星期{wk}</span>
+      <span className="ph-en">VALUE ISLE{en ? ` · ${en}` : ""}</span>
+      {label && <span className="ph-zh">{label}</span>}
+      <span className="ph-date">{y} 年 {m} 月 {d} 日　星期{wk}</span>
     </div>
   );
 }
 
 /** 頁首：標題、說明、屬於第幾層；mark 是右側淡淡的層次浮水印圖示，extra 放在說明下面（例如季節選擇器） */
-export function PageHero({ title, children, badge, color, mark, extra }: { title: string; children: React.ReactNode; badge?: string; color?: string; mark?: string; extra?: React.ReactNode }) {
+export function PageHero({ title, en, children, badge, color, extra }: { title: string; en?: string; children: React.ReactNode; badge?: string; color?: string; mark?: string; extra?: React.ReactNode }) {
   return (
     <section className="page-hero">
       <div className="container">
-        <Folio />
+        <Folio en={en} />
         <h1>{title}</h1>
         <p><G>{children}</G></p>
         {badge && <div className="layer-badge" style={{ "--c": color } as React.CSSProperties}><i />{badge}</div>}
         {extra}
       </div>
-      {mark && <span className="ph-mark" aria-hidden="true"><Icon name={mark} /></span>}
-      <HeroWave />
     </section>
   );
 }

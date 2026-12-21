@@ -8,7 +8,7 @@ export const metadata = pageMeta("國際海象", "聯準會利率、新臺幣匯
 export default function GlobalPage() {
   return (
     <>
-      <PageHero mark="ship" title="國際海象" badge="第 2 層・一般因素" color="var(--c-intl)">
+      <PageHero en="GLOBAL CURRENTS" title="國際海象" badge="第 2 層・一般因素" color="var(--c-intl)">
         國際局勢不會直接出現在估價報告裡，但會透過資金成本、匯率、出口、營建成本與預期，一路流到估價師手上的參數。下面的傳導圖把這條路畫出來，卡片則逐一說明每股力量。
       </PageHero>
       <section className="section" style={{ paddingTop: 28 }}>

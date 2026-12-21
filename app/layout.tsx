@@ -18,11 +18,12 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
 };
 
-export const viewport: Viewport = { themeColor: "#fbf7f1" };
+export const viewport: Viewport = { themeColor: "#f7f5f0" };
 
-/* 字型：內文用各平台內建的中文字（iPhone 蘋方、Windows 微軟正黑、Android 思源黑體），不另外下載；
-   只下載標題用的霞鶩文楷（粗體）與數字用的 IBM Plex Mono。樣式表用腳本非同步載入，不擋住畫面。 */
-const FONTS = "https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap";
+/* 字型：標題用昭源宋體（粗）、內文用昭源黑體、英文與數字用 Outfit，都從 Google Fonts 載入；
+   中文字型由 Google 依頁面用到的字分片下載。樣式表用腳本非同步載入，不擋住畫面；
+   還沒載入前先用各平台內建的中文字（蘋方、微軟正黑體）。 */
+const FONTS = "https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:wght@700;900&family=Chiron+Hei+HK:wght@400;500;700&family=Outfit:wght@300;400;500;600&display=swap";
 
 /* 內容安全政策：只允許本站的腳本與資源、Google Fonts 的字型；不允許外嵌物件、改寫 base、送出表單 */
 const CSP = [

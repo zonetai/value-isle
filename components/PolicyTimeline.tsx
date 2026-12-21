@@ -8,7 +8,7 @@ export type PolicyEvent = { when: string; cat: string; t: string; s: string; i: 
 
 const CAT_COLOR: Record<string, string> = {
   信用管制: "var(--c-policy)", 稅制: "#b5452e", 交易限制: "#8a5a2b", 住宅政策: "var(--c-market)", 資訊透明: "var(--c-intl)",
-  利率: "var(--c-intl)", 國際: "#2a6f97", 都更危老: "var(--c-ind)", 其他: "var(--ink-3)", 近期動態: "var(--accent)", 追蹤中: "var(--ink-3)",
+  利率: "var(--c-intl)", 國際: "#3a5f84", 都更危老: "var(--c-ind)", 其他: "var(--ink-3)", 近期動態: "var(--accent)", 追蹤中: "var(--ink-3)",
 };
 const colorOf = (c: string) => CAT_COLOR[c] ?? "var(--ink)";
 

@@ -189,7 +189,7 @@ export function IslandHero() {
   const [rideKind, setRideKind] = useState("tram");
   const [menu, setMenu] = useState(false);
   const [boosting, setBoosting] = useState(false);
-  const [weather, setWeather] = useState<{ id: string; name: string } | null>(null);
+  const [weather, setWeather] = useState<{ id: string; name: string; night?: boolean } | null>(null);
   /* 全螢幕：支援的瀏覽器用真正的全螢幕；iPhone 的 Safari 不支援，就藏起導覽列、讓島佔滿整個螢幕 */
   const [immersive, setImmersive] = useState(false);
   const toggleFull = () => {
@@ -628,9 +628,9 @@ export function IslandHero() {
 
       {walking && onTram && rideKind === "tram" && boosting && <div className="speed-lines" aria-hidden="true" />}
       {weather && (
-        <div key={weather.id} className={`wx-chip wx-${weather.id}`} title="島上的天氣每 3 分鐘會變一次（純粹好玩，跟市場季節無關）">
+        <div key={weather.id} className={`wx-chip wx-${weather.id}${weather.night ? " wx-night" : ""}`} title="島上的天氣每 3 分鐘會變一次，晚上 6 點到早上 6 點是夜景（純粹好玩，跟市場季節無關）">
           <span className="wx-i" aria-hidden="true" />
-          <span><small>島上天氣</small><b>{weather.name}</b></span>
+          <span><small>{weather.night ? "島上・晚上" : "島上・白天"}</small><b>{weather.night && weather.id === "sunny" ? "晴朗的夜" : weather.name}</b></span>
         </div>
       )}
 
@@ -731,15 +731,12 @@ export function IslandHero() {
         <div className="cta">
           <button className="btn walk-cta" onClick={enterWalk}>
             <span className="wc-fig" aria-hidden="true" dangerouslySetInnerHTML={{ __html: WALK_FIG }} />
-            <span><b>走進島上</b><small>跟路人聊天、搭熱氣球、玩蓋高樓</small></span>
+            <span><b>走進島上</b><small>跟島民聊天、搭熱氣球、蓋高樓</small></span>
           </button>
-          <button className="btn" onClick={startTour}><Icon name="play" />估價師帶路（約 1 分鐘）</button>
-          <Link className="btn ghost" href="/daily">看每日觀測</Link>
-        </div>
-        <div className="roles-row" id="heroRoles">
-          你的身分：
-          {DATA.roles.map((r, i) => (r.group ? null : <Link key={r.t} className="chip" href={`/roles#r${i}`}><Icon name={r.ico} />{r.t}</Link>))}
-          <Link className="chip" href="/roles#pro"><Icon name="cap" />專業人士</Link>
+          <div className="cta-row">
+            <button className="btn ghost" onClick={startTour}><Icon name="play" />估價師帶路<small>約 1 分鐘</small></button>
+            <Link className="cta-link" href="/daily">今天的燈塔日誌 →</Link>
+          </div>
         </div>
       </div>
 

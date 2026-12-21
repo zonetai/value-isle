@@ -7,7 +7,7 @@ export const metadata = pageMeta("關於本站", "價值島是中泰不動產智
 export default function AboutPage() {
   return (
     <>
-      <PageHero mark="isle" title="關於價值島">
+      <PageHero en="ABOUT" title="關於價值島">
         一個由中泰不動產智庫整理的市場觀測站。目的不是報明牌，而是把估價師看價格的方法攤開來：先看海、看天、看潮，最後才拿尺量這塊地。
       </PageHero>
       <section className="section" style={{ paddingTop: 28 }}>

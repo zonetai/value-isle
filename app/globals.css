@@ -2,21 +2,23 @@
    價值島 Value Isle — 共用樣式（Next.js 版：app/globals.css，由 scripts/migrate/sync-static.py 從舊版產生）
    ============================================================ */
 :root{
-  --ink:#1d1a16; --ink-2:#4a443c; --ink-3:#8a8178;
-  --paper:#fbf7f1; --paper-2:#f3ece2; --line:#e3dacd;
-  --accent:#e4572e; --accent-2:#f29e4c;
-  --c-intl:#2a6f97; --c-policy:#c9711a; --c-market:#2b8a6e; --c-ind:#7b4fa3;
-  --radius:18px; --shadow:0 10px 30px rgba(40,30,20,.10);
-  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
-  --sans:system-ui,-apple-system,'PingFang TC','Microsoft JhengHei','Noto Sans TC','Noto Sans CJK TC',sans-serif;
-  --serif:'LXGW WenKai TC','PingFang TC','Microsoft JhengHei',serif;
-  --hand:'LXGW WenKai TC','PingFang TC','Microsoft JhengHei',serif;
-  --sky-a:#dff1f7; --sky-b:#fdf3e4;
-  --nav-h:66px;
+  /* 2026-12 改版：網頁用沉穩的紙色與中泰的深青綠（Midnight Green），明亮的顏色只留給島 */
+  --ink:#17211f; --ink-2:#47514e; --ink-3:#5c6460;
+  --paper:#f7f5f0; --paper-2:#eeeae1; --surface:#fffefb; --line:#e2ddd2; --line-2:#c9c2b4;
+  --accent:#004953; --accent-ink:#00343b; --accent-2:#725f45; --accent-tint:#e8efee;
+  --c-intl:#3a5f84; --c-policy:#84501b; --c-market:#2e6b5c; --c-ind:#7a5a78;
+  --radius:4px; --shadow:0 14px 32px -22px rgba(23,33,31,.45);
+  --mono:'Outfit','Chiron Hei HK','PingFang TC','Microsoft JhengHei',sans-serif;
+  --num:'Outfit','Chiron Hei HK',sans-serif;
+  --sans:'Chiron Hei HK','PingFang TC','Microsoft JhengHei','Noto Sans TC',system-ui,sans-serif;
+  --serif:'Chiron Sung HK','Noto Serif TC','PMingLiU',serif;
+  --hand:'Chiron Sung HK','Noto Serif TC','PMingLiU',serif;
+  --sky-a:#dceef3; --sky-b:#f3f1ea;
+  --nav-h:64px;
 }
-body[data-season="summer"]{--sky-a:#bfe3f5;--sky-b:#fff1cf}
-body[data-season="autumn"]{--sky-a:#f3dcc4;--sky-b:#fbe6cf}
-body[data-season="winter"]{--sky-a:#cfd8e2;--sky-b:#e9ecf0}
+body[data-season="summer"]{--sky-a:#cfe8f1;--sky-b:#f3f1ea}
+body[data-season="autumn"]{--sky-a:#e9e2d4;--sky-b:#f3efe6}
+body[data-season="winter"]{--sky-a:#d9dee3;--sky-b:#eef0f1}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -2172,3 +2174,376 @@ html.immersive body{overflow:hidden}
 @keyframes vi-glint{0%,70%,100%{transform:scale(0);opacity:0}80%{transform:scale(1.15);opacity:1}90%{transform:scale(.9);opacity:.9}}
 .logo .vi-star{transform-box:view-box;transform-origin:73.41px 20.59px;animation:vi-glint 3.6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.logo *{animation:none!important}.logo .vi-star{opacity:0}}
+
+/* ============================================================
+   2026-12 改版：質感版
+   原則：網頁是一份沉穩的刊物（紙色、深青綠、細線、宋體標題），
+   明亮的顏色只留給島。不用漸層、發光、波浪收邊與大圓角；
+   陰影只給浮在島上的面板。這一段放在最後，覆蓋前面舊的樣式。
+   ============================================================ */
+body{font-family:var(--sans);font-size:15px;line-height:1.75;letter-spacing:.02em;background:var(--paper);color:var(--ink);font-feature-settings:"palt" 0}
+h1,h2,h3,h4{letter-spacing:.04em}
+.num,.mono{font-family:var(--num);font-variant-numeric:tabular-nums}
+.mono{letter-spacing:.08em;font-size:.74rem;color:var(--ink-3)}
+a{text-underline-offset:3px;text-decoration-thickness:1px}
+::selection{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.kicker{font-family:var(--num);font-size:.72rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.container{max-width:1200px;padding:0 32px}
+@media (max-width:700px){.container{padding:0 18px}}
+
+/* 導覽列：紙色底、下方細線，目前頁面用深青綠細線標示 */
+.nav{background:color-mix(in srgb,var(--paper) 94%,transparent);border-bottom:1px solid var(--line);box-shadow:none}
+.nav.scrolled{box-shadow:none;border-bottom-color:var(--line-2)}
+.nav-progress{height:1px;background:var(--accent)}
+.brand b{font-family:var(--serif);font-weight:900;font-size:1.12rem;letter-spacing:.14em}
+.brand small{font-size:.68rem;letter-spacing:.1em;color:var(--ink-3)}
+.nav-links{gap:0}
+.nav-links a{font-size:.86rem;letter-spacing:.08em;padding:8px 10px;border-radius:0;color:var(--ink-2)}
+.nav-links a:hover{background:none;color:var(--ink)}
+.nav-links a.on{color:var(--accent);font-weight:700}
+.nav-links a.on::after{left:10px;right:10px;bottom:2px;height:1px;border-radius:0;background:var(--accent)}
+.season-now{border-radius:2px!important;border:1px solid var(--line-2)!important;background:none!important;box-shadow:none!important;color:var(--ink)!important}
+.season-now .sn-i{background:none!important;color:var(--accent)!important}
+.season-now small{color:var(--ink-3)!important;letter-spacing:.1em}
+.nav-share .share-btn,.share-btn{border-radius:2px;border-color:var(--line-2);background:none;box-shadow:none}
+.nav-toggle{border-radius:2px;border-color:var(--line-2);background:none}
+@media (max-width:1180px){
+  .nav-links{background:var(--paper);box-shadow:0 18px 30px -24px rgba(23,33,31,.5)}
+  .nav-links a.on{background:var(--accent-tint)}
+}
+
+/* 頁首：刊頭一行（英文刊名、版名、日期）＋宋體大標，不用漸層底與波浪 */
+.page-hero{background:var(--paper);padding:44px 0 40px;border-bottom:1px solid var(--line)}
+.page-hero .container{position:relative}
+.ph-wave,.ph-mark{display:none}
+.ph-folio{display:flex;align-items:baseline;gap:14px;border-top:0;border-bottom:1px solid var(--ink);padding:0 0 10px;margin-bottom:28px;font-size:.78rem;letter-spacing:.08em;color:var(--ink-3)}
+.ph-folio .ph-en{font-family:var(--num);font-weight:500;letter-spacing:.26em;color:var(--accent);font-size:.72rem}
+.ph-folio .ph-zh{color:var(--ink-2);letter-spacing:.12em}
+.ph-folio .ph-date{margin-left:auto;font-family:var(--num);letter-spacing:.06em}
+.page-hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(2.1rem,4.2vw,3.2rem);line-height:1.2;letter-spacing:.06em;color:var(--ink)}
+.page-hero p{font-size:1rem;line-height:1.9;color:var(--ink-2);max-width:40em;margin-top:16px}
+.page-hero .layer-badge{margin-top:20px;font-size:.8rem;letter-spacing:.12em;color:var(--ink-2)}
+.page-hero .layer-badge i{width:18px;height:2px;border-radius:0;background:var(--c)}
+@media (max-width:640px){.page-hero{padding:28px 0 28px}.ph-folio{flex-wrap:wrap;gap:4px 12px;margin-bottom:20px}.ph-folio .ph-date{margin-left:0;width:100%}}
+
+/* 段落標題：宋體、下方一條細線 */
+.section{padding:72px 0}
+.section + .section{border-top:1px solid var(--line)}
+.section-head{border-bottom:1px solid var(--ink);padding-bottom:14px;margin-bottom:32px}
+.section-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:.08em}
+.section-head p{color:var(--ink-2);font-size:.92rem;margin-top:8px}
+@media (max-width:700px){.section{padding:48px 0}}
+
+/* 按鈕：直角、細框；主要按鈕用深青綠 */
+.btn{border-radius:2px;background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500;letter-spacing:.08em;padding:11px 18px;box-shadow:none}
+.btn:hover{background:var(--accent-ink);border-color:var(--accent-ink);transform:none;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+.btn.ghost:hover{background:transparent;color:var(--accent);border-color:var(--accent)}
+.chip{border-radius:2px;background:transparent;border-color:var(--line-2);color:var(--ink-2);letter-spacing:.04em}
+.chip.on,.chip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-tint)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:none}
+.tag{border-radius:0;background:none;padding:0;margin-right:10px;font-weight:700;letter-spacing:.08em;color:var(--ink-2)}
+.tag.intl{background:none;color:var(--c-intl)}.tag.policy{background:none;color:var(--c-policy)}.tag.market{background:none;color:var(--c-market)}.tag.ind{background:none;color:var(--c-ind)}
+.note{border-left:2px solid var(--accent);color:var(--ink-2)}
+.source,.disclaimer{color:var(--ink-3);font-size:.76rem;letter-spacing:.02em}
+
+/* 浮在島上的面板、抽屜：紙色、細框，只有這裡用淡陰影 */
+:root{--paper-shadow:0 18px 40px -28px rgba(23,33,31,.6)}
+.hero-panel,.hero-panel.left,.scene-card,.scene-tools,.tour,.wi-label,.wi-chips,a.scene-hint,.q-card{border-color:var(--line-2)!important;border-radius:2px!important;background:var(--surface)!important}
+.hero-panel.left h1{font-family:var(--serif);font-weight:900;letter-spacing:.06em}
+.hero-panel.left h1 em{text-decoration:none;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--accent) 16%,transparent) 0);font-style:normal}
+.hero-panel.left .btn{background:var(--accent);border-color:var(--accent)}
+.hero-panel.left .btn:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+.drawer .panel{background:var(--paper);box-shadow:-1px 0 0 var(--line-2)}
+.drawer .mask{background:rgba(0,11,12,.28)}
+.drawer h3,.scene-card h4,.tour h4,.q-card h3,.note-card h3,.role-card h3,.intl-card h3,.year-head b,.glossary summary,.num-list > .card b,.drawer .items .card b,.verdict .card h3{font-family:var(--serif);font-weight:900}
+.drawer .close,.scene-card .close,.sl-close{border-radius:2px;border-color:var(--line-2)}
+.to-top{border-radius:2px!important;background:var(--surface)!important;border:1px solid var(--line-2)!important;box-shadow:none!important;color:var(--ink)!important}
+.toast{border-radius:2px;background:var(--ink)}
+
+/* 頁尾：深青綠底，不用波浪 */
+footer{background:var(--accent-ink);color:#b9c9c8;margin-top:0;padding:56px 0 64px;border-top:0;font-size:.8rem;line-height:1.8}
+footer::before{display:none}
+footer b{color:#fff;font-family:var(--serif);font-weight:900;letter-spacing:.12em;font-size:.95rem;margin-bottom:10px}
+footer a{color:#dce6e5}
+footer a:hover{color:#fff}
+
+/* 分頁列：四層市場、學估價底下的子頁 */
+.subnav{background:var(--paper);border-bottom:1px solid var(--line)}
+.subnav .container{display:flex;align-items:center;gap:28px;min-height:48px;overflow-x:auto;scrollbar-width:none}
+.subnav .container::-webkit-scrollbar{display:none}
+.subnav-t{font-family:var(--serif);font-weight:900;font-size:.92rem;letter-spacing:.12em;color:var(--ink);flex:none;padding-right:28px;border-right:1px solid var(--line-2);line-height:1.2}
+.subnav-links{display:flex;gap:24px;flex:none}
+.subnav-links a{position:relative;text-decoration:none;font-size:.88rem;letter-spacing:.08em;color:var(--ink-2);padding:13px 0;white-space:nowrap}
+.subnav-links a:hover{color:var(--ink)}
+.subnav-links a.on{color:var(--accent);font-weight:700}
+.subnav-links a.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}
+@media (max-width:640px){.subnav .container{gap:16px}.subnav-t{padding-right:16px;font-size:.86rem}.subnav-links{gap:18px}}
+.nav-about{color:var(--ink-3)!important}
+@media (min-width:1181px){.nav-links .nav-about{margin-left:6px;padding-left:16px;border-left:1px solid var(--line-2)}.nav-links .nav-about.on::after{left:16px}}
+
+/* 頁尾版面 */
+footer .container{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:start}
+.ft-logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;margin-bottom:14px}
+.ft-logo .logo{width:44px;height:44px;background:#f7f5f0;border-radius:2px;padding:2px}
+.ft-logo b{display:block;margin:0;font-size:1.1rem;letter-spacing:.18em}
+.ft-logo small{display:block;font-family:var(--num);letter-spacing:.28em;font-size:.62rem;color:#9fb4b2}
+.ft-brand p{margin:0 0 10px;max-width:26em}
+.ft-note{color:#9fb4b2;font-size:.74rem}
+.ft-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px}
+.ft-h{display:block;color:#fff!important;font-family:var(--serif);font-weight:900;letter-spacing:.12em;font-size:.9rem;margin-bottom:8px;text-decoration:none}
+footer ul{margin:0;padding:0;list-style:none}
+footer li{margin-bottom:6px}
+.ft-src li{color:#b9c9c8}
+.ft-base{display:flex!important;justify-content:space-between;gap:16px;margin-top:44px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-family:var(--num);letter-spacing:.06em;font-size:.74rem;color:#9fb4b2}
+@media (max-width:1000px){footer .container{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
+@media (max-width:640px){footer .container{grid-template-columns:1fr;gap:32px}.ft-nav{grid-template-columns:1fr 1fr}.ft-base{flex-direction:column;gap:4px}}
+
+/* ============================================================
+   首頁（島下面）：燈塔日誌、島民故事、四層市場、小卡與蓋高樓
+   ============================================================ */
+.home-sec{padding:88px 0;border-top:1px solid var(--line)}
+.home-sec:first-of-type{border-top:0}
+.hs-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(1.8rem,3.2vw,2.5rem);letter-spacing:.1em;line-height:1.25;margin:10px 0 14px}
+.hs-head p{color:var(--ink-2);margin:0 0 14px;max-width:30em;line-height:1.9}
+.hs-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:end;border-bottom:1px solid var(--ink);padding-bottom:22px;margin-bottom:0}
+.hs-row h2{margin-bottom:0}
+.hs-row p{margin:0;max-width:none}
+
+/* 燈塔日誌 */
+.hl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:64px;align-items:start}
+.hl-grid .hs-head{position:sticky;top:calc(var(--nav-h) + 24px)}
+.hl-meta{display:flex;gap:28px;margin:22px 0 26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hl-meta dt{font-size:.74rem;letter-spacing:.12em;color:var(--ink-3)}
+.hl-meta dd{margin:2px 0 0;font-weight:700;font-size:.95rem}
+.hl-meta .num{font-size:1.25rem;font-weight:500;margin-right:2px}
+.hl-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.hl-list li{display:grid;grid-template-columns:8.5em minmax(0,1fr);column-gap:28px;padding:22px 0;border-bottom:1px solid var(--line)}
+.hl-layer{grid-row:span 3;font-size:.78rem;font-weight:700;letter-spacing:.12em;color:var(--c);padding-top:3px}
+.hl-layer em{display:block;font-style:normal;font-weight:400;color:var(--ink-3);letter-spacing:.06em;margin-top:2px}
+.hl-list b{font-family:var(--serif);font-weight:900;font-size:1.16rem;line-height:1.5;letter-spacing:.04em}
+.hl-i{margin:8px 0 0;font-size:.9rem;color:var(--ink-2);line-height:1.8}
+.hl-i span{font-size:.72rem;font-weight:700;letter-spacing:.12em;color:var(--accent);margin-right:10px;padding-right:10px;border-right:1px solid var(--line-2)}
+.hl-src{margin-top:6px;font-size:.74rem;color:var(--ink-3)}
+.hl-src a{color:var(--ink-3)}
+.hl-src a:hover{color:var(--accent)}
+
+/* 島民故事書架 */
+.home-stories{background:var(--paper-2)}
+.hs-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:64px;align-items:end}
+.hs-legend{font-size:.84rem}
+.hs-legend b{font-weight:700;letter-spacing:.06em}
+.lg-policy{color:var(--c-policy)}.lg-market{color:var(--c-market)}.lg-ind{color:var(--c-ind)}
+.shelf{display:flex;align-items:flex-end;gap:8px;height:380px;padding:0 14px;border-bottom:12px solid #6b5a46;position:relative}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:-16px;height:4px;background:rgba(23,33,31,.12)}
+.book{--bc:var(--c-market);flex:1 1 0;min-width:0;height:var(--bh);display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 0 14px;border:0;border-radius:2px 2px 0 0;background:var(--bc);color:#fff;cursor:pointer;position:relative;transition:transform .25s ease;box-shadow:inset -5px 0 0 rgba(0,0,0,.14),inset 1px 0 0 rgba(255,255,255,.12)}
+.book::before,.book::after{content:"";position:absolute;left:0;right:0;height:1px;background:rgba(255,255,255,.35)}
+.book::before{top:9px}.book::after{bottom:44px}
+.book-policy{--bc:#8c5a24}.book-market{--bc:#2e6b5c}.book-ind{--bc:#6f526d}.book-intl{--bc:#3a5f84}
+.book:nth-child(3n+2){filter:brightness(.92)}
+.book:hover,.book:focus-visible{transform:translateY(-14px)}
+.book-t{writing-mode:vertical-rl;font-family:var(--serif);font-weight:900;font-size:1.06rem;letter-spacing:.16em;line-height:1.1;flex:1;overflow:hidden}
+.book-w{writing-mode:vertical-rl;font-size:.7rem;letter-spacing:.14em;opacity:.85}
+.book-l{position:absolute;bottom:14px;font-size:.62rem;letter-spacing:.1em;opacity:.8}
+.book.read::before{background:#f2b93b;height:3px;top:8px}
+@media (max-width:980px){.hs-grid,.hl-grid{grid-template-columns:1fr;gap:32px}.hl-grid .hs-head{position:static}}
+@media (max-width:640px){
+  .home-sec{padding:56px 0}
+  .shelf{height:300px;gap:5px;padding:0 6px;overflow-x:auto}
+  .book{min-width:34px}
+  .book-t{font-size:.92rem;letter-spacing:.1em}
+  .book-w{display:none}
+  .hl-list li{grid-template-columns:1fr}
+  .hl-layer{grid-row:auto;display:flex;gap:10px;margin-bottom:6px}
+  .hl-layer em{margin:0}
+  .hs-row{grid-template-columns:1fr;gap:12px}
+}
+
+/* 四層市場索引 */
+.layer-index{list-style:none;margin:0;padding:0}
+.layer-index li{border-bottom:1px solid var(--line)}
+.layer-index a{display:grid;grid-template-columns:4.5em minmax(0,13em) minmax(0,1fr) 10em;gap:28px;align-items:baseline;padding:26px 0;text-decoration:none;color:var(--ink);transition:background .2s}
+.layer-index a:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 7%,transparent),transparent 70%)}
+.li-n{font-family:var(--num);font-weight:300;font-size:2.2rem;line-height:1;color:var(--c)}
+.li-name b{display:block;font-family:var(--serif);font-weight:900;font-size:1.35rem;letter-spacing:.1em}
+.li-name small{display:block;font-family:var(--num);font-size:.66rem;letter-spacing:.24em;color:var(--ink-3);margin-top:4px}
+.li-desc{color:var(--ink-2);font-size:.92rem;line-height:1.85}
+.li-go{justify-self:end;font-size:.82rem;font-weight:700;letter-spacing:.06em;color:var(--c);white-space:nowrap}
+.li-go i{font-style:normal;margin-left:8px;display:inline-block;transition:transform .2s}
+.layer-index a:hover .li-go i{transform:translateX(4px)}
+@media (max-width:860px){.layer-index a{grid-template-columns:3em minmax(0,1fr);gap:6px 16px;padding:20px 0}.li-desc,.li-go{grid-column:2}.li-go{justify-self:start}.li-n{font-size:1.6rem}}
+
+.home-verdict{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0;margin-top:48px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.home-verdict > div{padding:28px 0}
+.hv-season{padding-right:40px!important;border-right:1px solid var(--line)}
+.hv-use{padding-left:40px!important}
+.home-verdict h3{font-family:var(--serif);font-weight:900;font-size:1.25rem;letter-spacing:.08em;display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.home-verdict h3 .ic{color:var(--accent)}
+.home-verdict p{color:var(--ink-2);font-size:.94rem;line-height:1.9;margin:0}
+.home-verdict .flow{margin-top:18px}
+@media (max-width:860px){.home-verdict{grid-template-columns:1fr}.hv-season{padding-right:0!important;border-right:0;border-bottom:1px solid var(--line)}.hv-use{padding-left:0!important}}
+
+/* 傳導鏈：文字加箭頭，不用彩色膠囊 */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.flow span{background:none!important;border:1px solid var(--line-2);border-radius:2px;padding:3px 10px;font-size:.8rem;color:var(--ink-2)}
+.flow span:last-child{border-color:var(--accent);color:var(--accent)}
+.flow i{font-style:normal;color:var(--ink-3)}
+
+/* 估價小卡＋蓋高樓 */
+.home-more{padding-top:64px}
+.hm-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.hm-grid .factdeck{margin:0;background:var(--accent-ink);border-radius:2px;color:#eef3f2}
+.hm-grid .fd-side .kicker{color:#b9d3d0}
+.hm-grid .fd-side small{color:#9fb4b2;font-family:var(--num)}
+.hm-tower{display:flex;flex-direction:column;gap:6px;padding:24px 26px;border:1px solid var(--line-2);border-radius:2px;text-decoration:none;color:var(--ink);background:var(--surface);transition:border-color .2s}
+.hm-tower b{font-family:var(--serif);font-weight:900;font-size:1.5rem;letter-spacing:.12em}
+.hm-tower span{color:var(--ink-2);font-size:.9rem}
+.hm-tower .hm-go{margin-top:auto;color:var(--accent);font-weight:700}
+.hm-tower:hover{border-color:var(--accent)}
+@media (max-width:860px){.hm-grid{grid-template-columns:1fr}}
+
+/* ============================================================
+   2026-12 改版：首頁島嶼的介面（觀測站）
+   島本身保留明亮；島上浮著的工具列、面板、標籤一律用紙白＋細線，
+   主色只留給「走進島上」和選取中的狀態。
+   ============================================================ */
+.island-hero{--float-bg:rgba(255,254,251,.95);--float-sh:0 12px 30px -20px rgba(0,32,36,.55)}
+.island-hero::after{background:radial-gradient(ellipse 80% 74% at 50% 46%,transparent 58%,rgba(0,32,36,.14) 100%)}
+
+/* 左：介紹 */
+.hero-panel.left{width:372px;padding:28px 28px 24px;box-shadow:var(--float-sh)}
+.hero-panel.left .kicker{font-family:var(--sans);letter-spacing:.2em;font-size:.74rem;font-weight:500}
+.hero-panel.left h1{font-family:var(--serif);font-weight:900;font-size:2.1rem;line-height:1.32;letter-spacing:.06em;margin:10px 0 14px}
+.hero-panel.left h1 em{font-style:normal;color:var(--accent);background:none;text-decoration:none;padding:0}
+.hero-panel.left .lede{font-size:.9rem;line-height:1.85;margin-bottom:18px}
+.hero-panel.left .layer-meter{gap:9px;margin:0 0 16px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hero-panel.left .layer-meter div{grid-template-columns:84px 1fr minmax(30px,auto);font-size:.8rem;color:var(--ink-2)}
+.hero-panel.left .layer-meter .bar{height:3px;background:var(--line)}
+.hero-panel.left .layer-meter b{font-family:var(--num);font-weight:500;color:var(--ink)}
+.hero-panel.left .note{border-left:2px solid var(--accent);padding:2px 0 2px 12px;font-size:.84rem;line-height:1.8;color:var(--ink-2);background:none}
+.hero-panel.left .cta{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.hero-panel.left .btn.walk-cta,.btn.walk-cta{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:12px 16px 12px 12px;background:var(--accent);border:1px solid var(--accent);border-radius:2px;color:#fff;box-shadow:none;transform:none;text-align:left}
+.hero-panel.left .btn.walk-cta:hover,.btn.walk-cta:hover{background:var(--accent-ink);border-color:var(--accent-ink);box-shadow:none;transform:none}
+.walk-cta .wc-fig{width:28px;height:36px;padding:2px;background:#fff;border-radius:1px;animation:none}
+.walk-cta b{font-family:var(--serif);font-weight:900;font-size:1.06rem;letter-spacing:.08em;color:#fff}
+.walk-cta small{color:#d3e2e3;font-size:.74rem;font-weight:400;letter-spacing:.04em}
+.cta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hero-panel.left .cta-row .btn.ghost{padding:9px 14px;font-size:.88rem;color:var(--ink);border-color:var(--line-2);background:transparent}
+.hero-panel.left .cta-row .btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:transparent}
+.cta-row .btn small{font-size:.72rem;color:var(--ink-3);margin-left:6px;font-weight:400}
+.cta-link{font-size:.86rem;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-tint);padding-bottom:1px}
+.cta-link:hover{border-color:var(--accent)}
+
+/* 右：觀測索引 */
+.hero-panel.right{padding:22px 22px 18px;box-shadow:var(--float-sh)}
+.hero-panel.right .kicker{font-family:var(--sans);letter-spacing:.2em;font-size:.74rem;font-weight:500}
+.hero-panel.right h2{font-size:1.3rem;letter-spacing:.06em;margin:4px 0 2px}
+.hero-panel .search{border-radius:2px;border-color:var(--line-2);background:var(--paper)}
+.hero-panel .search:focus-within{border-color:var(--accent)}
+.hero-panel .search kbd{border-radius:1px}
+.panel-toggle{border-radius:2px;border-color:var(--line-2);background:var(--surface)}
+.hero-panel .layer-list{gap:0;border-bottom:1px solid var(--line)}
+.hero-panel .layer-row{grid-template-columns:30px 1fr auto;gap:10px;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 2px;background:transparent}
+.hero-panel .layer-row:hover,.hero-panel .layer-row.on{background:transparent;border-color:var(--line)}
+.hero-panel .layer-row:hover .t,.hero-panel .layer-row.on .t{color:var(--c)}
+.hero-panel .layer-row .n{width:30px;height:30px;border-radius:0;background:none;color:var(--c);font-size:1.25rem;justify-content:flex-start}
+.hero-panel .layer-row .t{font-family:var(--serif);font-weight:700;font-size:.98rem;letter-spacing:.04em;transition:color .2s}
+.hero-panel .layer-row .t small{font-family:var(--sans);letter-spacing:.02em;font-size:.72rem;color:var(--ink-3)}
+.hero-panel .layer-row .cnt{background:none;color:var(--ink-3);font-family:var(--num);font-size:.74rem;padding:0;border-radius:0}
+.hero-panel .item-row{border-radius:0;padding:8px 6px 8px 40px}
+.hero-panel .item-row:hover{background:var(--paper)}
+.hero-panel .item-row .d{width:6px;height:6px;border-radius:0}
+@media (min-width:1101px){
+  .idx-mini .hero-panel.right{padding:56px 10px 10px}
+  .idx-mini .hero-panel .layer-list{border:0}
+  .idx-mini .hero-panel .layer-row{grid-template-columns:46px;padding:0;border:0}
+  .idx-mini .hero-panel .layer-row .n{width:46px;height:46px;justify-content:center;border:1px solid var(--line);background:var(--surface)}
+  .idx-mini .hero-panel .layer-row:hover .n,.idx-mini .hero-panel .layer-row.on .n{background:var(--c);border-color:var(--c);color:#fff}
+}
+
+/* 工具列 */
+.scene-tools{gap:0;padding:3px;background:var(--float-bg)!important;box-shadow:var(--float-sh)}
+.scene-tools button{border-radius:0;padding:7px 11px 6px;color:var(--ink-2);font-size:.72rem;letter-spacing:.04em}
+.scene-tools button:hover{background:var(--paper-2);color:var(--ink)}
+.scene-tools button.on{background:var(--accent-tint);color:var(--accent-ink);box-shadow:inset 0 -2px 0 var(--accent)}
+.scene-tools .walk-enter,.scene-tools .walk-enter.hot{background:var(--accent);color:#fff;font-weight:500;animation:none}
+.scene-tools .walk-enter:hover{background:var(--accent-ink);color:#fff}
+.scene-tools .walk-enter::before,.scene-tools .walk-enter::after{display:none}
+.we-new{background:#fff;color:var(--accent);border-radius:1px;letter-spacing:.08em;font-weight:500}
+.scene-tools button em{color:inherit;opacity:.75}
+
+/* 「如果…」與每日觀測跑馬燈：合成一條細長的工具條 */
+.whatif{gap:0}
+.island-hero .wi-label{font-family:var(--serif);font-weight:900;letter-spacing:.08em;background:var(--accent)!important;color:#fff;border-color:var(--accent)!important;box-shadow:var(--float-sh);padding:8px 14px}
+.island-hero .wi-chips{border-left:0;box-shadow:var(--float-sh);background:var(--float-bg)!important;padding:3px 6px}
+.wi-chips button{padding:6px 10px;border-bottom:2px solid transparent;color:var(--ink-2)}
+.wi-chips button:hover{color:var(--ink);border-bottom-color:var(--line-2)}
+.wi-chips button.on{color:var(--accent-ink);font-weight:600;border-bottom-color:var(--accent)}
+a.scene-hint{background:var(--float-bg)!important;box-shadow:var(--float-sh);padding:7px 14px;gap:10px}
+a.scene-hint b{color:var(--accent);font-weight:600;letter-spacing:.06em}
+.tk-date{font-family:var(--num);color:var(--ink-3)}
+.tk-dot{border-radius:0;width:6px;height:6px}
+
+/* 島上的 3D 標籤 */
+#island-labels .pin{background:rgba(0,32,36,.9);border-radius:2px;font-weight:500;letter-spacing:.04em;box-shadow:0 6px 14px -6px rgba(0,32,36,.5)}
+#island-labels .pin::after{width:1px;background:rgba(0,32,36,.7)}
+#island-labels .pin:hover{background:var(--accent-ink)}
+#island-labels .pin .dot{border-radius:0;width:7px;height:7px;box-shadow:none}
+#island-labels .pin.small{background:rgba(255,254,251,.94);color:var(--ink);border-radius:1px;font-weight:500;box-shadow:0 2px 6px rgba(0,32,36,.12)}
+#island-labels .pin.small::after{background:rgba(255,254,251,.85)}
+#island-labels .pin.link{background:var(--surface);color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 6px 14px -6px rgba(0,32,36,.5)}
+#island-labels .pin.link::after{background:var(--accent)}
+#island-labels .pin.link .num{color:var(--accent)}
+#island-labels .pin.active{background:var(--accent);color:#fff}
+
+/* 島上天氣 */
+.wx-chip{border-radius:2px;background:var(--float-bg);border:1px solid var(--line-2);box-shadow:var(--float-sh)}
+.wx-chip small{letter-spacing:.14em;color:var(--ink-3)}
+
+/* 走進島上的邀請卡與教學卡 */
+.walk-invite,.walk-guide{background:var(--surface);border:1px solid var(--line-2);border-top:2px solid var(--accent);border-radius:2px;box-shadow:var(--float-sh)}
+.walk-invite::before{background:var(--surface);border-left:2px solid var(--accent);border-top:2px solid var(--accent);top:-9px}
+.walk-invite small{font-family:var(--sans);letter-spacing:.2em;font-weight:500}
+.walk-invite b,.walk-guide b{font-family:var(--serif);font-weight:900;letter-spacing:.04em}
+.walk-guide .wg-i{border-radius:2px;box-shadow:none}
+.walk-guide .wg-x{border-radius:2px}
+.wg-dots i{border-radius:0}.wg-dots i.on{border-radius:0}
+
+/* 手機與平板：島在上、介紹在下，介紹區就是一般的頁面段落 */
+@media (max-width:1100px){
+  .island-hero,body[data-season] .island-hero{background:linear-gradient(180deg,var(--sky-a) 0,var(--sky-a) var(--scene-h),var(--paper) var(--scene-h))}
+  .hero-panel.left,.hero-panel.right{margin:0!important;padding:32px 24px!important;border:0!important;border-top:1px solid var(--line)!important;box-shadow:none!important;background:var(--paper)!important;width:auto}
+  .hero-panel.left{border-top:0!important;padding-top:28px!important}
+  .hero-panel.left h1{font-size:clamp(1.8rem,6.4vw,2.3rem)}
+  .hero-panel.left .cta{max-width:420px}
+}
+@media (max-width:700px){
+  .hero-panel.left,.hero-panel.right{padding:28px 18px!important}
+}
+
+/* ---------- 首頁：從你的身分讀起 ---------- */
+.rl-cols{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.rl-col h3{font-family:var(--serif);font-weight:900;font-size:1.02rem;letter-spacing:.12em;margin:0;padding:22px 0 12px;border-bottom:1px solid var(--line-2)}
+.rl-list{list-style:none;margin:0;padding:0}
+.rl-list a{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 2px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.rl-list b{font-weight:500}
+.rl-list span{color:var(--ink-2);font-size:.88rem;line-height:1.7}
+.rl-list i{font-style:normal;color:var(--ink-3);transition:transform .2s,color .2s}
+.rl-list a:hover b,.rl-list a:hover i{color:var(--accent)}
+.rl-list a:hover i{transform:translateX(3px)}
+@media (max-width:900px){
+  .rl-cols{grid-template-columns:1fr;gap:8px}
+  .rl-list a{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+  .rl-list span{grid-column:1;grid-row:2}
+  .rl-list i{grid-row:1/3;grid-column:2;align-self:center}
+}
+
+/* ---------- 名詞小註：細點底線，不用框 ---------- */
+.gl{border:0;border-radius:0;text-decoration:underline dotted;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:.3em;text-decoration-skip-ink:none}
+.gl:hover,.gl:focus{background:var(--accent-tint);outline:0}
+.gl:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gl-pop{background:var(--accent-ink);color:#d9e5e5;border-radius:2px;box-shadow:0 14px 30px -16px rgba(0,32,36,.6)}
+.gl-pop b small{color:#b9cfd0}
+.scene-tools .walk-enter .we-new{color:var(--accent);background:#fff}
+.wx-night.wx-sunny .wx-i{background:none;box-shadow:inset 7px -4px 0 0 #e2b84a;transform:rotate(-20deg);animation:none}

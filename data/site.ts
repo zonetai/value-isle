@@ -23,7 +23,7 @@ export const DATA = {
 
   /* ---- 四個層次與觀測項目 ---- */
   layers: [
-    { id:"policy", n:"01", name:"政策氣候", en:"POLICY CLIMATE", color:"var(--c-policy)", hex:"#c9711a", cls:"policy", page:"/policy",
+    { id:"policy", n:"01", name:"政策氣候", en:"POLICY CLIMATE", color:"var(--c-policy)", hex:"#84501b", cls:"policy", page:"/policy",
       desc:"政策像天氣。央行的信用管制是風向，稅制是氣壓，都更與住宅政策是降雨量。它們不直接定價，卻決定錢流得順不順。",
       why:"估價上屬於「一般因素」。政策改變資金取得的難易、持有成本與交易成本，等於改變需求曲線的位置；在比較法裡會反映為期日修正，在收益法裡會反映在折現率。",
       items:[
@@ -37,7 +37,7 @@ export const DATA = {
         { t:"虛坪改革（推動中）", s:"內政部推動公設比透明化、停車空間獨立計算", i:"若立法通過，新建案的「登記坪」與「使用坪」關係會改寫，單價比較基礎要重新對齊。", k:"虛坪 公設比 停車 內政部" },
         { t:"社會住宅與租金補貼", s:"中央與地方社宅興辦、租金補貼擴大", i:"租賃市場的下緣被托住，收益法的租金水準與空置率假設要跟著調整。", k:"社宅 租金補貼 租賃 收益法" }
       ]},
-    { id:"intl", n:"02", name:"國際海象", en:"GLOBAL CURRENTS", color:"var(--c-intl)", hex:"#2a6f97", cls:"intl", page:"/global",
+    { id:"intl", n:"02", name:"國際海象", en:"GLOBAL CURRENTS", color:"var(--c-intl)", hex:"#3a5f84", cls:"intl", page:"/global",
       desc:"國際局勢是外海的海象。利率、匯率、關稅、地緣政治，看起來離一塊地很遠，卻決定資金往哪裡流、成本有多高。",
       why:"估價上也是「一般因素」。它們透過資金成本（折現率、貸款利率）與預期（經濟成長、產業投資）影響需求，是收益法裡最敏感的參數。",
       items:[
@@ -48,7 +48,7 @@ export const DATA = {
         { t:"AI 與半導體投資", s:"台積電與供應鏈持續在臺擴廠", i:"南科、中科、竹科周邊住宅與產業用地需求墊高，是區域因素裡最強的推力。", k:"AI 半導體 台積電 科學園區 園區" },
         { t:"地緣政治風險", s:"台海情勢、區域安全成為外資評估臺灣資產的變數", i:"影響外資與高資產族的資產配置；對高總價住宅與商用不動產的流動性假設需保守。", k:"地緣政治 台海 外資 風險" }
       ]},
-    { id:"market", n:"03", name:"市場潮位", en:"MARKET TIDE", color:"var(--c-market)", hex:"#2b8a6e", cls:"market", page:"/market",
+    { id:"market", n:"03", name:"市場潮位", en:"MARKET TIDE", color:"var(--c-market)", hex:"#2e6b5c", cls:"market", page:"/market",
       desc:"市場行情是岸邊的潮位。成交量是潮來潮去，單價是水位高低，實價登錄是我們的潮位計。",
       why:"估價上屬於「區域因素」與「期日修正」。同一個區域、同一個時點的成交水準，是比較法案例的來源，也是檢驗估值合不合理的第一道關卡。",
       items:[
@@ -59,7 +59,7 @@ export const DATA = {
         { t:"議價空間與去化", s:"開價與成交價的差距、建案去化速度", i:"反映市場溫度；估價時可作為情況修正與流動性風險的佐證。", k:"議價 去化 開價 成交價" },
         { t:"法拍與銀拍市場", s:"法院拍賣件數與拍定率", i:"市場末端的壓力指標；法拍估價須考量拍賣減價與點交條件。", k:"法拍 拍賣 拍定率 法院" }
       ]},
-    { id:"ind", n:"04", name:"個別條件", en:"INDIVIDUAL FACTORS", color:"var(--c-ind)", hex:"#7b4fa3", cls:"ind", page:"/daily#layer-ind",
+    { id:"ind", n:"04", name:"個別條件", en:"INDIVIDUAL FACTORS", color:"var(--c-ind)", hex:"#7a5a78", cls:"ind", page:"/daily#layer-ind",
       desc:"最後才是島上這塊地本身：土地、建物、權利、環境。估價師拿尺量的地方，也是同一條街價格差一截的原因。",
       why:"估價上屬於「個別因素」。比較法逐項調整、成本法逐項折舊、收益法逐項影響租金；這一層是估價報告最厚的部分。",
       items:[
@@ -178,10 +178,10 @@ export const DATA = {
      sources.card 對應上面 intl 卡片的順序；tags 用來從每日觀測找最新一則 */
   flow: {
     sources: [
-      { id:"fed",    ico:"bank", name:"美國利率與聯準會", en:"FED", color:"#2a6f97", card:0, now:"9 月升息 1 碼，市場關注 12 月是否再升", tags:["聯準會","Fed","利率","美債","升息","降息","期中選舉"] },
-      { id:"fx",     ico:"exchange", name:"新臺幣匯率", en:"TWD / USD", color:"#2b8a6e", card:1, now:"外資進出牽動升貶", tags:["匯率","新臺幣","台幣","外資"] },
-      { id:"tariff", ico:"ship", name:"美國關稅與經貿", en:"TARIFF", color:"#c9711a", card:2, now:"關稅由行政部門主導，仍是下行風險", tags:["關稅","經貿","232","出口管制","供應鏈"] },
-      { id:"ai",     ico:"chip", name:"AI 出口與景氣", en:"AI · EXPORT", color:"#7b4fa3", card:4, now:"AI 需求帶動出口與投資", tags:["出口","AI","半導體","景氣","燈號"] },
+      { id:"fed",    ico:"bank", name:"美國利率與聯準會", en:"FED", color:"#3a5f84", card:0, now:"9 月升息 1 碼，市場關注 12 月是否再升", tags:["聯準會","Fed","利率","美債","升息","降息","期中選舉"] },
+      { id:"fx",     ico:"exchange", name:"新臺幣匯率", en:"TWD / USD", color:"#2e6b5c", card:1, now:"外資進出牽動升貶", tags:["匯率","新臺幣","台幣","外資"] },
+      { id:"tariff", ico:"ship", name:"美國關稅與經貿", en:"TARIFF", color:"#84501b", card:2, now:"關稅由行政部門主導，仍是下行風險", tags:["關稅","經貿","232","出口管制","供應鏈"] },
+      { id:"ai",     ico:"chip", name:"AI 出口與景氣", en:"AI · EXPORT", color:"#7a5a78", card:4, now:"AI 需求帶動出口與投資", tags:["出口","AI","半導體","景氣","燈號"] },
       { id:"oil",    ico:"oil", name:"油價與通膨", en:"OIL · CPI", color:"#8a5a2b", card:3, now:"能源與運輸成本推升物價", tags:["油價","物價","CPI","通膨","進口物價"] },
       { id:"stock",  ico:"trend", name:"股市", en:"EQUITY", color:"#b5452e", card:6, now:"股市起伏影響財富效果", tags:["股市","臺股","台股","美股","國安基金"] },
       { id:"geo",    ico:"shield", name:"地緣政治", en:"GEOPOLITICS", color:"#5d6b7a", card:8, now:"外資評估臺灣資產的固定變數", tags:["地緣","台海","軍售","中東"] }
