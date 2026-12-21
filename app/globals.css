@@ -3035,3 +3035,4 @@ a.scene-hint b{color:var(--accent);font-weight:600;letter-spacing:.06em}
 .factdeck .btn.ghost,.hm-grid .factdeck .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
 .factdeck .btn.ghost:hover,.hm-grid .factdeck .btn.ghost:hover{background:#fff;color:var(--accent-ink);border-color:#fff}
 .factdeck .btn.ghost .ic{color:inherit}
+@media (max-width:900px){.quiz{grid-template-columns:1fr;gap:40px}}
