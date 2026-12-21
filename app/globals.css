@@ -3038,11 +3038,13 @@ a.scene-hint b{color:var(--accent);font-weight:600;letter-spacing:.06em}
 @media (max-width:900px){.quiz{grid-template-columns:1fr;gap:40px}}
 
 /* ---------- 第二輪：對齊與換行 ----------
-   中文標題與導言：只在標點處換行（keep-all），太長的片段才任意斷（overflow-wrap:anywhere），
+   導言與小標籤：只在標點處換行（keep-all），太長的片段才任意斷（overflow-wrap:anywhere），
    避免「也可以切換／季節」這種把詞拆開、右邊還留一大塊空白的斷法。內文維持一般斷行。 */
-h1,h2,h3,h4,.page-hero p,.hs-head p,.hero-panel .lede,.ld-head p,.section-head p,.kicker,
-.btn,.lean,.sc-deltas span,.tl-cat,.nc-layer,.ds-k,.dv-filter button,.q-opts button,.rx-i b{
+.page-hero p,.hs-head p,.hero-panel .lede,.ld-head p,.section-head p,.kicker,
+.btn,.lean,.sc-deltas span,.tl-cat,.nc-layer,.ds-k,.dv-filter button,.rx-i b{
   word-break:keep-all;overflow-wrap:anywhere}
+/* 標題不用 keep-all：沒有標點的長標題會被擠成最後一行只剩一個字，交給 balance 平均分行 */
+h1,h2,h3,h4{text-wrap:balance}
 .page-hero p,.hs-head p,.hero-panel .lede{text-wrap:pretty}
 .page-hero p{max-width:44em}
 
@@ -3106,3 +3108,37 @@ h1,h2,h3,h4,.page-hero p,.hs-head p,.hero-panel .lede,.ld-head p,.section-head p
 .brand>span{display:flex;flex-direction:column;justify-content:center;gap:3px}
 .brand b{line-height:1.15}
 .brand small{line-height:1.3}
+
+/* 每日觀測：較早的日子只列標題，點開看內容 */
+.brief-c{border-bottom:1px solid var(--line)}
+.brief-c summary{display:grid;grid-template-columns:6.5em minmax(0,1fr) 16px;gap:20px;align-items:baseline;padding:14px 0;cursor:pointer;list-style:none}
+.brief-c summary::-webkit-details-marker{display:none}
+.brief-c summary .br-layer{font-size:.76rem;letter-spacing:.08em;color:var(--c);font-weight:500}
+.brief-c summary b{font-family:var(--serif);font-weight:900;font-size:1rem;line-height:1.6;letter-spacing:.03em;color:var(--ink)}
+.brief-c summary i{position:relative;width:12px;height:12px;align-self:center}
+.brief-c summary i::before,.brief-c summary i::after{content:"";position:absolute;left:0;top:5px;width:12px;height:1.5px;background:var(--ink-3);transition:transform .2s}
+.brief-c summary i::after{transform:rotate(90deg)}
+.brief-c[open] summary i::after{transform:rotate(0)}
+.brief-c summary:hover b{color:var(--accent)}
+.brief-c summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.brc-body{padding:0 0 18px calc(6.5em + 20px)}
+.brc-body .br-s{margin:0;font-size:.92rem;line-height:1.85;color:var(--ink-2)}
+.brc-body .src{margin-top:10px}
+@media (max-width:700px){
+  .brief-c summary{grid-template-columns:minmax(0,1fr) 16px;gap:4px 12px}
+  .brief-c summary .br-layer{grid-column:1/-1}
+  .brc-body{padding-left:0}
+}
+/* 手機：快訊改成單欄（上面一行是層別與標籤） */
+@media (max-width:700px){.brief{grid-template-columns:1fr}}
+/* 手機與平板：島下方不再列觀測索引，讓「燈塔日誌」緊接在島後面；索引從島上的四層標籤打開 */
+@media (max-width:1100px){.hero-panel.right{display:none!important}}
+/* 手機：Logo 旁的名稱底下保留短副標「每日房市觀測」，不讓名稱單獨懸著 */
+@media (max-width:860px){
+  .brand small{display:block;font-size:.62rem;letter-spacing:.08em;white-space:nowrap}
+  .brand small .bs-long{display:none}
+  .brand>span{gap:2px}
+}
+/* 蓋高樓成績圖片的預覽框：跟新版卡片一樣用直角細框 */
+.sg-pic-box{border-radius:2px;background:var(--paper);border:1px solid var(--line)}
+.sg-pic.busy .sg-pic-box::after{background:linear-gradient(100deg,var(--paper) 30%,var(--surface) 50%,var(--paper) 70%) 0 0/300% 100%}

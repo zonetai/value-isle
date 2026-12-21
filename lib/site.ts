@@ -41,7 +41,7 @@ export const pageMeta = (title: string | null, description: string, path: string
     ...(title ? { title } : {}),
     description,
     alternates: { canonical: url },
-    openGraph: { url, title: title ? `${title}｜價值島` : "價值島｜中泰不動產智庫的市場觀測站", description, siteName: "價值島｜中泰不動產智庫", locale: "zh_TW", type: "website" as const, images: [image] },
+    openGraph: { url, title: title ? `${title}｜價值島` : "價值島｜中泰不動產智庫的每日房市觀測", description, siteName: "價值島｜中泰不動產智庫", locale: "zh_TW", type: "website" as const, images: [image] },
     twitter: { card: "summary_large_image" as const, images: [image.url] },
   };
 };

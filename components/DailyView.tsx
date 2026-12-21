@@ -19,7 +19,8 @@ const readHash = () => {
   return { view: DAILY.topics.some((t) => t.id === h) ? h : "briefs", cat: "全部" };
 };
 
-const PAGE_DAYS = 7;
+/* 一開始顯示最近 3 天：最新一天完整展開，較早的只列標題，點開才看內容 */
+const PAGE_DAYS = 3;
 const COUNT = Object.fromEntries(DATA.layers.map((l) => [l.id, DAILY.briefs.filter((b) => b.layer === l.id).length]));
 
 export function DailyView() {
@@ -82,13 +83,23 @@ export function DailyView() {
           </div>
           <div className="feed" id="feed">
             {days.length === 0 && <p className="feed-empty">這個分類目前沒有快訊。</p>}
-            {days.map((d) => {
+            {days.map((d, di) => {
               const items = list.filter((b) => b.d === d);
               return (
-                <section className="day" key={d}>
+                <section className={di === 0 ? "day" : "day day-c"} key={d}>
                   <header className="day-head"><h2>{fmtDate(d)}</h2><span>{items.length} 則</span></header>
                   {items.map((b) => {
                     const L = layerOf(b.layer);
+                    if (di > 0) return (
+                      <details className="brief-c" key={b.url + b.t} style={{ "--c": L.hex } as React.CSSProperties}>
+                        <summary><span className="br-layer">{L.name}</span><b>{b.t}</b><i aria-hidden="true" /></summary>
+                        <div className="brc-body">
+                          <p className="br-s"><G>{b.s}</G></p>
+                          {b.i && <p className="br-i"><span className="br-ih">對估價的影響</span><G>{b.i}</G></p>}
+                          <div className="src"><SrcLink src={b.src} url={b.url} /></div>
+                        </div>
+                      </details>
+                    );
                     return (
                       <article className="brief" key={b.url + b.t} style={{ "--c": L.hex } as React.CSSProperties}>
                         <div className="br-meta"><span className="br-layer">{L.name}</span>{b.tag && <span className="br-tag">{b.tag}</span>}</div>

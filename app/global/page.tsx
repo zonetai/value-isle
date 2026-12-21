@@ -15,7 +15,7 @@ export default function GlobalPage() {
         <div className="container">
           <LayerDaily layer="intl" title="國際海象的最新動態" />
           <div className="section-head" style={{ marginTop: 8 }}>
-            <div><h2>國際情勢怎麼傳到一塊地的價格</h2><p><G>{"由左到右四站：外部力量、傳導管道、估價參數、價格。滑過任一格會亮起它的上下游，點一下可以固定，點空白處回到全貌；每個來源下方那行字是每日觀測抓到的最新消息。"}</G></p></div>
+            <div><h2>國際情勢怎麼傳到一塊地的價格</h2><p><G>{"由左到右：外部力量、傳導管道、估價參數、價格。點任一格，看它的上下游。"}</G></p></div>
           </div>
           <GlobalExplorer />
           <div className="section-head reveal" style={{ marginTop: 56 }}><div><h2>這一層的觀測項目</h2><p><G>{"估價師在「國際海象」這一層會看的指標。"}</G></p></div></div>

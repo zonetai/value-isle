@@ -10,7 +10,7 @@ export function Footer() {
         <div className="ft-brand">
           <Link className="ft-logo" href="/"><Logo className="logo" /><span><b>價值島</b><small>VALUE ISLE</small></span></Link>
           <p>
-            中泰不動產智庫整理的市場觀測站。國際局勢、政策動態、市場行情、個別條件，四層一起看。
+            中泰不動產智庫的每日房市觀測。估價師每天整理影響房價的新聞，並把看價格的方法攤開來。
           </p>
           <p className="ft-note">
             本站內容為一般性資訊整理，不構成估價意見、投資或法律建議；個案估價請委託不動產估價師出具報告。

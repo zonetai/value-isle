@@ -11,7 +11,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL + "/"),
-  title: { default: "價值島｜中泰不動產智庫的市場觀測站", template: "%s｜價值島" },
+  title: { default: "價值島｜中泰不動產智庫的每日房市觀測", template: "%s｜價值島" },
   description: "中泰不動產智庫的房市觀測站：每天早上 6 點、傍晚 5 點半，估價師把影響房價的新聞整理好，每則都寫出對估價的影響。",
   applicationName: "價值島",
   alternates: { types: { "application/rss+xml": [{ url: "/feed.xml", title: "價值島・燈塔日誌" }] } },

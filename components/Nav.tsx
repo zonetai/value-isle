@@ -48,7 +48,7 @@ export function Nav() {
       <div className="container">
         <Link className="brand" href="/">
           <Logo className="logo" />
-          <span><b>價值島</b><small>中泰不動產智庫・市場觀測站</small></span>
+          <span><b>價值島</b><small><span className="bs-long">中泰不動產智庫・</span>每日房市觀測</small></span>
         </Link>
         <ShareButton className="nav-share" />
         <button
