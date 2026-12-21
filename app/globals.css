@@ -3016,3 +3016,22 @@ a.scene-hint b{color:var(--accent);font-weight:600;letter-spacing:.06em}
 .sg-x{border-radius:2px!important}
 .sg-h b,.sg-m{font-family:var(--num)!important}
 .sg-t em,.sg-f{border-radius:1px!important}
+
+/* ---------- 首頁載入畫面：Logo 的小島從海面升起來 ---------- */
+.loader{--p:0;background:var(--paper);gap:14px}
+.ld-logo{width:132px;height:132px;overflow:visible}
+.ld-isle{transform:translateY(calc((1 - var(--p)) * 24px));transition:transform .9s cubic-bezier(.2,.8,.25,1)}
+.ld-sun{opacity:calc(var(--p) * 1.6 - .6);transform:translateY(calc((1 - var(--p)) * 12px));transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.25,1)}
+.ld-w{animation:ldwave 2.6s ease-in-out infinite alternate}
+.ld-w1{animation-delay:-.9s}.ld-w2{animation-delay:-1.8s}
+@keyframes ldwave{from{transform:translateX(-2.5px)}to{transform:translateX(2.5px)}}
+.loader .big{display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--serif);font-weight:900;font-size:1.6rem;letter-spacing:.3em;padding-left:.3em;animation:none;opacity:1}
+.loader .big small{font-family:var(--num);font-weight:400;font-size:.62rem;letter-spacing:.32em;color:var(--ink-3)}
+.loader .bar{width:120px;height:2px;background:var(--line);overflow:hidden;border-radius:0}
+.loader .bar i{position:static;display:block;height:2px;width:0;background:var(--accent);transition:width .4s}
+.loader .ld-note{font-family:var(--sans);font-size:.76rem;letter-spacing:.12em;color:var(--ink-3)}
+@media (prefers-reduced-motion:reduce){.ld-w{animation:none}.ld-isle,.ld-sun{transition:none}}
+/* 深色估價小卡上的「換一張」：白字細框（原本被 .btn.ghost 的深色字蓋掉，深底上看不到） */
+.factdeck .btn.ghost,.hm-grid .factdeck .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
+.factdeck .btn.ghost:hover,.hm-grid .factdeck .btn.ghost:hover{background:#fff;color:var(--accent-ink);border-color:#fff}
+.factdeck .btn.ghost .ic{color:inherit}

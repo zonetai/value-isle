@@ -90,7 +90,7 @@ function Basis({ sc }: { sc: Scenario }) {
           <p className="ob-now">{o.now}</p>
           <h4 className="ob-h">關鍵條件</h4>
           <ul className="ob-why">{(o.why ?? []).map((w) => <li key={w}>{w}</li>)}</ul>
-          <h4 className="ob-h">目前的數據與出處</h4>
+          <h4 className="ob-h">目前的資料與出處</h4>
           <div className="ob-basis">
             {o.basis.map((b) => {
               const meta = `${b.src ?? ""}${b.d ? "・" + b.d : ""}`;
@@ -455,14 +455,28 @@ export function IslandHero() {
         </div>
       </div>
 
-      <div className="loader" id="loader">
-        <div className="big">價值島</div>
-        {/* 進度條畫成一道浪：墨線隨載入進度往右畫出來（寬度由 island-scene.js 的 setProgress 控制） */}
-        <div className="bar">
-          <svg className="wave-bg" viewBox="0 0 200 16" aria-hidden="true"><path d="M0 8q12.5-7 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0" /></svg>
-          <i><svg viewBox="0 0 200 16" aria-hidden="true"><path d="M0 8q12.5-7 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0" /></svg></i>
-        </div>
-        <small>潮水退去，島正在浮現…</small>
+      {/* 載入畫面：用 Logo 做「小島從海面升起來」。--p（0～1）由 island-scene.js 的 setProgress 依載入進度設定 */}
+      <div className="loader" id="loader" role="status" aria-label="價值島載入中">
+        <svg className="ld-logo" viewBox="0 0 100 100" aria-hidden="true">
+          <defs><clipPath id="ld-sea"><rect x="0" y="0" width="100" height="59.5" /></clipPath></defs>
+          <g className="ld-sun">
+            <circle cx="69" cy="25" r="10.5" fill="#f2b93b" />
+            <circle cx="69" cy="25" r="7.14" fill="none" stroke="#e4a827" strokeWidth="1.16" />
+            <path d="M73.41 17.02Q73.41 20.59 76.98 20.59Q73.41 20.59 73.41 24.16Q73.41 20.59 69.84 20.59Q73.41 20.59 73.41 17.02Z" fill="#fff" />
+          </g>
+          <g clipPath="url(#ld-sea)">
+            <g className="ld-isle">
+              <path d="M18 58C18 45.85 30.98 36 47 36C52.2 36 57.09 37.04 61.31 38.86L42.17 58Z" fill="#004953" />
+              <path d="M47.83 58 65.05 40.78C71.72 44.81 76 51.03 76 58H47.83Z" fill="#00758d" />
+            </g>
+          </g>
+          <path className="ld-w ld-w0" d="M16.7 63H83.3A2.7 2.7 0 0 1 83.3 68.4H16.7A2.7 2.7 0 0 1 16.7 63Z" fill="#00758d" />
+          <path className="ld-w ld-w1" d="M26.7 72H73.3A2.7 2.7 0 0 1 73.3 77.4H26.7A2.7 2.7 0 0 1 26.7 72Z" fill="#4ba6b7" />
+          <path className="ld-w ld-w2" d="M36.7 81H63.3A2.7 2.7 0 0 1 63.3 86.4H36.7A2.7 2.7 0 0 1 36.7 81Z" fill="#9fd3dc" />
+        </svg>
+        <div className="big">價值島<small>VALUE ISLE</small></div>
+        <div className="bar"><i /></div>
+        <small className="ld-note">潮水退去，島正在浮現…</small>
       </div>
 
       <div className="scene-tools">

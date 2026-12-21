@@ -70,7 +70,7 @@ export function Nav() {
           })}
           <Link href={ABOUT.href} className={"nav-about" + (path === ABOUT.href ? " on" : "")} aria-current={path === ABOUT.href ? "page" : undefined}>{ABOUT.label}</Link>
         </div>
-        <Link className="season-now" href="/weather" title="所長依四層架構判讀的目前市場季節；點了看判斷依據">
+        <Link className="season-now" href="/weather" title="本所依四層架構判讀的目前市場季節；點了看判斷依據">
           <span className="sn-i"><Icon name={DATA.seasons[DATA.currentSeason].icon} /></span>
           <span className="sn-t"><small>目前市場</small><b>{DATA.seasons[DATA.currentSeason].name}期</b></span>
         </Link>
