@@ -2899,3 +2899,120 @@ a.scene-hint b{color:var(--accent);font-weight:600;letter-spacing:.06em}
 .note-card .takes span::before{content:"—";left:0;color:var(--ink-3)}
 .note-card .aud{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:.78rem;color:var(--ink-3)}
 .nc-more{background:none;border:0;padding:4px 0;font:inherit;font-size:.8rem;color:var(--c);cursor:pointer;border-bottom:1px solid currentColor;white-space:nowrap}
+
+/* ============================================================
+   2026-12 改版：我是誰（左邊選身分、右邊看路線）
+   ============================================================ */
+.rx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:start}
+.rx-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--serif);font-weight:900;font-size:1.1rem;letter-spacing:.12em;margin:40px 0 0;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.rx-h:first-child{margin-top:0}
+.rx-h small{font-family:var(--sans);font-weight:400;font-size:.76rem;letter-spacing:.04em;color:var(--ink-3)}
+.rx-i{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 12px 14px 14px;font:inherit;color:var(--ink);cursor:pointer;position:relative;scroll-margin-top:calc(var(--nav-h) + 60px)}
+.rx-i::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;background:transparent}
+.rx-i b{font-weight:500}
+.rx-i span{font-size:.86rem;color:var(--ink-2);line-height:1.7}
+.rx-i:hover b{color:var(--accent)}
+.rx-i.on{background:var(--surface)}
+.rx-i.on::before{background:var(--accent)}
+.rx-i.on b{font-weight:700;color:var(--accent-ink)}
+.rx-inline{display:none}
+.rx-detail{position:sticky;top:calc(var(--nav-h) + 72px)}
+.rx-card{border:1px solid var(--line-2);background:var(--surface);padding:26px 28px 24px}
+.rx-card h3{font-family:var(--serif);font-weight:900;font-size:1.7rem;letter-spacing:.08em;margin:8px 0 4px}
+.rx-s{margin:0;color:var(--ink-2);font-size:.94rem;line-height:1.8}
+.rx-mini{margin:18px 0 4px;border:1px solid var(--line);aspect-ratio:2/1;overflow:hidden}
+.rx-mini svg{width:100%;height:100%;display:block}
+.rx-mini .zone{opacity:.22;transition:opacity .5s}
+.rx-mini .zone.on{opacity:1}
+.rx-sub{font-family:var(--sans);font-size:.74rem;font-weight:500;letter-spacing:.16em;color:var(--ink-3);margin:20px 0 8px}
+.rx-layers{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0;counter-reset:ly}
+.rx-layers li{counter-increment:ly}
+.rx-layers a{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 0;margin-right:10px;text-decoration:none;color:var(--c);font-weight:500;font-size:.92rem}
+.rx-layers a::before{content:counter(ly);font-family:var(--num);font-size:.72rem;width:20px;height:20px;display:inline-grid;place-items:center;border:1px solid var(--c);color:var(--c)}
+.rx-layers a i{font-style:normal;color:var(--ink-3);font-size:.8rem}
+.rx-layers li:last-child a i{display:none}
+.rx-layers a:hover{text-decoration:underline;text-underline-offset:4px}
+.rx-steps{margin:0;padding:0;list-style:none;counter-reset:st;border-top:1px solid var(--line)}
+.rx-steps li{counter-increment:st;display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem;line-height:1.8;color:var(--ink)}
+.rx-steps li::before{content:counter(st,decimal-leading-zero);font-family:var(--num);font-weight:300;color:var(--accent);font-size:.95rem}
+.rx-svc{margin:14px 0 0;font-size:.82rem;color:var(--ink-3)}
+@media (max-width:900px){
+  .rx{grid-template-columns:1fr;gap:0}
+  .rx-detail{display:none}
+  .rx-inline{display:block;padding:4px 0 18px}
+  .rx-card{padding:20px 18px}
+  .rx-i{grid-template-columns:1fr;gap:2px}
+}
+.rx-steps li{display:block;position:relative;padding:10px 0 10px 2.4em}
+.rx-steps li::before{position:absolute;left:0;top:10px}
+
+/* ============================================================
+   2026-12 改版：估價小測＋辭典
+   ============================================================ */
+.quiz{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px}
+.q-card{padding:28px 30px 24px!important;box-shadow:none!important}
+.q-card .qn{display:flex;gap:12px;font-family:var(--sans);font-size:.78rem;color:var(--ink-3)}
+.q-card .qn b{color:var(--accent);font-weight:500;letter-spacing:.1em}
+.q-card h3{font-family:var(--serif);font-weight:900;font-size:1.4rem;line-height:1.5;letter-spacing:.04em;margin:10px 0 18px}
+.q-opts{gap:8px;border:0}
+.q-opts button{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:baseline;text-align:left;background:var(--paper);border:1px solid var(--line-2);border-radius:2px;padding:12px 14px;font:inherit;font-size:.94rem;line-height:1.7;color:var(--ink);cursor:pointer;animation:none}
+.q-opts button:hover:not(:disabled){border-color:var(--accent);background:var(--surface)}
+.q-opts button:disabled{cursor:default;color:var(--ink-3);opacity:1}
+.q-k{font-family:var(--num);font-weight:500;font-size:.82rem;color:var(--ink-3)}
+.q-mark{font-style:normal;font-size:.74rem;font-weight:500;letter-spacing:.06em;white-space:nowrap}
+.q-opts button.right{background:#e5efe9;border-color:var(--c-market);color:var(--ink)}
+.q-opts button.right .q-k,.q-opts button.right .q-mark{color:var(--c-market)}
+.q-opts button.wrong{background:#f6e8e3;border-color:#a3402a;color:var(--ink)}
+.q-opts button.wrong .q-k,.q-opts button.wrong .q-mark{color:#a3402a}
+.q-exp{margin-top:16px;border-left:2px solid var(--accent);padding:2px 0 2px 14px;font-size:.92rem;line-height:1.85}
+.q-exp b{display:block;color:var(--ink);margin-bottom:2px}
+.q-foot{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.q-foot .score{font-size:.82rem;color:var(--ink-2)}
+.score-ring{gap:4px;margin-top:8px}
+.score-ring i{width:9px;height:9px;border-radius:0}
+.score-ring i.ok{background:var(--c-market)}
+.score-ring i.no{background:#a3402a}
+.glossary summary{font-family:var(--serif);font-weight:900;letter-spacing:.04em}
+.glossary p{font-size:.88rem;line-height:1.85}
+@media (max-width:560px){.q-card{padding:20px 18px!important}.q-card h3{font-size:1.2rem}}
+.q-opts button.right:hover:not(:disabled){background:#e5efe9;border-color:var(--c-market)}
+.q-opts button.wrong:hover:not(:disabled){background:#f6e8e3;border-color:#a3402a}
+
+/* ============================================================
+   2026-12 改版：關於
+   ============================================================ */
+.about-body{padding-top:40px}
+.ab-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:48px;padding:28px 0 32px;border-top:1px solid var(--ink)}
+.ab-row+.ab-row{border-top-color:var(--line-2)}
+.ab-row h2{font-family:var(--serif);font-weight:900;font-size:1.2rem;letter-spacing:.12em;margin:0}
+.ab-row p{margin:0 0 16px;color:var(--ink-2);line-height:1.9;max-width:42em}
+.ab-row ul{margin:0;padding:0;list-style:none;max-width:46em}
+.ab-row ul li{position:relative;padding:8px 0 8px 22px;border-bottom:1px solid var(--line);color:var(--ink-2);line-height:1.85;font-size:.94rem}
+.ab-row ul li:last-child{border-bottom:0}
+.ab-row ul li::before{content:"—";position:absolute;left:0;color:var(--ink-3)}
+.ab-layers{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-width:42em}
+.ab-layers li{display:grid;grid-template-columns:3em 7em minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.ab-layers .num{font-family:var(--num);font-weight:300;color:var(--c);font-size:1.1rem}
+.ab-layers b{font-weight:500;color:var(--c)}
+.ab-layers span:last-child{color:var(--ink-2);font-size:.9rem}
+@media (max-width:800px){.ab-row{grid-template-columns:1fr;gap:12px}}
+.nf{min-height:60vh}
+.nf-links{list-style:none;margin:28px 0 0;padding:0;max-width:30em;border-top:1px solid var(--ink)}
+.nf-links a{display:flex;justify-content:space-between;padding:12px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.nf-links a i{font-style:normal;color:var(--ink-3)}
+.nf-links a:hover{color:var(--accent)}
+
+/* ============================================================
+   2026-12 改版：蓋高樓（遊戲本身保留明亮，外框跟網站一致）
+   ============================================================ */
+.sg-panel{background:var(--surface);border:1px solid var(--line-2);border-top:2px solid var(--accent);border-radius:2px;box-shadow:0 24px 48px -28px rgba(0,32,36,.55)}
+.sg-kick{font-weight:500;letter-spacing:.2em}
+.sg-panel h3{font-family:var(--serif);font-weight:900;letter-spacing:.1em}
+.sg-tiers li{border-radius:1px;background:var(--paper)}
+.sg-tiers b{font-family:var(--num)}
+.sg-seal{box-shadow:inset 0 0 0 4px var(--surface),inset 0 0 0 6px var(--accent)}
+.sg-seal-t{font-family:var(--serif);font-weight:900}
+.sg-seal-f{font-family:var(--num);font-weight:500}
+.sg-x{border-radius:2px!important}
+.sg-h b,.sg-m{font-family:var(--num)!important}
+.sg-t em,.sg-f{border-radius:1px!important}

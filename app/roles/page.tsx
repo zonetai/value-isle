@@ -8,7 +8,7 @@ export default function RolesPage() {
   return (
     <>
       <PageHero en="WHO YOU ARE" title="我是誰">
-        不同身分，關心的層次不一樣。選一個身分，島上會亮起需要先盯的那幾層，並列出看價的順序。上面是一般委託人，下面是在工作上會碰到不動產價格的專業人士。
+        不同身分，關心的層次不一樣。從左邊選一個最接近你的身分，右邊會亮起需要先盯的那幾層，並列出看價的順序。上面是一般委託人，下面是工作上會碰到不動產價格的專業人士。
       </PageHero>
       <section className="section" style={{ paddingTop: 28 }}>
         <div className="container">
