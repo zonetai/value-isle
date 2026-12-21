@@ -1,7 +1,10 @@
-# 價值島 Value Isle｜中泰不動產智庫的市場觀測站
+# 價值島 Value Isle｜中泰不動產智庫的每日房市觀測
 
-一塊地的價格，從四層看起：**國際海象、政策氣候、市場潮位、個別條件**。
-中泰不動產智庫整理的互動網站，讓一般人用估價師的視角看市場行情、政策動態、國際局勢與個別條件。
+**每天早上 6 點、傍晚 5 點半，估價師把影響房價的新聞整理好，每則都寫出對估價的影響。**
+
+網站分兩條線，島是兩條線的入口：
+- **天天用**：每日觀測（燈塔日誌）＋訂閱（Email、RSS）。這是讓人常回來的理由。
+- **學估價**：四層市場（國際海象、政策氣候、市場潮位、個別條件）是看新聞的框架；估價師手記、依身分讀、小測與辭典、島民故事、蓋高樓是深入的入口。
 
 正式網址：https://value-isle.zonetai.com （舊網址 `zonetai.com/value-isle/*` 已公告過，由官網轉址過來，那段轉址要一直留著；`vercel.app` 的副本標為不收錄）
 
@@ -16,15 +19,16 @@
 
 | 網址 | 內容 |
 |---|---|
-| `/` 島嶼 | Three.js 3D 島嶼、四層標示、勘查手冊、「如果…」情境推演、觀測索引、估價師帶路、估價小卡 |
-| `/daily` 每日觀測 | 每日快訊（附對估價的影響與出處）、專題 |
+| `/` 島嶼 | Three.js 3D 島嶼、勘查手冊、「如果…」情境推演、估價師帶路；下面接燈塔日誌（今天的快訊＋訂閱）與學估價入口 |
+| `/daily` 每日觀測 | 每日快訊（最新一天展開、較早的只列標題）、專題、訂閱 |
 | `/weather` 估價氣象台 | 四個儀表與本季判讀 |
 | `/market` 市場潮位 | 實價登錄：12 區單價、逐季走勢、季度判讀 |
 | `/policy` 政策時間軸 | 2020 年起的政策事件，可播放 |
 | `/global` 國際海象 | 傳導圖與六股力量的傳導路徑 |
 | `/notes` 估價師手記 | 專欄、投書與論文摘要 |
-| `/roles` 我是誰 | 一般委託人與專業人士的看價路線 |
-| `/drill` 估價小測 | 分類測驗與辭典 |
+| `/roles` 依身分讀 | 一般委託人與專業人士的看價路線 |
+| `/drill` 小測與辭典 | 分類測驗、辭典、估價小卡 |
+| `/feed.xml` | RSS：每日快訊 |
 | `/about` 關於 | 整理方式、資料與知識來源 |
 
 ## 要改主站內容，改這幾個檔
@@ -73,6 +77,24 @@
 - 要把某位玩家從榜上拿掉：`update value_isle.tower_players set hidden = true where name = '…';`
 
 本機測試用自己的 Postgres，不要連正式資料庫：在資料庫建好 `value_isle` schema，設定 `DATABASE_URI` 指向它，跑 `npm run db:migrate` 再 `npm run dev`。
+
+## 每日推播（燈塔日誌 Email）
+
+訂閱者每天早上 7 點多收到一封當天的快訊。名單、寄信與「取消訂閱」都交給 [Resend](https://resend.com)，網站本身不存任何 Email；資料庫只記哪些快訊寄過（`db/migrations/002_digest.sql`），避免隔天重寄。
+
+- `components/Subscribe.tsx`：訂閱框（首頁燈塔日誌、每日觀測頁）。正式站在 Resend 的環境變數設好前只顯示 RSS
+- `app/api/subscribe/`：填 Email → 寄確認信；按信裡的連結（`/api/subscribe/confirm`）才加進名單
+- `app/api/digest/`：每天由 Vercel 排程呼叫（`vercel.json` 的 `crons`，UTC 23 點＝台北 7 點多），寄出還沒寄過的最近快訊；`/api/digest?preview=1` 可以直接看信件版面
+- `lib/server/mail.ts`：信件版型、確認連結的簽章
+
+第一次開通（做一次就好）：
+1. 用公司信箱註冊 Resend，到 Domains 加入 `zonetai.com`，把它給的幾筆 DNS 紀錄（SPF、DKIM）交給管網域的人加上，等驗證通過
+2. 到 Audience 建一個 Segment（例如「燈塔日誌」），記下它的 ID；到 API Keys 建一把金鑰
+3. 到 Vercel 專案的 Settings → Environment Variables（Production）加上：
+   `RESEND_API_KEY`、`RESEND_SEGMENT_ID`、`DIGEST_FROM`（例如 `價值島 <isle@zonetai.com>`）、`SUBSCRIBE_SECRET`（一串長亂碼）、`CRON_SECRET`（一串長亂碼）
+4. 重新部署一次，訂閱框就會出現
+
+費用：Resend 免費方案的行銷信（Broadcasts）以聯絡人數計，1,000 人以內免費；確認信算交易信，每天 100 封以內免費。
 
 ## 每日自動更新
 

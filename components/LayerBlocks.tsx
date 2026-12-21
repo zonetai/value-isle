@@ -42,7 +42,7 @@ export function PageHero({ title, en, children, badge, color, extra }: { title: 
 const firstLine = (t: string) => { const i = t.indexOf("。"); return i > 0 ? t.slice(0, i + 1) : t; };
 
 /** 各層頁面上方的「最新動態」：左邊是這一層正在追的專題，右邊是最新快訊 */
-export function LayerDaily({ layer, title, desc, n = 4, briefs = true }: { layer: string; title?: string; desc?: string; n?: number; briefs?: boolean }) {
+export function LayerDaily({ layer, title, desc, n = 3, briefs = true }: { layer: string; title?: string; desc?: string; n?: number; briefs?: boolean }) {
   const L = layerOf(layer);
   const items = briefs ? DAILY.briefs.filter((b) => b.layer === layer).slice(0, n) : [];
   const topics = DAILY.topics.filter((t) => t.layer === layer && !t.archived);
