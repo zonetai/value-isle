@@ -44,34 +44,43 @@ export const zhDate = (d: string) => { const t = new Date(d + "T00:00:00Z"); ret
 const md = (d: string) => d.slice(5).replace("-", "/");
 const cut = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
 
-/** 一張 Flex 卡片：最多 5 則快訊，每則可以點進原始出處，底下一顆按鈕到每日觀測頁 */
-export function digestFlex(briefs: Brief[], title: string, kicker = "價值島・燈塔日誌", more = 0) {
-  const items = briefs.slice(0, 5).flatMap((b, i) => {
+/** 一張 Flex 卡片，跟網站同一套版面：米白底、深色細線、每則左邊一條該層的顏色。
+    每則只留標題和一句「對估價」（各最多兩行），點了就開原始出處；底下一顆按鈕到每日觀測頁。 */
+export function digestFlex(briefs: Brief[], o: { kicker: string; title: string; sub: string; more?: number; max?: number }) {
+  const items = briefs.slice(0, o.max ?? 5).map((b, i) => {
     const L = LAYER[b.layer] ?? { name: b.layer, hex: "#47514e" };
-    const box = {
-      type: "box", layout: "vertical", spacing: "xs", ...(i ? { margin: "lg" } : {}),
+    return {
+      type: "box", layout: "horizontal", spacing: "md", ...(i ? { margin: "xl" } : {}),
       action: { type: "uri", label: "出處", uri: b.url },
       contents: [
-        { type: "text", text: `${L.name}${b.tag ? "・" + b.tag : ""}・${md(b.d)}`, size: "xxs", color: L.hex, weight: "bold" },
-        { type: "text", text: cut(b.t, 60), size: "sm", weight: "bold", wrap: true, color: "#17211f" },
-        ...(b.i ? [{ type: "text", text: "對估價：" + cut(b.i, 90), size: "xs", wrap: true, color: "#47514e" }] : []),
+        { type: "box", layout: "vertical", width: "3px", backgroundColor: L.hex, contents: [] },
+        { type: "box", layout: "vertical", flex: 1, spacing: "xs", contents: [
+          { type: "text", text: `${L.name}${b.tag ? "・" + b.tag : ""}`, size: "xxs", color: L.hex, weight: "bold" },
+          { type: "text", text: cut(b.t, 60), size: "md", weight: "bold", wrap: true, maxLines: 2, color: "#17211f" },
+          ...(b.i ? [{ type: "text", text: cut(b.i, 90), size: "xs", wrap: true, maxLines: 2, color: "#5c6460" }] : []),
+        ] },
       ],
     };
-    return i ? [{ type: "separator", margin: "lg", color: "#e2ddd2" }, box] : [box];
   });
+  const more = o.more ?? 0;
   return {
     type: "flex",
-    altText: cut(`${title}｜${briefs[0]?.t ?? ""}${briefs.length > 1 ? ` 等 ${briefs.length} 則` : ""}`, 380),
+    altText: cut(`${o.title} ${o.sub}｜${briefs[0]?.t ?? ""}${briefs.length > 1 ? ` 等 ${briefs.length} 則` : ""}`, 380),
     contents: {
       type: "bubble", size: "giga",
-      header: { type: "box", layout: "vertical", paddingAll: "16px", backgroundColor: "#004953", contents: [
-        { type: "text", text: kicker, size: "xs", color: "#cfe0dd" },
-        { type: "text", text: title, size: "lg", weight: "bold", color: "#ffffff", margin: "sm", wrap: true },
+      header: { type: "box", layout: "vertical", paddingAll: "20px", paddingBottom: "0px", backgroundColor: "#fffefb", contents: [
+        { type: "text", text: o.kicker, size: "xxs", color: "#004953", weight: "bold" },
+        { type: "box", layout: "baseline", margin: "sm", spacing: "md", contents: [
+          { type: "text", text: o.title, size: "xl", weight: "bold", color: "#17211f", flex: 0 },
+          { type: "text", text: o.sub, size: "sm", color: "#5c6460", flex: 0 },
+        ] },
+        { type: "separator", margin: "lg", color: "#17211f" },
       ] },
-      body: { type: "box", layout: "vertical", paddingAll: "16px", backgroundColor: "#fffefb", contents: items },
-      footer: { type: "box", layout: "vertical", spacing: "sm", paddingAll: "12px", contents: [
-        ...(more > 0 ? [{ type: "text", text: `還有 ${more} 則，在網站上看`, size: "xxs", color: "#5c6460", align: "center" }] : []),
-        { type: "button", style: "primary", color: "#004953", height: "sm", action: { type: "uri", label: "看完整的每日觀測", uri: SITE_URL + "/daily" } },
+      body: { type: "box", layout: "vertical", paddingAll: "20px", backgroundColor: "#fffefb", contents: items },
+      footer: { type: "box", layout: "vertical", spacing: "sm", paddingAll: "20px", paddingTop: "0px", backgroundColor: "#fffefb", contents: [
+        { type: "separator", color: "#e2ddd2" },
+        { type: "button", style: "link", color: "#004953", height: "sm", margin: "sm",
+          action: { type: "uri", label: more > 0 ? `還有 ${more} 則，看完整的每日觀測` : "看完整的每日觀測", uri: SITE_URL + "/daily" } },
       ] },
     },
   };
@@ -82,18 +91,17 @@ export function todayFlex() {
   const day = DAILY.briefs[0]?.d;
   const list = DAILY.briefs.filter((b) => b.d === day);
   if (!day || !list.length) return { type: "text", text: `最近沒有新的快訊。可以到網站看專題與過去的觀測：${SITE_URL}/daily` };
-  return digestFlex(list, zhDate(day), "價值島・燈塔日誌", list.length - 5);
+  return digestFlex(list, { kicker: "價值島・燈塔日誌", title: zhDate(day).replace(/^(\d+) 月 (\d+) 日/, "$1/$2"), sub: `${list.length} 則快訊`, more: list.length - 5 });
 }
 
-/** 本週重點：最近 7 天，先每一層各挑最新一則，再依新舊補滿 5 則 */
+/** 本週重點：最近 7 天，四層各挑最新一則（哪一層這週沒有，就用最新的補滿 4 則） */
 export function weekFlex(today: string) {
   const from = new Date(Date.parse(today + "T00:00:00Z") - 7 * 86400_000).toISOString().slice(0, 10);
   const week = DAILY.briefs.filter((b) => b.d >= from && b.d < today);
   if (!week.length) return null;
   const pick: Brief[] = [];
   for (const l of DATA.layers) { const b = week.find((x) => x.layer === l.id); if (b) pick.push(b); }
-  for (const b of week) { if (pick.length >= 5) break; if (!pick.includes(b)) pick.push(b); }
-  pick.sort((a, b) => (a.d < b.d ? 1 : -1));
+  for (const b of week) { if (pick.length >= 4) break; if (!pick.includes(b)) pick.push(b); }
   const last = week[0].d, first = week[week.length - 1].d;
-  return digestFlex(pick, `本週重點　${md(first)}–${md(last)}`, "價值島・燈塔日誌 週報", week.length - pick.length);
+  return digestFlex(pick, { kicker: "價值島・燈塔日誌 週報", title: "本週重點", sub: `${md(first)}–${md(last)}`, more: week.length - pick.length, max: 4 });
 }

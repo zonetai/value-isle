@@ -99,7 +99,7 @@
 ### LINE 官方帳號
 
 - 好友按圖文選單「今天的燈塔日誌」或傳「今天」「快訊」，就回當天的快訊卡片（`app/api/line/webhook/`）。用 Reply API 回覆，**不算訊息則數、不用錢**；其他訊息不回，留給真人客服或自動回應
-- 每週一早上 7 點多群發一則「本週重點」（`app/api/line/weekly/`，`vercel.json` 的 crons）。群發按好友人數計費：免費方案每月 200 則，約 50 位好友；中用量每月 1,000 元、3,000 則，約 750 位好友（2026 年 11 月起的價格）
+- 每週一早上 7 點多群發一則「本週重點」，四層各挑一則（`app/api/line/weekly/`，`vercel.json` 的 crons）。群發按好友人數計費：免費方案每月 200 則，約 50 位好友；中用量每月 1,000 元、3,000 則，約 750 位好友（2026 年 11 月起的價格）
 - `/api/line/weekly?preview=1` 會回傳這週要送的 Flex 訊息 JSON，可以貼到 LINE 的 Flex Message Simulator 看樣子
 - `lib/server/line.ts`：卡片版型、簽章驗證
 
@@ -108,7 +108,7 @@
 2. 到 LINE Developers 的這個 channel：Basic settings 取得 Channel secret；Messaging API 分頁發行 Channel access token（long-lived）
 3. 同一頁的 Webhook URL 填 `https://value-isle.zonetai.com/api/line/webhook`，打開 Use webhook，按 Verify
 4. 回到 Official Account Manager：「回應設定」打開 Webhook、關掉「自動回應訊息」（不然會多回一則罐頭訊息）；「圖文選單」做一顆「今天的燈塔日誌」，動作選「文字」，內容填「今天」
-5. 到 Vercel 的 Environment Variables（Production）加上 `LINE_CHANNEL_SECRET`、`LINE_CHANNEL_ACCESS_TOKEN`、`LINE_ADD_URL`（加好友網址，在 Official Account Manager 的「加入好友工具」可以複製），重新部署後網站就會出現「加入 LINE 好友」按鈕
+5. 到 Vercel 的 Environment Variables（Production）加上 `LINE_CHANNEL_SECRET`、`LINE_CHANNEL_ACCESS_TOKEN`、`LINE_ADD_URL`（加好友網址，在 Official Account Manager 的「加入好友工具」可以複製），重新部署後，訂閱框下面就會出現「LINE 每週重點」連結
 
 ## 每日自動更新
 

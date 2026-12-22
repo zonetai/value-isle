@@ -2563,7 +2563,7 @@ a.scene-hint b{color:var(--accent);font-weight:600;letter-spacing:.06em}
 .dh-today li span{display:flex;align-items:center;gap:8px;color:var(--ink-2)}
 .dh-today li span::before{content:"";width:7px;height:7px;background:var(--c)}
 .dh-today li b{font-family:var(--num);font-weight:500;font-size:1.05rem}
-.dh-today p{margin:10px 0 0;font-size:.76rem;color:var(--ink-3);line-height:1.7}
+.dh-today p{margin:10px 0 0;font-size:.76rem;color:var(--ink-3);line-height:1.7;word-break:keep-all}
 @media (max-width:800px){.daily-hero-grid{grid-template-columns:1fr;gap:24px}}
 
 .daily-body{padding-top:40px}
@@ -3063,18 +3063,13 @@ h1,h2,h3,h4{text-wrap:balance}
 /* ---------- 第二輪：首頁重排（每天看 → 學估價）＋訂閱 ---------- */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .hl-date{font-family:var(--num);font-size:.84rem!important;letter-spacing:.04em;color:var(--ink-3)!important;margin:0 0 18px!important}
-.subscribe{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
-.subscribe .sub-h{display:block;font-family:var(--serif);font-weight:900;font-size:1.02rem;letter-spacing:.06em;margin-bottom:10px}
 .sub-form{display:flex;gap:0;max-width:26rem}
 .sub-form input[type=email]{flex:1;min-width:0;height:42px;padding:0 12px;border:1px solid var(--line-2);border-right:0;border-radius:2px 0 0 2px;background:var(--surface);font:inherit;font-size:.92rem;color:var(--ink)}
 .sub-form input[type=email]:focus{outline:2px solid var(--accent);outline-offset:-1px}
 .sub-form .btn{height:42px;border-radius:0 2px 2px 0;padding:0 18px;flex:none}
 .sub-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.sub-note{font-size:.78rem!important;line-height:1.7!important;color:var(--ink-3)!important;margin:8px 0 0!important;max-width:26rem}
-.sub-note a{color:var(--accent);text-underline-offset:2px}
 .sub-ok{font-size:.9rem;color:var(--accent-ink);background:var(--accent-tint);padding:10px 12px;margin:0;border-left:2px solid var(--accent)}
 .sub-err{font-size:.84rem;color:#a3402a;margin:8px 0 0}
-.subscribe.compact{margin-top:16px;padding-top:14px}
 
 .learn-links{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
 .learn-links li+li{border-left:1px solid var(--line)}
@@ -3102,8 +3097,6 @@ h1,h2,h3,h4{text-wrap:balance}
 .notes-disc{margin-top:40px}
 .sub-notice{background:#fbeee9;color:#7a2e1d;font-size:.9rem;padding:12px 0;border-bottom:1px solid var(--line)}
 .sub-notice.ok{background:var(--accent-tint);color:var(--accent-ink)}
-.dh-today .subscribe{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-.dh-today .sub-form .btn{padding:0 14px}
 /* 頁首 Logo 旁的字：名稱與副標貼近，整組跟 Logo 垂直置中 */
 .brand>span{display:flex;flex-direction:column;justify-content:center;gap:3px}
 .brand b{line-height:1.15}
@@ -3246,22 +3239,18 @@ h1,h2,h3,h4{text-wrap:balance}
 .sg-card.sp.space em{color:#9fd6dc!important}
 .sg-card.sp.space::before{background:#3d5287!important}
 .sg-card.sp.space:hover{border-color:#9fd6dc!important}
-/* 加入 LINE 好友 */
-.sub-line{margin-top:14px}
-.sub-line-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px}
-.sub-line-btn i{width:10px;height:10px;border-radius:50%;background:#06c755;flex:none}
-.dh-today .sub-line{margin-top:12px}
-/* 每日觀測頁：訂閱放在標題下面一條橫帶（Email、LINE、RSS 一起） */
-.sub-band{background:var(--surface);border-bottom:1px solid var(--line)}
-.subscribe.bar{display:grid;grid-template-columns:auto minmax(15rem,24rem) auto 1fr;grid-template-areas:"h form line ." ". note lnote .";align-items:center;column-gap:24px;row-gap:4px;margin:0;padding:18px 0 16px;border:0}
-.subscribe.bar .sub-h{grid-area:h;margin:0}
-.subscribe.bar .sub-form,.subscribe.bar .sub-ok{grid-area:form;max-width:none}
-.subscribe.bar>.sub-note{grid-area:note;margin:0!important}
-.subscribe.bar .sub-err{grid-area:note}
-.subscribe.bar .sub-line{display:contents}
-.subscribe.bar .sub-line-btn{grid-area:line;height:42px;justify-self:start}
-.subscribe.bar .sub-line .sub-note{grid-area:lnote;margin:0!important}
-@media (max-width:900px){
-  .subscribe.bar{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "form" "note" "line" "lnote";row-gap:8px}
-  .subscribe.bar .sub-line-btn{justify-self:start;margin-top:6px}
-}
+
+/* 訂閱燈塔日誌：Email 是主角；LINE、RSS 收成一行小字，不搶版面 */
+.subscribe{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);max-width:26rem}
+.page-hero .subscribe{margin-top:26px;padding-top:0;border-top:0}
+.subscribe .sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0 0 12px!important;max-width:none!important;font-size:.8rem!important;line-height:1.5!important;color:var(--ink-3)!important}
+.subscribe .sub-h b{font-family:var(--serif);font-weight:900;font-size:1.02rem;letter-spacing:.05em;color:var(--ink)}
+.subscribe .sub-form{max-width:none}
+.subscribe .sub-form input[type=email],.subscribe .sub-form .btn{height:44px}
+.subscribe .sub-ok{margin:0!important;max-width:none!important;font-size:.88rem!important;line-height:1.7!important;color:var(--accent-ink)!important}
+.subscribe .sub-err{margin:8px 0 0!important;font-size:.82rem!important;color:#a3402a!important}
+.subscribe .sub-alt{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:12px 0 0!important;max-width:none!important;font-size:.8rem!important;line-height:1.5!important;color:var(--ink-3)!important}
+.sub-alt a{display:inline-flex;align-items:baseline;gap:5px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px;transition:color .2s,border-color .2s}
+.sub-alt a::after{content:"→";font-family:var(--num);color:var(--ink-3);transition:transform .2s}
+.sub-alt a:hover{color:var(--accent);border-color:var(--accent)}
+.sub-alt a:hover::after{transform:translateX(2px);color:var(--accent)}

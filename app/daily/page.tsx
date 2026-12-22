@@ -21,6 +21,7 @@ export default function DailyPage() {
             <Folio en="DAILY BRIEFING" label="燈塔日誌" />
             <h1>每日觀測</h1>
             <p><G>{"每天早上 6 點、傍晚 5 點半，估價師把影響房價的新聞整理好，每則都寫出對估價的影響和出處。"}</G></p>
+            <Subscribe mail={MAIL_ON} line={LINE_URL} />
           </div>
           <aside className="dh-today" aria-label="最新一期">
             <div className="dh-top"><span>最新一期</span><b>{fmtDate(LATEST_DAY)}</b></div>
@@ -29,12 +30,9 @@ export default function DailyPage() {
                 <li key={l.id} style={{ "--c": l.hex } as React.CSSProperties}><span>{l.name}</span><b className="num">{LATEST.filter((b) => b.layer === l.id).length}</b></li>
               ))}
             </ul>
-            <p>{DAILY.schedule}・目前有 {DAILY.briefs.length} 則快訊、{DAILY.topics.filter((t) => !t.archived).length} 個專題</p>
+            <p>{DAILY.schedule}<br />目前有 {DAILY.briefs.length} 則快訊、{DAILY.topics.filter((t) => !t.archived).length} 個專題</p>
           </aside>
         </div>
-      </section>
-      <section className="sub-band" aria-label="訂閱燈塔日誌">
-        <div className="container"><Subscribe bar mail={MAIL_ON} line={LINE_URL} /></div>
       </section>
       <section className="section daily-body">
         <div className="container">
