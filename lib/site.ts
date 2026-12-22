@@ -4,6 +4,9 @@ import { DAILY } from "@/data/daily";
 /** Email 訂閱是否開放：正式站要在 Vercel 設好 Resend 的環境變數才顯示表單；本機開發一律顯示，方便看版面 */
 export const MAIL_ON = process.env.NODE_ENV !== "production" || Boolean(process.env.RESEND_API_KEY && process.env.RESEND_SEGMENT_ID);
 
+/** LINE 官方帳號的加好友連結：正式站要在 Vercel 設好 LINE_ADD_URL 才顯示按鈕；本機開發顯示一個示意按鈕 */
+export const LINE_URL = process.env.LINE_ADD_URL?.trim() || (process.env.NODE_ENV !== "production" ? "#line" : "");
+
 /** 正式網址（搜尋引擎收錄、分享用） */
 export const SITE_URL = "https://value-isle.zonetai.com";
 

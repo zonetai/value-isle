@@ -5,7 +5,7 @@ import { SrcLink } from "@/components/LayerBlocks";
 import { StoryShelf } from "@/components/StoryShelf";
 import { Subscribe } from "@/components/Subscribe";
 import { DAILY } from "@/data/daily";
-import { fmtDate, layerOf, MAIL_ON, pageMeta } from "@/lib/site";
+import { fmtDate, layerOf, LINE_URL, MAIL_ON, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta(null, "中泰不動產智庫的房市觀測站：每天早上 6 點、傍晚 5 點半，估價師把影響房價的新聞整理好，每則都寫出對估價的影響。", "/");
 
@@ -34,7 +34,7 @@ export default function HomePage() {
             <p>每天早上 6 點、傍晚 5 點半，估價師把影響房價的新聞整理好，每則都寫出對估價的影響。</p>
             <p className="hl-date">最新一期・{fmtDate(DAILY.updated)}</p>
             <Link className="btn" href="/daily">看完整的每日觀測</Link>
-            <Subscribe mail={MAIL_ON} />
+            <Subscribe mail={MAIL_ON} line={LINE_URL} />
           </header>
           <ol className="hl-list">
             {LATEST.map((b) => {

@@ -4,7 +4,7 @@ import { Folio } from "@/components/LayerBlocks";
 import { Subscribe, SubscribedNotice } from "@/components/Subscribe";
 import { DAILY } from "@/data/daily";
 import { DATA } from "@/data/site";
-import { fmtDate, MAIL_ON, pageMeta } from "@/lib/site";
+import { fmtDate, LINE_URL, MAIL_ON, pageMeta } from "@/lib/site";
 
 const LATEST_DAY = DAILY.briefs[0]?.d ?? DAILY.updated;
 const LATEST = DAILY.briefs.filter((b) => b.d === LATEST_DAY);
@@ -30,9 +30,11 @@ export default function DailyPage() {
               ))}
             </ul>
             <p>{DAILY.schedule}・目前有 {DAILY.briefs.length} 則快訊、{DAILY.topics.filter((t) => !t.archived).length} 個專題</p>
-            <Subscribe compact mail={MAIL_ON} />
           </aside>
         </div>
+      </section>
+      <section className="sub-band" aria-label="訂閱燈塔日誌">
+        <div className="container"><Subscribe bar mail={MAIL_ON} line={LINE_URL} /></div>
       </section>
       <section className="section daily-body">
         <div className="container">

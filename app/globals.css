@@ -3246,3 +3246,22 @@ h1,h2,h3,h4{text-wrap:balance}
 .sg-card.sp.space em{color:#9fd6dc!important}
 .sg-card.sp.space::before{background:#3d5287!important}
 .sg-card.sp.space:hover{border-color:#9fd6dc!important}
+/* 加入 LINE 好友 */
+.sub-line{margin-top:14px}
+.sub-line-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px}
+.sub-line-btn i{width:10px;height:10px;border-radius:50%;background:#06c755;flex:none}
+.dh-today .sub-line{margin-top:12px}
+/* 每日觀測頁：訂閱放在標題下面一條橫帶（Email、LINE、RSS 一起） */
+.sub-band{background:var(--surface);border-bottom:1px solid var(--line)}
+.subscribe.bar{display:grid;grid-template-columns:auto minmax(15rem,24rem) auto 1fr;grid-template-areas:"h form line ." ". note lnote .";align-items:center;column-gap:24px;row-gap:4px;margin:0;padding:18px 0 16px;border:0}
+.subscribe.bar .sub-h{grid-area:h;margin:0}
+.subscribe.bar .sub-form,.subscribe.bar .sub-ok{grid-area:form;max-width:none}
+.subscribe.bar>.sub-note{grid-area:note;margin:0!important}
+.subscribe.bar .sub-err{grid-area:note}
+.subscribe.bar .sub-line{display:contents}
+.subscribe.bar .sub-line-btn{grid-area:line;height:42px;justify-self:start}
+.subscribe.bar .sub-line .sub-note{grid-area:lnote;margin:0!important}
+@media (max-width:900px){
+  .subscribe.bar{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "form" "note" "line" "lnote";row-gap:8px}
+  .subscribe.bar .sub-line-btn{justify-self:start;margin-top:6px}
+}

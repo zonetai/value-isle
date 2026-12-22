@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 
 /**
  * 訂閱燈塔日誌：填 Email → /api/subscribe 寄一封確認信 → 按信裡的連結才算訂閱（雙重確認，避免被別人代填）。
- * 每天早上 7 點左右寄出當天的快訊；信末可以一鍵取消。另附 RSS。
+ * 每天早上 7 點左右寄出當天的快訊；信末可以一鍵取消。另附 RSS 與 LINE 官方帳號（每週一則，隨時傳「今天」看當天的）。
  */
-export function Subscribe({ compact = false, mail = true }: { compact?: boolean; mail?: boolean }) {
+export function Subscribe({ bar = false, mail = true, line = "" }: { bar?: boolean; mail?: boolean; line?: string }) {
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "ok" | "err">("idle");
   const [msg, setMsg] = useState("");
@@ -28,23 +28,29 @@ export function Subscribe({ compact = false, mail = true }: { compact?: boolean;
   };
 
   return (
-    <div className={compact ? "subscribe compact" : "subscribe"}>
-      {!compact && <b className="sub-h">每天早上收到燈塔日誌</b>}
+    <div className={bar ? "subscribe bar" : "subscribe"}>
+      <b className="sub-h">每天早上收到燈塔日誌</b>
       {!mail ? (
         <p className="sub-note">Email 訂閱即將開放。現在可以先用 <a href="/feed.xml">RSS</a> 訂閱，或把<a href="/daily">每日觀測</a>加入書籤。</p>
       ) : state === "ok" ? (
         <p className="sub-ok" role="status">{msg}</p>
       ) : (
         <form onSubmit={submit} className="sub-form">
-          <label className="sr-only" htmlFor={compact ? "sub-email-c" : "sub-email"}>Email</label>
-          <input id={compact ? "sub-email-c" : "sub-email"} type="email" required autoComplete="email" inputMode="email" placeholder="你的 Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <label className="sr-only" htmlFor={bar ? "sub-email-b" : "sub-email"}>Email</label>
+          <input id={bar ? "sub-email-b" : "sub-email"} type="email" required autoComplete="email" inputMode="email" placeholder="你的 Email" value={email} onChange={(e) => setEmail(e.target.value)} />
           {/* 給機器人填的欄位，真人看不到 */}
           <input className="sub-hp" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <button className="btn" type="submit" disabled={state === "sending"}>{state === "sending" ? "寄送中…" : "訂閱"}</button>
         </form>
       )}
       {state === "err" && <p className="sub-err" role="alert">{msg}</p>}
-      {mail && <p className="sub-note">一天一封，只寄當天的快訊，信末可以隨時取消。也可以用 <a href="/feed.xml">RSS</a> 訂閱。</p>}
+      {mail && <p className="sub-note">一天一封，信末隨時可以取消。也可以用 <a href="/feed.xml">RSS</a> 訂閱。</p>}
+      {line && (
+        <div className="sub-line">
+          <a className="btn ghost sub-line-btn" href={line} target={line.startsWith("http") ? "_blank" : undefined} rel="noopener"><i aria-hidden="true" />加入 LINE 好友</a>
+          <p className="sub-note">每週一則本週重點，隨時傳「今天」看當天的。</p>
+        </div>
+      )}
     </div>
   );
 }
