@@ -29,24 +29,34 @@ export function Subscribe({ mail = true, line = "" }: { mail?: boolean; line?: s
 
   return (
     <div className="subscribe">
-      <p className="sub-h"><b>每天早上 7 點寄到信箱</b><span>{mail ? "一天一封，隨時可以取消" : "Email 訂閱即將開放"}</span></p>
-      {mail && (state === "ok" ? (
-        <p className="sub-ok" role="status">{msg}</p>
-      ) : (
-        <form onSubmit={submit} className="sub-form">
-          <label className="sr-only" htmlFor="sub-email">Email</label>
-          <input id="sub-email" type="email" required autoComplete="email" inputMode="email" placeholder="你的 Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-          {/* 給機器人填的欄位，真人看不到 */}
-          <input className="sub-hp" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-          <button className="btn" type="submit" disabled={state === "sending"}>{state === "sending" ? "寄送中…" : "訂閱"}</button>
-        </form>
-      ))}
-      {state === "err" && <p className="sub-err" role="alert">{msg}</p>}
-      <p className="sub-alt">
-        <span>{mail ? "不用 Email 的話" : "現在可以先用"}</span>
-        {line && <a href={line} target={line.startsWith("http") ? "_blank" : undefined} rel="noopener">LINE 每週重點</a>}
-        <a href="/feed.xml">RSS</a>
-      </p>
+      <p className="sub-h">訂閱燈塔日誌</p>
+      <div className="sub-chs">
+        <div className="sub-ch">
+          <p className="sub-k"><b>Email</b><span>{mail ? "每天早上 7 點一封，隨時可以取消" : "即將開放"}</span></p>
+          {mail && (state === "ok" ? (
+            <p className="sub-ok" role="status">{msg}</p>
+          ) : (
+            <form onSubmit={submit} className="sub-form">
+              <label className="sr-only" htmlFor="sub-email">Email</label>
+              <input id="sub-email" type="email" required autoComplete="email" inputMode="email" placeholder="你的 Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+              {/* 給機器人填的欄位，真人看不到 */}
+              <input className="sub-hp" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+              <button className="btn" type="submit" disabled={state === "sending"}>{state === "sending" ? "寄送中…" : "訂閱"}</button>
+            </form>
+          ))}
+          {state === "err" && <p className="sub-err" role="alert">{msg}</p>}
+        </div>
+        {line && (
+          <div className="sub-ch">
+            <p className="sub-k"><b>LINE</b><span>每週一則重點，傳「今天」看當天的</span></p>
+            <a className="sub-line" href={line} target={line.startsWith("http") ? "_blank" : undefined} rel="noopener">
+              <i aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#fff" d="M12 3.5c-5.2 0-9.5 3.4-9.5 7.6 0 3.8 3.4 6.9 8 7.5.3.1.7.2.8.5.1.2.1.6 0 .9l-.1.8c0 .2-.2.9.8.5s5.4-3.2 7.4-5.5c1.4-1.5 2.1-3.1 2.1-4.7 0-4.2-4.3-7.6-9.5-7.6Z" /></svg></i>
+              <span>加入 LINE 好友</span>
+            </a>
+          </div>
+        )}
+      </div>
+      <p className="sub-alt">也可以用 <a href="/feed.xml">RSS</a> 訂閱</p>
     </div>
   );
 }
