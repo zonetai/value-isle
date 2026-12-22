@@ -3142,3 +3142,89 @@ h1,h2,h3,h4{text-wrap:balance}
 /* 蓋高樓成績圖片的預覽框：跟新版卡片一樣用直角細框 */
 .sg-pic-box{border-radius:2px;background:var(--paper);border:1px solid var(--line)}
 .sg-pic.busy .sg-pic-box::after{background:linear-gradient(100deg,var(--paper) 30%,var(--surface) 50%,var(--paper) 70%) 0 0/300% 100%}
+
+/* ---------- 蓋高樓結束畫面：直接顯示這一局的成績圖，「分享成績」一鍵叫出分享選單 ---------- */
+.sg-poster.has-card{align-items:center;padding:20px;background:var(--paper-2)}
+.sg-poster.has-card .sg-rays,.sg-poster.has-card .sg-rsil,.sg-poster.has-card .sg-seal{display:none}
+.sg-card-btn{position:relative;display:block;width:100%;max-width:300px;padding:0;border:1px solid var(--line-2);background:var(--surface);cursor:zoom-in;box-shadow:0 10px 24px rgba(23,33,31,.14)}
+.sg-card-btn[hidden]{display:none}
+.sg-card-btn img{display:block;width:100%;height:auto;aspect-ratio:4/5}
+.sg-card-btn small{position:absolute;right:8px;bottom:8px;padding:2px 8px;font-size:.68rem;letter-spacing:.06em;color:#fff;background:rgba(0,52,59,.82);border-radius:2px;opacity:0;transition:opacity .2s}
+.sg-card-btn:hover small,.sg-card-btn:focus-visible small{opacity:1}
+.sg-cert .sg-again{flex-basis:auto!important}
+.sg-cert .sg-share,.sg-cert .sg-again{flex:1 1 calc(50% - 4px)!important}
+.sg-cert .sg-share{background:var(--accent);border-color:var(--accent);color:#fff}
+.sg-cert .sg-again{background:var(--surface);color:var(--ink);border:1px solid var(--ink)}
+@media (max-width:640px){
+  .sg-poster.has-card{min-height:0;padding:14px}
+  .sg-card-btn{max-width:170px}
+}
+
+/* ---------- 蓋高樓：介面精緻化（細線、直角、宋體標題、Outfit 數字，拿掉卡通式的粗框與位移陰影） ---------- */
+.sg{--sg-top:#c9e2ec;--sg-bot:#f4efe4}
+.sg-x{width:42px;height:42px;border:1px solid var(--line-2)!important;background:rgba(255,254,251,.94);box-shadow:0 6px 16px -8px rgba(0,32,36,.35)!important;color:var(--ink)}
+.sg-x:hover{border-color:var(--ink)!important}
+.sg-hud .sg-m{font-weight:300!important;letter-spacing:-.01em}
+.sg-unit{font-family:var(--sans);font-weight:500;letter-spacing:.08em}
+.sg-tier{font-family:var(--serif)!important;font-weight:900!important;letter-spacing:.08em}
+.sg-f{font-family:var(--num);font-weight:500;letter-spacing:.04em;background:var(--accent-ink)!important}
+.sg-next{height:3px!important;border-radius:0!important;background:rgba(255,254,251,.7)!important;box-shadow:none!important}
+.sg-next i{border-radius:0!important;background:var(--accent)!important}
+.sg-nx{font-weight:500;letter-spacing:.02em}
+/* 完美、連續完美：墨綠小字卡，不用描邊大字 */
+.sg-combo{font-family:var(--serif)!important;font-weight:900!important;font-size:clamp(1.1rem,3.4vw,1.5rem)!important;letter-spacing:.14em;color:var(--accent-ink)!important;-webkit-text-stroke:0!important;text-shadow:none!important;padding:6px 16px 7px;background:rgba(255,254,251,.94);border-top:2px solid var(--accent);border-radius:2px;box-shadow:0 10px 24px -12px rgba(0,32,36,.45)}
+.sg-banner{border:1px solid var(--line-2)!important;border-top:2px solid var(--accent)!important;border-radius:2px!important;background:var(--surface)!important;box-shadow:0 18px 36px -18px rgba(0,32,36,.5)!important;font-family:var(--serif)!important;font-weight:900!important;letter-spacing:.06em}
+.sg-banner small{font-family:var(--sans);font-weight:500;letter-spacing:.16em;color:var(--accent)}
+.sg-banner em{font-family:var(--sans);font-weight:400;font-style:normal;color:var(--ink-3)}
+.sg-hint{border-radius:2px!important;background:rgba(0,52,59,.86)!important;letter-spacing:.06em;font-size:.82rem!important;padding:8px 16px!important}
+/* 開始畫面：開工一顆大按鈕，其他四個收在下面一排 */
+.sg-start p{font-size:.92rem;line-height:1.85;color:var(--ink-2)}
+.sg-start .sg-rule{font-size:.82rem;color:var(--ink-3)}
+.sg-strip{border-bottom:1px solid var(--ink)!important}
+.sg-strip-q{font-family:var(--serif)!important;color:#84501b!important}
+.sg-start-btns{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important}
+.sg-start-btns .sg-go{grid-column:1/-1;height:48px;font-size:1rem;letter-spacing:.2em}
+.sg-start-btns .btn.ghost{min-width:0;padding:0 4px;height:40px;font-size:.8rem;justify-content:center}
+@media (max-width:420px){.sg-start-btns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 結束畫面 */
+.sg-tname{font-family:var(--serif)!important;font-weight:900;letter-spacing:.04em}
+.sg-chips span{border-radius:2px!important;font-weight:500!important;background:var(--surface)!important;border-color:var(--line-2)!important}
+.sg-chips .hl{background:var(--accent)!important;border-color:var(--accent)!important}
+.sg-stats{border:1px solid var(--line-2)!important;border-radius:2px!important;background:var(--surface)}
+.sg-stats span{border-right-color:var(--line)!important}
+.sg-stats b{font-family:var(--num)!important;font-weight:400!important;font-size:1.35rem!important}
+.sg-stats .nb{background:var(--accent-tint)!important;color:var(--accent-ink)!important}
+.sg-goal{border-radius:2px!important;background:var(--paper-2)!important}
+.sg-egg{border-radius:2px!important;border:1px solid #e3cf9a!important;background:#fbf4e2!important}
+.sg-egg b{color:#84501b!important}
+.sg-eggpop{border-radius:2px!important;border:1px solid #e3cf9a!important;box-shadow:0 14px 30px -14px rgba(0,32,36,.5)!important}
+.sg-eggpop strong{font-family:var(--serif)!important;font-weight:900}
+.sg-cert .btn{justify-content:center;text-align:center}
+.sg-up{border:1px solid var(--line)!important;border-radius:2px!important;background:var(--paper)!important}
+.sg-name{border:1px solid var(--line-2)!important;border-radius:2px!important;height:42px!important}
+.sg-name:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.sg-up .sg-up-msg.good,.sg-shared{color:var(--accent)!important}
+/* 圖鑑、詳細頁、紀錄、排行榜 */
+.sg-dex-h b,.sg-dd h4,.sg-dd-txt h4,.sg-dd-head h4{font-family:var(--serif)!important;font-weight:900!important;letter-spacing:.06em}
+.sg-dex-x,.sg-pic-x,.sg-rec-x{border-radius:2px!important;border:1px solid var(--line-2)!important;background:var(--surface)!important}
+.sg-card{border-radius:2px!important;border-color:var(--line)!important;background:var(--surface)!important;transition:border-color .2s!important}
+.sg-card:hover{transform:none!important;box-shadow:none!important;border-color:var(--accent)!important}
+.sg-card.sp::before{border-radius:2px!important;background:#84501b!important}
+.sg-ph,.sg-hero{border-radius:2px!important;border:1px solid var(--line-2)!important;box-shadow:none!important}
+.sg-dd-top:has(.sg-ph) .sg-dd-sil,.sg-dd-ic{border-radius:2px!important;border:1px solid var(--line-2)!important;background:var(--surface)!important}
+.sg-facts{border:1px solid var(--line-2)!important;border-radius:2px!important}
+.sg-tiers li{border-radius:2px!important}
+.sg-rec-sum div{border:1px solid var(--line-2)!important;border-radius:2px!important;background:var(--surface)!important}
+.sg-rec-sum div:first-child{background:var(--accent-tint)!important;border-color:var(--accent)!important}
+.sg-rec-sum b{font-family:var(--num);font-weight:400}
+.sg-rec-list{gap:0!important}
+.sg-rec-list li{border-radius:0!important;background:none!important;border-bottom:1px solid var(--line);padding:8px 2px!important}
+.sg-rec-list .rk{border-radius:2px!important;background:var(--ink-3)!important;font-family:var(--num);font-weight:500!important}
+.sg-rec-list li:first-child .rk{background:var(--accent)!important}
+.sg-rec-list.sg-lb-list li.me{background:var(--accent-tint)!important;box-shadow:inset 2px 0 0 var(--accent)!important}
+.sg-lb-tabs button{border:1px solid var(--line-2)!important;border-radius:2px!important;background:var(--surface)!important;font-weight:500!important}
+.sg-lb-tabs button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+.sg-lb-list b i{border-radius:2px!important}
+.sg-lb-list em{font-family:var(--num)!important;font-weight:500!important}
+.sg-start-btns .btn{justify-content:center;text-align:center}
+.sg-cert .sg-btns{margin:2px 0 14px}
