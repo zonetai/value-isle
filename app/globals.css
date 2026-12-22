@@ -3228,3 +3228,21 @@ h1,h2,h3,h4{text-wrap:balance}
 .sg-lb-list em{font-family:var(--num)!important;font-weight:500!important}
 .sg-start-btns .btn{justify-content:center;text-align:center}
 .sg-cert .sg-btns{margin:2px 0 14px}
+/* 結束畫面「下一個目標」：一行名稱與還差幾層，下面一條進度 */
+.sg-goal{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 12px!important;padding:12px 14px!important;background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:2px!important;font-size:.84rem!important}
+.sg-goal small{grid-column:1/-1;font-size:.7rem;letter-spacing:.16em;color:var(--accent);font-weight:500}
+.sg-goal b{font-family:var(--serif);font-weight:900;font-size:1.02rem;letter-spacing:.04em;color:var(--ink)}
+.sg-goal b em{font-family:var(--num);font-style:normal;font-weight:400;font-size:.78rem;letter-spacing:.02em;color:var(--ink-3);margin-left:8px}
+.sg-goal span{font-size:.8rem;color:var(--ink-2);white-space:nowrap}
+.sg-goal strong{font-family:var(--num);font-weight:500;font-size:1rem;color:var(--accent)}
+.sg-goal-bar{grid-column:1/-1;display:block;height:3px;margin-top:8px;background:var(--line)}
+.sg-goal-bar i{display:block;height:100%;background:var(--accent)}
+.sg-goal .tw{display:none}
+/* 圖鑑的宇宙收藏：保留深色夜空底，字才看得到（上面統一改淺底時被蓋掉了） */
+.sg-card.sp.space{background:linear-gradient(180deg,#152038,#22304f)!important;border-color:#33456b!important;color:#fff}
+.sg-card.sp.space:not(.on){background:#1a2440!important}
+.sg-card.sp.space b{color:#f1f4fa!important}
+.sg-card.sp.space small{color:#b9c4d9!important}
+.sg-card.sp.space em{color:#9fd6dc!important}
+.sg-card.sp.space::before{background:#3d5287!important}
+.sg-card.sp.space:hover{border-color:#9fd6dc!important}
