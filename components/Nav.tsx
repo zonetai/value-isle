@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { DATA } from "@/data/site";
+import { ABOUT, NAV, navOf } from "@/lib/site";
 import { Icon, Logo } from "./Icon";
 import { ShareButton } from "./Share";
 
@@ -47,7 +48,7 @@ export function Nav() {
       <div className="container">
         <Link className="brand" href="/">
           <Logo className="logo" />
-          <span><b>價值島</b><small>中泰不動產智庫・市場觀測站</small></span>
+          <span><b>價值島</b><small><span className="bs-long">中泰不動產智庫・</span>每日房市觀測</small></span>
         </Link>
         <ShareButton className="nav-share" />
         <button
@@ -59,19 +60,42 @@ export function Nav() {
           <Icon name={open ? "close" : "menu"} />
         </button>
         <div className={open ? "nav-links open" : "nav-links"} ref={links}>
-          {DATA.pages.map((p) => (
-            <Link key={p.href} href={p.href} className={p.href === path ? "on" : undefined} aria-current={p.href === path ? "page" : undefined}>
-              {p.label}
-            </Link>
-          ))}
+          {NAV.map((n) => {
+            const on = navOf(path)?.href === n.href;
+            return (
+              <Link key={n.href} href={n.href} className={on ? "on" : undefined} aria-current={path === n.href ? "page" : undefined}>
+                {n.label}
+              </Link>
+            );
+          })}
+          <Link href={ABOUT.href} className={"nav-about" + (path === ABOUT.href ? " on" : "")} aria-current={path === ABOUT.href ? "page" : undefined}>{ABOUT.label}</Link>
         </div>
-        <Link className="season-now" href="/weather" title="所長依四層架構判讀的目前市場季節；點了看判斷依據">
+        <Link className="season-now" href="/weather" title="本所依四層架構判讀的目前市場季節；點了看判斷依據">
           <span className="sn-i"><Icon name={DATA.seasons[DATA.currentSeason].icon} /></span>
           <span className="sn-t"><small>目前市場</small><b>{DATA.seasons[DATA.currentSeason].name}期</b></span>
         </Link>
       </div>
     </nav>
+    <SubNav path={path} />
     <button className="to-top" ref={toTop} aria-label="回到頁首" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}><Icon name="up" /></button>
     </>
+  );
+}
+
+/** 有子頁的區（四層市場、學估價）：導覽列下方的分頁列 */
+function SubNav({ path }: { path: string }) {
+  const g = navOf(path);
+  if (!g?.children) return null;
+  return (
+    <div className="subnav">
+      <div className="container">
+        <span className="subnav-t">{g.label}</span>
+        <div className="subnav-links">
+          {g.children.map((c) => (
+            <Link key={c.href} href={c.href} className={c.href === path ? "on" : undefined} aria-current={c.href === path ? "page" : undefined}>{c.label}</Link>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }

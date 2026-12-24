@@ -1,62 +1,73 @@
-import { G } from "@/components/Gloss";
 import Link from "next/link";
-import { FactDeck } from "@/components/FactDeck";
-import { FlowChain } from "@/components/FlowChain";
+import { G } from "@/components/Gloss";
 import { IslandHero } from "@/components/IslandHero";
-import { LAYER_ART } from "@/components/layerArt";
-import { VerdictText } from "@/components/SeasonParts";
-import { DATA } from "@/data/site";
-import { pageMeta } from "@/lib/site";
+import { SrcLink } from "@/components/LayerBlocks";
+import { StoryShelf } from "@/components/StoryShelf";
+import { Subscribe } from "@/components/Subscribe";
+import { DAILY } from "@/data/daily";
+import { fmtDate, layerOf, LINE_URL, MAIL_ON, pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta(null, "一塊地的價格，從四層看起：國際海象、政策氣候、市場潮位、個別條件。中泰不動產智庫整理的互動式市場觀測站，附每日觀測與估價師判讀。", "/");
+export const metadata = pageMeta(null, "中泰不動產智庫的房市觀測站：每天早上 6 點、傍晚 5 點半，估價師把影響房價的新聞整理好，每則都寫出對估價的影響。", "/");
+
+/* 燈塔日誌：最新一天的快訊，最多 5 則 */
+const LATEST = DAILY.briefs.filter((b) => b.d === DAILY.briefs[0]?.d).slice(0, 5);
+
+/* 學估價的其他入口 */
+const LEARN = [
+  { href: "/notes", t: "估價師手記", s: "歷年專欄與投書，從一件案子拆開來看" },
+  { href: "/roles", t: "依身分讀", s: "買房、屋主、銀行、律師……各自先看哪幾層" },
+  { href: "/drill", t: "小測與辭典", s: "用真實題目練估價直覺" },
+  { href: "/tower", t: "小遊戲・蓋高樓", s: "從透天厝蓋到 101，你能蓋多高？" },
+];
 
 export default function HomePage() {
   return (
     <>
       <IslandHero />
 
-      {/* 四層概覽 */}
-      <section className="section">
-        <div className="container">
-          <div className="section-head reveal">
-            <div><h2>四層力量，各有一頁</h2><p><G>{"每一層都整理成獨立頁面：資料、動畫、以及「對估價的影響」。"}</G></p></div>
-            <Link className="btn ghost" href="/weather">先看今天的估價氣象</Link>
-          </div>
-          <div className="layer-cards" id="layerCards">
-            {DATA.layers.map((l) => (
-              <Link key={l.id} className="card layer-card reveal" href={l.page} style={{ "--c": l.color } as React.CSSProperties}>
-                <div className="lc-art">
-                  <svg viewBox="0 0 240 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true" dangerouslySetInnerHTML={{ __html: LAYER_ART[l.id] ?? "" }} />
-                </div>
-                <div className="lc-body">
-                  <span className="n">{l.n}</span>
-                  <h3>{l.name}</h3>
-                  <p>{l.desc}</p>
-                  <div className="go">{l.page.startsWith("/daily") ? "看最新動態" : l.items.length + " 個觀測項目"}</div>
-                </div>
-              </Link>
-            ))}
-          </div>
+      {/* 燈塔日誌：今天的觀測 */}
+      <section className="home-sec home-log">
+        <div className="container hl-grid">
+          <header className="hs-head">
+            <span className="kicker">Lighthouse log</span>
+            <h2>燈塔日誌</h2>
+            <p>每天早上 6 點、傍晚 5 點半，估價師把影響房價的新聞整理好，每則都寫出對估價的影響。</p>
+            <p className="hl-date">最新一期・{fmtDate(DAILY.updated)}</p>
+            <Link className="btn" href="/daily">看完整的每日觀測</Link>
+            <Subscribe mail={MAIL_ON} line={LINE_URL} />
+          </header>
+          <ol className="hl-list">
+            {LATEST.map((b) => {
+              const L = layerOf(b.layer);
+              return (
+                <li key={b.url + b.t} style={{ "--c": L.color } as React.CSSProperties}>
+                  <span className="hl-layer">{L.name}<em>{b.tag}</em></span>
+                  <b>{b.t}</b>
+                  <p className="hl-i"><span>對估價</span><G>{b.i}</G></p>
+                  <small className="hl-src"><SrcLink src={b.src} url={b.url} /></small>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </section>
 
-      {/* 本季判讀 */}
-      <section className="section">
+      {/* 學估價：從島民的故事開始，再往下讀手記、身分、小測 */}
+      <section className="home-sec home-stories">
         <div className="container">
-          <div className="verdict reveal">
-            <div className="card">
-              <VerdictText />
-              <FlowChain />
-            </div>
-            <div className="card">
-              <h3>估價師怎麼用這座島</h3>
-              <p style={{ fontSize: ".92rem" }}>前三層決定「這個區域、這個時點」的大水位，是比較法裡的<b>期日修正</b>與<b>區域因素</b>；最後一層才是<b>個別因素</b>。同一條街、同一棟樓，差一個條件就差一個調整率。所以估價師先看海、看天、看潮，最後才拿尺量這塊地。</p>
-              <div style={{ marginTop: 10 }}><span className="tag intl">一般因素</span><span className="tag policy">一般因素</span><span className="tag market">區域因素</span><span className="tag ind">個別因素</span></div>
-            </div>
+          <div className="hs-grid">
+            <header className="hs-head">
+              <span className="kicker">Learn · 學估價</span>
+              <h2>島民故事</h2>
+              <p>九位島民，九本故事書：看房的夫妻、房仲、老公寓屋主、銀行授信專員……每本講一份工作每天碰到的價格問題，旁邊附估價師的旁註。</p>
+            </header>
+            <StoryShelf />
           </div>
-
-          {/* 估價小卡：一次一句，可以一直換 */}
-          <FactDeck />
+          <ul className="learn-links">
+            {LEARN.map((l) => (
+              <li key={l.href}><Link href={l.href}><b>{l.t}</b><span>{l.s}</span><i aria-hidden="true">→</i></Link></li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

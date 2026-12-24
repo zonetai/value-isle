@@ -1,6 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "regions": ["hnd1"],
-  "buildCommand": "npm run check:daily && npm run db:migrate && next build"
+  "regions": [
+    "hnd1"
+  ],
+  "buildCommand": "npm run check:daily && npm run db:migrate && next build",
+  "crons": [
+    {
+      "path": "/api/digest",
+      "schedule": "0 23 * * *"
+    },
+    {
+      "path": "/api/line/weekly",
+      "schedule": "0 23 * * 0"
+    }
+  ]
 }

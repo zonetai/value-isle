@@ -1,15 +1,16 @@
+import { FactDeck } from "@/components/FactDeck";
 import { PageHero } from "@/components/LayerBlocks";
 import { Quiz } from "@/components/Quiz";
 import { DATA } from "@/data/site";
 import { pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("估價小測＋估價師辭典", "題目來自估價師的審查、都更審議與買房諮詢經驗，分主題練估價直覺，旁邊是常被問到的不動產估價名詞解釋。", "/drill");
+export const metadata = pageMeta("小測與辭典", "題目來自估價師的審查、都更審議與買房諮詢經驗，分主題練估價直覺，旁邊是常被問到的不動產估價名詞解釋。", "/drill");
 
 export default function DrillPage() {
   return (
     <>
-      <PageHero mark="target" title="估價小測 ＋ 估價師辭典">
-        題目來自估價師的審查、都更審議與買房諮詢經驗。選一個主題練直覺，旁邊是常被問到的名詞。答題紀錄會留在你的瀏覽器裡。
+      <PageHero en="QUIZ &amp; GLOSSARY" title="小測與辭典">
+        用估價師在審查、都更與買房諮詢碰過的題目練直覺，旁邊附常被問到的名詞。
       </PageHero>
       <section className="section" style={{ paddingTop: 28 }}>
         <div className="container">
@@ -23,6 +24,7 @@ export default function DrillPage() {
               </div>
             </div>
           </Quiz>
+          <div className="drill-facts"><FactDeck /></div>
         </div>
       </section>
     </>

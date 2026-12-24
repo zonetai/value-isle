@@ -90,7 +90,7 @@ function Basis({ sc }: { sc: Scenario }) {
           <p className="ob-now">{o.now}</p>
           <h4 className="ob-h">關鍵條件</h4>
           <ul className="ob-why">{(o.why ?? []).map((w) => <li key={w}>{w}</li>)}</ul>
-          <h4 className="ob-h">目前的數據與出處</h4>
+          <h4 className="ob-h">目前的資料與出處</h4>
           <div className="ob-basis">
             {o.basis.map((b) => {
               const meta = `${b.src ?? ""}${b.d ? "・" + b.d : ""}`;
@@ -123,7 +123,6 @@ export function IslandHero() {
   const [openLayer, setOpenLayer] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const [tools, setTools] = useState({ labels: true, currents: true, pause: false });
-  const [meter, setMeter] = useState(false);
   const [tick, setTick] = useState(-1);
   const [touch, setTouch] = useState(false);
   const [mini, setMiniState] = useState(false);
@@ -189,7 +188,7 @@ export function IslandHero() {
   const [rideKind, setRideKind] = useState("tram");
   const [menu, setMenu] = useState(false);
   const [boosting, setBoosting] = useState(false);
-  const [weather, setWeather] = useState<{ id: string; name: string } | null>(null);
+  const [weather, setWeather] = useState<{ id: string; name: string; night?: boolean } | null>(null);
   /* 全螢幕：支援的瀏覽器用真正的全螢幕；iPhone 的 Safari 不支援，就藏起導覽列、讓島佔滿整個螢幕 */
   const [immersive, setImmersive] = useState(false);
   const toggleFull = () => {
@@ -307,9 +306,6 @@ export function IslandHero() {
     seasonNow.current = season;
     seasonFns.current.forEach((fn) => fn(season, DATA.seasons[season]));
     clearScenario();
-    setMeter(false);
-    const r = requestAnimationFrame(() => requestAnimationFrame(() => setMeter(true)));
-    return () => cancelAnimationFrame(r);
   }, [season, clearScenario]);
 
   /* 載入瀏覽器記住的狀態；觸控裝置換提示字；底部跑馬燈 */
@@ -355,9 +351,7 @@ export function IslandHero() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [startTour, clearScenario]);
 
-  const S = DATA.seasons[season];
   const sc = curSc ? DATA.scenarios.find((s) => s.id === curSc) ?? null : null;
-  const vals = S.gauges.map((v, i) => Math.max(0, Math.min(100, v + (sc ? sc.d[i] : 0))));
   const tool = (t: "labels" | "currents" | "pause" | "spots" | "bird" | "home" | "tour") => {
     if (t === "spots") { setListOpen(!listOpen); return; }
     const a = api.current; if (!a) return;
@@ -455,14 +449,28 @@ export function IslandHero() {
         </div>
       </div>
 
-      <div className="loader" id="loader">
-        <div className="big">價值島</div>
-        {/* 進度條畫成一道浪：墨線隨載入進度往右畫出來（寬度由 island-scene.js 的 setProgress 控制） */}
-        <div className="bar">
-          <svg className="wave-bg" viewBox="0 0 200 16" aria-hidden="true"><path d="M0 8q12.5-7 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0" /></svg>
-          <i><svg viewBox="0 0 200 16" aria-hidden="true"><path d="M0 8q12.5-7 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0" /></svg></i>
-        </div>
-        <small>潮水退去，島正在浮現…</small>
+      {/* 載入畫面：用 Logo 做「小島從海面升起來」。--p（0～1）由 island-scene.js 的 setProgress 依載入進度設定 */}
+      <div className="loader" id="loader" role="status" aria-label="價值島載入中">
+        <svg className="ld-logo" viewBox="0 0 100 100" aria-hidden="true">
+          <defs><clipPath id="ld-sea"><rect x="0" y="0" width="100" height="59.5" /></clipPath></defs>
+          <g className="ld-sun">
+            <circle cx="69" cy="25" r="10.5" fill="#f2b93b" />
+            <circle cx="69" cy="25" r="7.14" fill="none" stroke="#e4a827" strokeWidth="1.16" />
+            <path d="M73.41 17.02Q73.41 20.59 76.98 20.59Q73.41 20.59 73.41 24.16Q73.41 20.59 69.84 20.59Q73.41 20.59 73.41 17.02Z" fill="#fff" />
+          </g>
+          <g clipPath="url(#ld-sea)">
+            <g className="ld-isle">
+              <path d="M18 58C18 45.85 30.98 36 47 36C52.2 36 57.09 37.04 61.31 38.86L42.17 58Z" fill="#004953" />
+              <path d="M47.83 58 65.05 40.78C71.72 44.81 76 51.03 76 58H47.83Z" fill="#00758d" />
+            </g>
+          </g>
+          <path className="ld-w ld-w0" d="M16.7 63H83.3A2.7 2.7 0 0 1 83.3 68.4H16.7A2.7 2.7 0 0 1 16.7 63Z" fill="#00758d" />
+          <path className="ld-w ld-w1" d="M26.7 72H73.3A2.7 2.7 0 0 1 73.3 77.4H26.7A2.7 2.7 0 0 1 26.7 72Z" fill="#4ba6b7" />
+          <path className="ld-w ld-w2" d="M36.7 81H63.3A2.7 2.7 0 0 1 63.3 86.4H36.7A2.7 2.7 0 0 1 36.7 81Z" fill="#9fd3dc" />
+        </svg>
+        <div className="big">價值島<small>VALUE ISLE</small></div>
+        <div className="bar"><i /></div>
+        <small className="ld-note">潮水退去，島正在浮現…</small>
       </div>
 
       <div className="scene-tools">
@@ -628,9 +636,9 @@ export function IslandHero() {
 
       {walking && onTram && rideKind === "tram" && boosting && <div className="speed-lines" aria-hidden="true" />}
       {weather && (
-        <div key={weather.id} className={`wx-chip wx-${weather.id}`} title="島上的天氣每 3 分鐘會變一次（純粹好玩，跟市場季節無關）">
+        <div key={weather.id} className={`wx-chip wx-${weather.id}${weather.night ? " wx-night" : ""}`} title="島上的天氣每 3 分鐘會變一次，晚上 6 點到早上 6 點是夜景（純粹好玩，跟市場季節無關）">
           <span className="wx-i" aria-hidden="true" />
-          <span><small>島上天氣</small><b>{weather.name}</b></span>
+          <span><small>{weather.night ? "島上・晚上" : "島上・白天"}</small><b>{weather.night && weather.id === "sunny" ? "晴朗的夜" : weather.name}</b></span>
         </div>
       )}
 
@@ -714,32 +722,16 @@ export function IslandHero() {
       <div className="hero-panel left">
         <span className="kicker">中泰不動產智庫</span>
         <h1>一塊地的價格，<br /><em>從四層看起。</em></h1>
-        <p className="lede"><G>估價師看價格，不只看成交。外海的國際海象、天上的政策氣候、岸邊的市場潮位，最後才落到島上這塊地本身的條件。點島上的建物與船看勘查筆記，或在下方選一個「如果…」，看四層怎麼連動。</G></p>
-        <div className="layer-meter" id="layerMeter">
-          {DATA.gauges.map((g, i) => {
-            const d = sc ? sc.d[i] : 0;
-            return (
-              <div key={g.id} style={{ "--c": g.color } as React.CSSProperties}>
-                <span><Icon name={g.ico} />{g.name}</span>
-                <span className="bar"><i style={{ width: meter ? vals[i] + "%" : 0 }} /></span>
-                <b>{vals[i]}{d ? <em className={d > 0 ? "up" : "dn"}>{d > 0 ? "+" : "−"}{Math.abs(d)}</em> : null}</b>
-              </div>
-            );
-          })}
-        </div>
-        <div className="note" id="seasonNote"><G>{S.note}</G></div>
+        <p className="lede"><G>估價師看價格，先看外海的國際海象、天上的政策氣候、岸邊的市場潮位，最後才看島上這塊地本身。</G></p>
         <div className="cta">
           <button className="btn walk-cta" onClick={enterWalk}>
             <span className="wc-fig" aria-hidden="true" dangerouslySetInnerHTML={{ __html: WALK_FIG }} />
-            <span><b>走進島上</b><small>跟路人聊天、搭熱氣球、玩蓋高樓</small></span>
+            <span><b>走進島上</b><small>跟島民聊天、搭熱氣球、蓋高樓</small></span>
           </button>
-          <button className="btn" onClick={startTour}><Icon name="play" />估價師帶路（約 1 分鐘）</button>
-          <Link className="btn ghost" href="/daily">看每日觀測</Link>
-        </div>
-        <div className="roles-row" id="heroRoles">
-          你的身分：
-          {DATA.roles.map((r, i) => (r.group ? null : <Link key={r.t} className="chip" href={`/roles#r${i}`}><Icon name={r.ico} />{r.t}</Link>))}
-          <Link className="chip" href="/roles#pro"><Icon name="cap" />專業人士</Link>
+          <div className="cta-row">
+            <button className="btn ghost" onClick={startTour}><Icon name="play" />估價師帶路<small>約 1 分鐘</small></button>
+            <Link className="cta-link" href="/daily">今天的燈塔日誌 →</Link>
+          </div>
         </div>
       </div>
 

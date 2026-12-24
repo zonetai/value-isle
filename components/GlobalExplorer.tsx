@@ -42,7 +42,7 @@ function ports(links: Link[]) {
 }
 ports(L1); ports(L2); ports(L3);
 const X: Record<number, [number, number]> = { 1: [COL.s.x + COL.s.w, COL.c.x], 2: [COL.c.x + COL.c.w, COL.p.x], 3: [COL.p.x + COL.p.w, TX - 66] };
-const colorOf = (l: Link) => (l.st === 1 ? (byId[l.a] as unknown as { color: string }).color : l.st === 2 ? "#2f8fb4" : "#5f9d4c");
+const colorOf = (l: Link) => (l.st === 1 ? (byId[l.a] as unknown as { color: string }).color : l.st === 2 ? "#39727a" : "#004953");
 const pathOf = (l: Link) => { const [x1, x2] = X[l.st], dx = (x2 - x1) * 0.5; return `M${x1} ${l.y1} C ${x1 + dx} ${l.y1}, ${x2 - dx} ${l.y2}, ${x2} ${l.y2}`; };
 
 /** 每個外部力量最新的一則相關快訊（依 tags 比對標籤與標題） */
@@ -50,10 +50,9 @@ const briefsFor = (tags: readonly string[]): Brief[] => DAILY.briefs.filter((b) 
 
 function buildSvg() {
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="國際海象傳導圖：外部力量經由傳導管道影響估價參數，最後到臺灣不動產價格">
-    <defs><linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2fafd"/><stop offset="1" stop-color="#dcf0f6"/></linearGradient>
-    <radialGradient id="fglow" cx="50%" cy="50%"><stop offset="0" stop-color="#8fd1e6" stop-opacity=".75"/><stop offset="1" stop-color="#8fd1e6" stop-opacity="0"/></radialGradient></defs>
-    <rect width="${W}" height="${H}" rx="14" fill="url(#fbg)"/>`;
-  for (let i = 0; i < 9; i++) s += `<path class="wv" style="animation-delay:${-i * 0.8}s" d="M-40 ${70 + i * 66} Q 80 ${58 + i * 66} 200 ${70 + i * 66} T 440 ${70 + i * 66} T 680 ${70 + i * 66} T 920 ${70 + i * 66} T 1160 ${70 + i * 66} T 1400 ${70 + i * 66}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/>`;
+    <defs>
+    <radialGradient id="fglow" cx="50%" cy="50%"><stop offset="0" stop-color="#cfe6e8" stop-opacity=".9"/><stop offset="1" stop-color="#cfe6e8" stop-opacity="0"/></radialGradient></defs>
+    <rect width="${W}" height="${H}" fill="#fffefb"/>`;
   ([["外部力量", COL.s.x + 4, "start"], ["傳導管道", COL.c.x + 4, "start"], ["估價參數", COL.p.x + 4, "start"], ["價格", TX, "middle"]] as const).forEach(([t, x, a]) => { s += `<text class="hd" x="${x}" y="40" text-anchor="${a}">${t}</text>`; });
   [...L1, ...L2, ...L3].forEach((l, i) => {
     const d = pathOf(l), c = colorOf(l);
@@ -64,24 +63,24 @@ function buildSvg() {
   SOURCES.forEach((n) => {
     const x = COL.s.x, w = COL.s.w, b = briefsFor(n.tags)[0];
     const live = b ? `▸ ${md(b.d)} ${cut(b.t, 15)}` : `▸ ${cut(n.now, 19)}`, title = b ? `${b.t}（${b.src}）` : n.now;
-    s += `<g class="n" data-k="s" data-id="${n.id}" style="--nc:${n.color}"><rect class="box" x="${x}" y="${n.y}" width="${w}" height="${n.h}" rx="12"/><rect x="${x}" y="${n.y + 10}" width="4" height="${n.h - 20}" rx="2" fill="${n.color}"/>
+    s += `<g class="n" data-k="s" data-id="${n.id}" style="--nc:${n.color}"><rect class="box" x="${x}" y="${n.y}" width="${w}" height="${n.h}" rx="2"/><rect x="${x}" y="${n.y + 10}" width="3" height="${n.h - 20}" fill="${n.color}"/>
       <use href="#i-${n.ico}" x="${x + 13}" y="${n.y + 11}" width="23" height="23" style="color:${n.color}"/><text class="nm" x="${x + 44}" y="${n.y + 28}">${esc(n.name)}</text>
       <text class="live" x="${x + 14}" y="${n.y + 55}">${esc(live)}</text><title>${esc(title)}</title></g>`;
   });
   CHANNELS.forEach((n) => { const x = COL.c.x, w = COL.c.w;
-    s += `<g class="n" data-k="c" data-id="${n.id}" style="--nc:#2f8fb4"><rect class="box" x="${x}" y="${n.y}" width="${w}" height="${n.h}" rx="12"/><rect x="${x}" y="${n.y + 12}" width="4" height="${n.h - 24}" rx="2" fill="#2f8fb4"/>
+    s += `<g class="n" data-k="c" data-id="${n.id}" style="--nc:#39727a"><rect class="box" x="${x}" y="${n.y}" width="${w}" height="${n.h}" rx="2"/><rect x="${x}" y="${n.y + 12}" width="3" height="${n.h - 24}" fill="#39727a"/>
       <text class="nm" x="${x + 18}" y="${n.cy - 4}">${esc(n.name)}</text><text class="sb" x="${x + 18}" y="${n.cy + 16}">${esc(n.sub)}</text></g>`; });
   PARAMS.forEach((n) => { const x = COL.p.x, w = COL.p.w;
-    s += `<g class="n" data-k="p" data-id="${n.id}" style="--nc:#5f9d4c"><rect class="box" x="${x}" y="${n.y}" width="${w}" height="${n.h}" rx="12"/><rect x="${x}" y="${n.y + 12}" width="4" height="${n.h - 24}" rx="2" fill="#5f9d4c"/>
-      <text class="nm" x="${x + 18}" y="${n.cy - 4}">${esc(n.name)}</text><text class="sb" x="${x + 18}" y="${n.cy + 16}" fill="#5f9d4c">${esc(n.sub)}</text></g>`; });
+    s += `<g class="n" data-k="p" data-id="${n.id}" style="--nc:#004953"><rect class="box" x="${x}" y="${n.y}" width="${w}" height="${n.h}" rx="2"/><rect x="${x}" y="${n.y + 12}" width="3" height="${n.h - 24}" fill="#004953"/>
+      <text class="nm" x="${x + 18}" y="${n.cy - 4}">${esc(n.name)}</text><text class="sb" x="${x + 18}" y="${n.cy + 16}">${esc(n.sub)}</text></g>`; });
   s += `<circle cx="${TX}" cy="${TY + 10}" r="92" fill="url(#fglow)"/>
-    <g class="isle"><ellipse cx="${TX}" cy="${TY + 40}" rx="66" ry="20" fill="#bfe6f2"/><ellipse cx="${TX}" cy="${TY + 34}" rx="56" ry="17" fill="#e9d8a8"/><ellipse cx="${TX}" cy="${TY + 29}" rx="47" ry="13" fill="#7fbf63"/>
-      <rect x="${TX - 34}" y="${TY - 18}" width="18" height="46" fill="#d9c7a6"/><rect x="${TX - 34}" y="${TY - 20}" width="18" height="4" fill="#b8a27c"/>
-      <rect x="${TX - 11}" y="${TY - 58}" width="22" height="88" fill="#e9eef3"/>${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${TX - 11}" y="${TY - 50 + i * 13}" width="22" height="4" fill="#2a6f97" opacity=".6"/>`).join("")}<rect x="${TX - 12}" y="${TY - 61}" width="24" height="4" fill="#7b4fa3"/>
-      <rect x="${TX + 16}" y="${TY - 8}" width="18" height="38" fill="#f2c9b6"/><rect x="${TX + 15}" y="${TY - 11}" width="20" height="4" fill="#7b4fa3"/>
-      <circle cx="${TX - 44}" cy="${TY + 22}" r="7" fill="#3f8f3a"/><circle cx="${TX + 44}" cy="${TY + 24}" r="6" fill="#4da043"/></g>
+    <g class="isle"><ellipse cx="${TX}" cy="${TY + 40}" rx="66" ry="20" fill="#cfe6e8"/><ellipse cx="${TX}" cy="${TY + 34}" rx="56" ry="17" fill="#f3e6c8"/><ellipse cx="${TX}" cy="${TY + 29}" rx="47" ry="13" fill="#9fcf86"/>
+      <rect x="${TX - 34}" y="${TY - 18}" width="18" height="46" fill="#efe9dd"/><rect x="${TX - 34}" y="${TY - 20}" width="18" height="4" fill="#52646a"/>
+      <rect x="${TX - 11}" y="${TY - 58}" width="22" height="88" fill="#e9eef3"/>${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${TX - 11}" y="${TY - 50 + i * 13}" width="22" height="4" fill="#3a5f84" opacity=".6"/>`).join("")}<rect x="${TX - 12}" y="${TY - 61}" width="24" height="4" fill="#7a5a78"/>
+      <rect x="${TX + 16}" y="${TY - 8}" width="18" height="38" fill="#dfe3e2"/><rect x="${TX + 15}" y="${TY - 11}" width="20" height="4" fill="#52646a"/>
+      <circle cx="${TX - 44}" cy="${TY + 22}" r="7" fill="#3f9e78"/><circle cx="${TX + 44}" cy="${TY + 24}" r="6" fill="#5dac81"/></g>
     <text class="nm" x="${TX}" y="${TY + 84}" text-anchor="middle">臺灣不動產價格</text>`;
-  F.targets.forEach((t, i) => { const x = TX - 49 + (i % 2) * 51, y = TY + 96 + Math.floor(i / 2) * 26; s += `<rect x="${x}" y="${y}" width="47" height="21" rx="10.5" fill="#fff" stroke="#cfe3dc"/><text class="sb" x="${x + 23.5}" y="${y + 15}" text-anchor="middle">${esc(t)}</text>`; });
+  F.targets.forEach((t, i) => { const x = TX - 49 + (i % 2) * 51, y = TY + 96 + Math.floor(i / 2) * 26; s += `<rect x="${x}" y="${y}" width="47" height="21" rx="2" fill="#fffefb" stroke="#c9c2b4"/><text class="sb" x="${x + 23.5}" y="${y + 15}" text-anchor="middle">${esc(t)}</text>`; });
   return s + `</svg>`;
 }
 const SVG = buildSvg();

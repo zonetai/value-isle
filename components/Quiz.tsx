@@ -53,19 +53,25 @@ export function Quiz({ children }: { children: React.ReactNode }) {
       <div className="note-filters" id="cats">
         {CATS.map((c) => (
           <button key={c} className={c === cat ? "chip on" : "chip"} onClick={() => { setCat(c); go(0); }}>
-            {c}<small style={{ marginLeft: 4, color: "var(--ink-3)" }}>{c === "全部" ? ALL.length : ALL.filter((x) => x.cat === c).length}</small>
+            {c}<small>{c === "全部" ? ALL.length : ALL.filter((x) => x.cat === c).length}</small>
           </button>
         ))}
       </div>
       <div className="quiz">
         <div className="card q-card" id="quizCard">
           <div className="q-inner" key={q.q}>
-            <span className="qn">{q.cat} · 第 {qi + 1} 題，共 {pool.length} 題</span>
+            <span className="qn"><b>{q.cat}</b>第 {qi + 1} 題／共 {pool.length} 題</span>
             <h3>{q.q}</h3>
             <div className="q-opts">
-              {q.opts.map((o, i) => <button key={o} className={optClass(i)} onClick={() => answer(i)}>{o}</button>)}
+              {q.opts.map((o, i) => (
+                <button key={o} className={optClass(i)} onClick={() => answer(i)} disabled={answered && optClass(i) === undefined} aria-label={answered ? `${o}${i === q.a ? "（正確答案）" : i === picked ? "（你選的，答錯）" : ""}` : undefined}>
+                  <span className="q-k" aria-hidden="true">{"ABCD"[i]}</span><span>{o}</span>
+                  {answered && i === q.a && <em className="q-mark">正確答案</em>}
+                  {answered && i === picked && i !== q.a && <em className="q-mark">你的答案</em>}
+                </button>
+              ))}
             </div>
-            <div className={answered ? "q-exp show" : "q-exp"}>{q.exp}</div>
+            <div className={answered ? "q-exp show" : "q-exp"} aria-live="polite">{answered && <b>{record[q.q] ? "答對了。" : "這題答錯了。"}</b>}{q.exp}</div>
             <div className="q-foot">
               <div>
                 <span className="score">答對 {score} / 已答 {tried}</span>

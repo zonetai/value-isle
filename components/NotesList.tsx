@@ -61,15 +61,15 @@ export function NotesList() {
                 id={a.id}
                 data-id={a.id}
                 className={open.has(a.id) ? "card note-card open" : "card note-card"}
-                style={{ "--c": L.hex, animation: `popin .4s ease ${Math.min(i, 8) * 60}ms both` } as React.CSSProperties}
+                style={{ "--c": L.hex } as React.CSSProperties}
                 onClick={() => toggle(a.id)}
               >
-                <div className="meta"><span className={`tag ${L.cls}`}>{L.name}</span><span>{a.date}</span><span>{a.venue}</span></div>
+                <div className="meta"><span className="nc-layer">{L.name}</span><span>{a.date}</span><span>{a.venue}</span></div>
                 <h3>{a.title}</h3>
                 <div className="quote"><G>{a.quote}</G></div>
                 <p><G>{a.summary}</G></p>
                 <div className="takes">{a.takeaways.map((t) => <span key={t}><G>{t}</G></span>)}</div>
-                <div className="aud">適合：{a.audience}　<span style={{ color: "var(--c)" }}>{open.has(a.id) ? "收起重點 ‹" : "點卡片展開重點 ›"}</span></div>
+                <div className="aud"><span>適合：{a.audience}</span><button className="nc-more" aria-expanded={open.has(a.id)} onClick={(e) => { e.stopPropagation(); toggle(a.id); }}>{open.has(a.id) ? "收起重點" : "展開三個重點"}</button></div>
               </article>
             </Fragment>
           );

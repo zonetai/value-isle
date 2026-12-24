@@ -33,9 +33,9 @@ function TrendCard() {
       <h3>全市逐季走勢</h3>
       <p className="sub"><G>{"2023 Q1 起・住宅大樓・簡單平均單價（萬元/坪）與件數"}</G></p>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="臺北市住宅大樓逐季平均單價走勢">
-        {q.map((x, i) => { const bh = (ih * 0.5 * x.n) / maxN; return <rect key={x.q} x={X(i) - 7} y={T + ih - bh} width="14" height={bh} fill="#cfe3dc" rx="2"><title>{`${x.q}：${x.n} 件`}</title></rect>; })}
-        {grid.map((v) => <g key={v}><line x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} stroke="#eee" /><text className="ax" x={L - 6} y={Y(v) + 3} textAnchor="end">{v}</text></g>)}
-        <path className="trend-line" d={path} fill="none" stroke="var(--c-market)" strokeWidth="2.5" strokeLinejoin="round" />
+        {q.map((x, i) => { const bh = (ih * 0.5 * x.n) / maxN; return <rect key={x.q} x={X(i) - 7} y={T + ih - bh} width="14" height={bh} fill="#d6e3e0"><title>{`${x.q}：${x.n} 件`}</title></rect>; })}
+        {grid.map((v) => <g key={v}><line x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} stroke="#e2ddd2" /><text className="ax" x={L - 6} y={Y(v) + 3} textAnchor="end">{v}</text></g>)}
+        <path className="trend-line" d={path} fill="none" stroke="var(--c-market)" strokeWidth="2" strokeLinejoin="round" />
         {vals.map((v, i) => (
           <g key={q[i].q}>
             <circle cx={X(i)} cy={Y(v)} r="3.5" fill="#fff" stroke="var(--c-market)" strokeWidth="2" style={{ animation: "popin .4s ease both", animationDelay: `${0.3 + i * 0.12}s` }}><title>{`${q[i].q}：${v} 萬/坪，${q[i].n} 件`}</title></circle>
@@ -43,7 +43,7 @@ function TrendCard() {
           </g>
         ))}
       </svg>
-      <div className="legend"><span><i style={{ background: "var(--c-market)" }} />平均單價</span><span><i style={{ background: "#cfe3dc" }} />成交件數（相對）</span></div>
+      <div className="legend"><span><i style={{ background: "var(--c-market)" }} />平均單價</span><span><i style={{ background: "#d6e3e0" }} />成交件數（相對）</span></div>
       <div className="tide-strip">{strip.map(([b, t, c]) => <div key={t}><b className={c}>{b}</b><span>{t}</span></div>)}</div>
       <p className="source"><G>{"件數為該季 ZIP 主檔筆數，季度 ZIP 與旬快照合併計算；2025 Q3 筆數偏低屬資料檔切分方式所致，走勢請看相鄰季度。"}</G></p>
     </div>
@@ -53,8 +53,8 @@ function TrendCard() {
 export default function MarketPage() {
   return (
     <>
-      <PageHero mark="tide" title="市場潮位" badge="第 3 層・區域因素、期日修正" color="var(--c-market)">
-        直接接內政部實價登錄。臺北市 12 個行政區的住宅大樓成交單價，加上 2023 年以來的逐季走勢。潮水漲到哪，一眼看得出來。
+      <PageHero en="MARKET TIDES" title="市場潮位" badge="第 3 層・區域因素、期日修正" color="var(--c-market)">
+        內政部實價登錄：臺北市 12 區住宅大樓的成交單價，與 2023 年以來的逐季走勢。
       </PageHero>
       <section className="section" style={{ paddingTop: 36 }}>
         <div className="container">
